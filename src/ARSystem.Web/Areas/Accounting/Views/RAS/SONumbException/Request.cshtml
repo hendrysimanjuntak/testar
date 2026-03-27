@@ -1,0 +1,258 @@
+@model ARSystem.Web.Areas.Accounting.Models.RAS.SONumbException.RequestModel
+@{
+    ViewBag.Title = "Request SONumb Exception";
+    ViewBag.SubTitle = "Please fill all these form";
+}
+@section Styles {
+    <style>
+        #tblUploadPreview th, #tblUploadPreview td {
+            border: 1px solid var(--border-color, #dee2e6) !important;
+        }
+
+        #smartwizard .nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bs-body-bg);
+            padding-bottom: 1rem;
+        }
+
+        .label-gap { margin-top: 5px; }
+    </style>
+}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-body form pt-4">
+                <div class="card-content">
+                    <form id="formCreateEdit" class="form-horizontal" role="form">
+                        <div id="smartwizard">
+                            <ul class="nav">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#step-1">
+                                        <div class="num">1</div>
+                                        Upload SO Number
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#step-2">
+                                        <div class="num">2</div>
+                                        Upload Document BA
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link " href="#step-3">
+                                        <div class="num">3</div>
+                                        Summary
+                                    </a>
+                                </li>
+                            </ul>
+
+                            <div class="tab-content">
+                                <div id="step-1" class="tab-pane" role="tabpanel" aria-labelledby="step-1">
+                                    <div id="pnlUpload" class="my-4">
+                                        <div class="row justify-content-center">
+                                            <div class="col-md-10">
+                                                <div class="card shadow-none border">
+                                                    <div class="card-header sneat-card-header">
+                                                        <h5 class="card-title mb-0">
+                                                            <i class="bx bx-upload me-2" style="color: var(--primary-color);"></i>Upload
+                                                        </h5>
+                                                    </div>
+                                                    <div class="card-body form py-3">
+                                                        <div class="row mb-3">
+                                                            <label class="col-md-3 col-form-label text-md-end">Attachment<span class="text-danger"> *</span></label>
+                                                            <div class="col-md-7">
+                                                                <div class="input-group input-group-sm">
+                                                                    <input type="text" id="rfileName" class="form-control" disabled placeholder="No file selected">
+                                                                    <button class="btn btn-primary" type="button" id="selectFileButton">Select File</button>
+                                                                </div>
+                                                                <input type="file" asp-for="UploadSONumberFile" accept=".xls,.xlsx" style="display:none;" required />
+                                                                <span asp-validation-for="UploadSONumberFile" class="text-danger"></span>
+                                                            </div>
+                                                            <div class="col-md-2">
+                                                                <button type="button" id="btnDownloadTemplate" class="btn btn-sm btn-outline-primary w-100">
+                                                                    <i class="bx bx-download me-1"></i>Template
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="card-footer text-center">
+                                                        <button type="button" id="btnCancel" class="btn btn-outline-secondary me-2">Back</button>
+                                                        <button type="button" id="btnUpload" class="btn btn-primary">Upload</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="pnlUploadPreview">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="card shadow-none border">
+                                                    <div class="card-header sneat-card-header d-flex justify-content-between align-items-center">
+                                                        <h5 class="card-title mb-0">
+                                                            <i class="bx bx-table me-2" style="color: var(--primary-color);"></i>Upload Preview
+                                                        </h5>
+                                                    </div>
+                                                    <div class="card-body py-3">
+                                                        <div class="form-group text-center mb-3" id="previewFilter">
+                                                            <div class="form-check form-check-inline">
+                                                                <input class="form-check-input" type="radio" name="previewFilter" id="previewAll" value="All" checked>
+                                                                <label class="form-check-label" for="previewAll">Show All</label>
+                                                            </div>
+                                                            <div class="form-check form-check-inline">
+                                                                <input class="form-check-input" type="radio" name="previewFilter" id="previewValid" value="Valid">
+                                                                <label class="form-check-label" for="previewValid">Show Valid</label>
+                                                            </div>
+                                                            <div class="form-check form-check-inline">
+                                                                <input class="form-check-input" type="radio" name="previewFilter" id="previewInvalid" value="Invalid">
+                                                                <label class="form-check-label" for="previewInvalid">Show Invalid</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="card-datatable">
+                                                            <table class="table table-striped table-bordered table-hover w-100" id="tblUploadPreview">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>No</th>
+                                                                        <th>Validation</th>
+                                                                        <th>SONumber</th>
+                                                                        <th>Dismantle Date</th>
+                                                                        <th>Remarks</th>
+                                                                    </tr>
+                                                                </thead>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                    <div class="card-footer text-center">
+                                                        <button type="button" id="btnReset" class="btn btn-outline-secondary me-2">Reset</button>
+                                                        <button type="button" id="btnNext2" class="btn btn-primary">Next</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="step-2" class="tab-pane" role="tabpanel" aria-labelledby="step-2">
+                                    <div class="row justify-content-center my-4">
+                                        <div class="col-md-10">
+                                            <div class="card shadow-none border">
+                                                <div class="card-header sneat-card-header">
+                                                    <h5 class="card-title mb-0">
+                                                        <i class="bx bx-file me-2" style="color: var(--primary-color);"></i>Upload Document BA
+                                                    </h5>
+                                                </div>
+                                                <div class="card-body form py-3">
+                                                    <div class="row mb-3">
+                                                        <label class="col-md-3 col-form-label text-md-end">Attachment<span class="text-danger"> *</span></label>
+                                                        <div class="col-md-7">
+                                                            <div class="input-group input-group-sm">
+                                                                <input type="text" id="rAttachment" class="form-control" disabled placeholder="No file selected">
+                                                                <button class="btn btn-primary" type="button" id="selectAttachment">Select File</button>
+                                                            </div>
+                                                            <input type="file" asp-for="Attachment" accept=".pdf" style="display:none;" required />
+                                                            <div class="form-text text-muted">Allowed file types: pdf (max. 2 MB)</div>
+                                                            <span asp-validation-for="Attachment" class="text-danger"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <label class="col-md-3 col-form-label text-md-end">Remarks</label>
+                                                        <div class="col-md-7">
+                                                            <textarea asp-for="Remarks" class='form-control' rows="3"></textarea>
+                                                            <span asp-validation-for="Remarks" class="text-danger"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="card-footer text-center">
+                                                    <button type="button" class="btn btn-outline-secondary me-2 btnPrev">Back</button>
+                                                    <button type="button" id="btnNext3" class="btn btn-primary">Next</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="step-3" class="tab-pane" role="tabpanel" aria-labelledby="step-3">
+                                    <div class="row justify-content-center my-4">
+                                        <div class="col-md-10">
+                                            <div class="card shadow-none border">
+                                                <div class="card-header sneat-card-header">
+                                                    <h5 class="card-title mb-0">
+                                                        <i class="bx bx-info-circle me-2" style="color: var(--primary-color);"></i>Summary
+                                                    </h5>
+                                                </div>
+                                                <div class="card-body py-3">
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <table class="table table-bordered table-sm">
+                                                                <tbody>
+                                                                    <tr>
+                                                                        <td class="bg-light fw-semibold" style="width: 40%">Attachment</td>
+                                                                        <td id="txtAttachment"></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td class="bg-light fw-semibold">Total SONumb</td>
+                                                                        <td id="txtTotalSONumb"></td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <table class="table table-bordered table-sm">
+                                                                <tbody>
+                                                                    <tr>
+                                                                        <td class="bg-light fw-semibold" style="width: 40%">Remarks</td>
+                                                                        <td id="txtRemarks"></td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="card-footer text-center">
+                                                    <button type="button" class="btn btn-outline-secondary me-2 btnPrev">Back</button>
+                                                    <button type="button" id="btnSubmit" class="btn btn-primary">Submit</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="progress mt-3" style="height: 3px;">
+                                <div class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="mdlRemarkMessage" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width:40%">
+		<div class="modal-content">
+			<div class="modal-header">
+				<span class="caption-subject bold font-blue uppercase">Validation Remark </span>
+			</div>
+			<div class="modal-body">
+				<div class="portlet">
+					<textarea name="text" wrap="soft" class="col-md-12" id="rmrk" style="padding-bottom:100px" readonly></textarea>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<div class="form-actions text-center">
+					<button type="button" data-bs-dismiss="modal" class="btn btn-sm btn-primary">
+						OK
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<input type="hidden" id="hUserDiv" value="@ViewBag.UserDivision" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="@Url.Content("~/js/Accounting/RAS/SONumbException/Request.js")" asp-append-version="true"></script>
+}

@@ -1,0 +1,323 @@
+
+@{
+    ViewBag.Title = "Tax Invoice";
+    ViewBag.Subtitle = "Please fill the necessary information to search Invoices.";
+    Layout = "_Layout";
+}
+
+<style>
+[data-bs-theme="dark"]
+[data-bs-theme="dark"]
+[data-bs-theme="dark"]
+[data-bs-theme="dark"]
+/* Compact card footer */
+.card-datatable {
+        padding: 0 0.75rem 0.75rem;
+    }
+.datepicker {
+        font-size: 0.875rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border-color, #d9dee3);
+
+        padding: 0.5rem;
+        z-index: 9999 !important;
+    }
+
+        .datepicker table tr td,
+        .datepicker table tr th {
+            border-radius: 0.375rem;
+            padding: 0.4rem 0.6rem;
+            font-size: 0.875rem;
+            text-align: center;
+        }
+.datepicker table tr td.today,
+            .datepicker table tr td.today:hover,
+            .datepicker table tr td.today.disabled,
+            .datepicker table tr td.today.disabled:hover {
+                background: rgba(105, 108, 255, 0.16) !important;
+                color: var(--primary-color) !important;
+                border-radius: 0.375rem;
+            }
+
+            .datepicker table tr td:hover,
+            .datepicker table tr td span:hover {
+                background: var(--bg-light);
+                border-radius: 0.375rem;
+            }
+.datepicker table tr td.range,
+        .datepicker table tr td.range:hover,
+        .datepicker table tr td.range.disabled,
+        .datepicker table tr td.range.disabled:hover {
+            background: #e7e7ff;
+            color: var(--primary-color);
+            border-radius: 0;
+        }
+
+        .datepicker table tr td.range.focused {
+            background: #e7e7ff;
+        }
+
+        .datepicker table tr td.range.today {
+            background: #e7e7ff !important;
+        }
+
+        .datepicker table tr td.selected,
+        .datepicker table tr td.selected:hover,
+        .datepicker table tr td.selected.disabled,
+        .datepicker table tr td.selected.disabled:hover {
+            background: var(--primary-color) !important;
+            color: #fff;
+            text-shadow: 0 -1px 0 rgba(0,0,0,.25);
+        }
+
+    .input-group-text {
+        background-color: var(--bg-light);
+        border-color: var(--border-color);
+    }
+
+    /* Select2 Width Fix & Sneat Pro Style */
+    .select2-container {
+        width: 100% !important;
+    }
+
+    .select2-container--default .select2-selection--single {
+        border: 1px solid var(--border-color, #d9dee3);
+        border-radius: 0.25rem;
+        height: calc(1.5em + 0.6rem + 2px); /* Match form-control-sm height */
+        padding: 0.3rem 0.5rem;
+        font-size: 0.75rem;
+    }
+
+    .select2-container--default .select2-selection--single .select2-selection__arrow {
+        height: calc(1.5em + 0.6rem + 2px);
+    }
+
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        line-height: 1.5;
+        padding-left: 0;
+        color: var(--text-heading, #566a7f);
+    }
+
+    .parsley-errors-list {
+        color: var(--danger-hover);
+        font-size: 0.75rem;
+        list-style: none;
+        padding-left: 0;
+        margin-top: 0.25rem;
+        margin-bottom: 0;
+    }
+
+    #loadingOverlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.45);
+        z-index: 99999;
+        display: none;
+    }
+
+    .spinnerBox {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+    }
+
+    .spinnerSvg {
+        width: 65px;
+        height: 65px;
+    }
+
+    .spinnerRing {
+        stroke: var(--primary-color);
+    }
+
+    .loadingText {
+        margin-top: 12px;
+        color: white;
+        font-size: 18px;
+        font-weight: 600;
+    }
+</style>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header sneat-card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bx bx-filter-alt me-2" style="color: var(--primary-color);"></i>Select Criteria
+                </h5>
+            </div>
+            <div class="card-body form py-3">
+                <form id="formGrid" class="form-horizontal">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="row align-items-center">
+                                <label class="col-md-4 col-form-label"> Invoice Number </label>
+                                <div class="col-md-8">
+                                    <input class="form-control" type="text" id="fInvoiceNumber" placeholder="Input Invoice Number">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="row align-items-center">
+                                <label class="col-md-4 col-form-label"> Tax Invoice Number </label>
+                                <div class="col-md-8">
+                                    <input class="form-control" type="text" id="fTaxInvoiceNumber" placeholder="Input Tax Invoice Number">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="row align-items-center">
+                                <label class="col-md-4 col-form-label">Status</label>
+                                <div class="col-md-8">
+                                    <select id="fStatus" class="form-select" data-parsley-required-message="Status is required"></select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="row align-items-center">
+                                <label class="col-md-4 col-form-label">
+                                    Created Date <span class="text-danger">*</span>
+                                </label>
+
+                                <div class="col-md-8">
+                                    <div class="input-group input-daterange">
+                                        <input id="fDateFrom"
+                                               type="text"
+                                               class="form-control text-center"
+                                               placeholder="Start Date"
+                                               autocomplete="off"
+                                               data-parsley-required="true"
+                                               data-parsley-required-message="Created Date From is required."
+                                               data-parsley-errors-container="#createdDateError"
+                                               readonly />
+
+                                        <span class="input-group-text">to</span>
+
+                                        <input id="fDateTo"
+                                               type="text"
+                                               class="form-control text-center"
+                                               placeholder="End Date"
+                                               autocomplete="off"
+                                               data-parsley-required="true"
+                                               data-parsley-required-message="Created Date To is required."
+                                               data-parsley-errors-container="#createdDateError"
+                                               readonly />
+                                    </div>
+                                    <div id="createdDateError"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-center">
+                <button type="button" id="btnReset" class="btn btn-outline-secondary me-2">
+                    <i class="bx bx-reset me-1"></i>Reset
+                </button>
+                <button type="button" id="btnSearch" class="btn btn-primary">
+                    <i class="bx bx-search me-1"></i>Search
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-header sneat-card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">
+                    <i class="bx bx-table me-2" style="color: var(--primary-color);"></i>Search Result
+                </h5>
+                <button type="button" id="btnAdd" class="btn btn-primary btn-sm">
+                    <i class="bx bx-plus me-1"></i>
+                    Add New Tax Invoice
+                </button>
+            </div>
+            <div class="card-datatable">
+                <table class="table table-striped table-bordered table-hover w-100" id="tblSummary">
+                    <thead>
+                        <tr>
+                            <th class="text-center" style="min-width: 80px;">Detail</th>
+                            <th class="text-center">Status</th>
+                            <th class="text-center">Invoice Number</th>
+                            <th class="text-center">Previous Tax Invoice Number</th>
+                            <th class="text-center">Tax Invoice Number</th>
+                            <th class="text-center">Tax Invoice Date</th>
+                            <th class="text-center">Created By</th>
+                            <th class="text-center">Created Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Log History Modal -->
+<div class="modal fade" id="logHistoryModal" tabindex="-1" aria-labelledby="logHistoryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="logHistoryModalLabel">Log History</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover table-striped w-100" id="tblLog">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="text-center">Created Date</th>
+                                <th class="text-center">Activity</th>
+                                <th class="text-center">Remarks</th>
+                                <th class="text-center">Updated Date</th>
+                                <th class="text-center">Updated By</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                    Back
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="loadingOverlay">
+    <div class="spinnerBox">
+        <svg class="spinnerSvg" viewBox="0 0 50 50">
+            <circle class="spinnerRing"
+                    cx="25" cy="25" r="20"
+                    fill="none" stroke-width="5"
+                    stroke="#3498db" stroke-linecap="round"
+                    stroke-dasharray="90"
+                    stroke-dashoffset="30">
+                <animateTransform attributeName="transform"
+                                  type="rotate"
+                                  from="0 25 25"
+                                  to="360 25 25"
+                                  dur="0.7s"
+                                  repeatCount="indefinite" />
+            </circle>
+        </svg>
+        <div class="loadingText">Loading...</div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="@Url.Content("~/js/FIN/Invoices/TaxInvoice/Index.js")" asp-append-version="true"></script>
+}

@@ -1,0 +1,50 @@
+﻿@using SecureAccessServiceReference
+@using System.Security.Claims
+@using ARSystem.Application.Security
+@using ARSystem.Web.ViewModels
+@model List<vwUserMenuNew>
+
+@{
+    var currentPath = Context.Request.Path.Value ?? "/";
+    var allMenuItems = Model ?? new List<vwUserMenuNew>();
+}
+
+@if (allMenuItems.Any())
+{
+    var rootMenus = allMenuItems
+        .Where(x => x.MenuParentID == null || x.MenuParentID == 0)
+        .OrderBy(x => x.Sort)
+        .ToList();
+
+    <ul class="menu-inner" id="sidebarMenu">
+        @* Static Home menu *@
+        <li class="menu-item @(currentPath.Equals("/", StringComparison.OrdinalIgnoreCase) || currentPath.Equals("/Home", StringComparison.OrdinalIgnoreCase) ? "active" : "")">
+            <a href="/" class="menu-link @(currentPath.Equals("/", StringComparison.OrdinalIgnoreCase) || currentPath.Equals("/Home", StringComparison.OrdinalIgnoreCase) ? "active" : "")">
+                <i class="menu-icon fa-solid fa-house"></i>
+                <div class="menu-text-wrapper">
+                    <span class="menu-text">Home</span>
+                </div>
+            </a>
+        </li>
+        @foreach (var item in rootMenus)
+        {
+            @await Html.PartialAsync("_RecursiveMenuItems", new RecursiveMenuViewModel
+            {
+                MenuItems = new List<vwUserMenuNew> { item },
+        AllMenuItems = allMenuItems,
+        CurrentPath = currentPath
+        })
+        }
+    </ul>
+}
+else
+{
+    <ul class="menu-inner">
+        <li class="menu-item">
+            <a href="#" class="menu-link">
+                <i class="menu-icon bx bx-error-circle"></i>
+                <span class="menu-text">No Menu Available</span>
+            </a>
+        </li>
+    </ul>
+}

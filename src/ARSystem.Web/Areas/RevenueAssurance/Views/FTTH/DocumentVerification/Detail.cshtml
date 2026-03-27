@@ -1,0 +1,339 @@
+@model ARSystem.Web.Areas.Dashboard.Models.FTTH.DocumentVerification.DetailViewModel
+
+@{
+	Layout = "_Layout";
+}
+
+@section Styles {
+	<style>
+		[data-bs-theme="dark"]
+		[data-bs-theme="dark"]
+
+		#tblSummary th, #tblSummary td,
+		#tblSummaryDetail th, #tblSummaryDetail th {
+			border: 1px solid var(--border-color);
+			vertical-align: middle;
+		}
+
+		#tblSummary_previous,
+		#tblSummary_next {
+			display: none !important;
+		}
+
+		.table-responsive-custom {
+			overflow-x: auto !important;
+			width: 100%;
+		}
+
+		.dataTables_scrollBody table {
+			width: 100% !important;
+		}
+
+		#tblSummaryApproved th,
+		#tblSummaryApproved td,
+		#tblSummaryWaiting th,
+		#tblSummaryWaiting td {
+			white-space: nowrap;
+			text-align: center;
+			vertical-align: middle;
+		}
+
+		table.dataTable {
+			table-layout: auto !important;
+			width: 100% !important;
+		}
+
+		#loadingOverlay {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: rgba(0,0,0,0.45);
+			z-index: 99999;
+			display: none;
+		}
+
+		.spinnerBox {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			text-align: center;
+		}
+
+		.spinnerSvg {
+			width: 65px;
+			height: 65px;
+		}
+
+		.spinnerRing {
+			stroke: var(--primary-color);
+		}
+
+		.loadingText {
+			margin-top: 12px;
+			color: white;
+			font-size: 18px;
+			font-weight: 600;
+		}
+	</style>
+}
+
+<input type="hidden" id="type" value="@ViewBag.Type" />
+
+<div id="Detail">
+	<div class="row">
+		<div class="col-12">
+			<div class="card shadow-sm mb-4">
+
+				<div class="card-header sneat-card-header d-flex justify-content-between align-items-center">
+					<h5 class="card-title mb-0">
+						<i class="bx bx-info-circle me-2" style="color: var(--primary-color);"></i>
+						Document Verification
+					</h5>
+				</div>
+
+				<div class="card-body py-3">
+					<div class="row">
+						<div class="mb-3 d-flex justify-content-end">
+							<button class="btn btn-sm btn-outline-primary me-2" id="btnLog">
+								<i class="bx bx-history me-1"></i> Log
+							</button>
+						</div>
+						<div class="col-md-6 mb-3">
+							<table class="table table-bordered table-sm">
+								<tr>
+									<th class="bg-light w-25">SO Number</th>
+									<td id="SONumberDetail"></td>
+								</tr>
+								<tr>
+									<th class="bg-light">Homepass ID</th>
+									<td id="HomepassIDDetail"></td>
+								</tr>
+							</table>
+						</div>
+
+						<div class="col-md-6 mb-3">
+
+							<table class="table table-bordered table-sm">
+								<tr>
+									<th class="bg-light w-25">TBIG WO ID</th>
+									<td id="TBIGWOIDDetail"></td>
+								</tr>
+								<tr>
+									<th class="bg-light">Customer WO ID</th>
+									<td id="CustomerWOIDDetail"></td>
+								</tr>
+							</table>
+						</div>
+					</div>
+
+				</div>
+
+			</div>
+		</div>
+	</div>
+</div>
+
+<div id="SummarySection" style="display: none;">
+	<div class="row">
+		<div class="col-12">
+			<div class="card shadow-sm">
+				<div class="card-header sneat-card-header">
+					<h5 class="card-title mb-0">
+						<i class="bx bx-list-check me-2" style="color: var(--primary-color);"></i> Documents (Approved)
+					</h5>
+				</div>
+				<div class="card-body">
+					<table id="tblSummaryApproved" class="table table-bordered table-striped table-hover w-100">
+						<thead>
+							<tr>
+								<th class="text-center">Photo</th>
+								<th class="text-center">Document</th>
+								<th class="text-center">Status</th>
+								<th class="text-center">Remarks</th>
+							</tr>
+						</thead>
+						<tbody>
+						</tbody>
+					</table>
+				</div>
+				<div class="card-footer text-center">
+					<button type="button" id="btnBackDetailApproval" class="btn btn-outline-secondary">
+						<i class="bx bx-arrow-back me-1"></i> Back
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div id="SummaryWaitingSection" style="display: none;">
+	<div class="row">
+		<div class="col-12">
+			<div class="card shadow-sm">
+				<div class="card-header sneat-card-header">
+					<h5 class="card-title mb-0">
+						<i class="bx bx-time-five me-2" style="color: var(--primary-color);"></i> Documents (Waiting Approval)
+					</h5>
+				</div>
+				<div class="card-body">
+					<table id="tblSummaryWaiting" class="table table-bordered table-striped table-hover w-100">
+						<thead>
+							<tr>
+								<th class="text-center">Photo</th>
+								<th class="text-center">Document</th>
+								<th class="text-center">
+									<div class="d-flex justify-content-center align-items-center">
+										<div class="form-check form-check-inline">
+											<input type="radio" name="filterStatus" value="OK" class="form-check-input" id="statusAllOK">
+											<label for="statusAllOK" class="form-check-label">OK</label>
+										</div>
+										<div class="form-check form-check-inline">
+											<input type="radio" name="filterStatus" value="NOK" class="form-check-input" id="statusAllNOK">
+											<label for="statusAllNOK" class="form-check-label">NOK</label>
+										</div>
+									</div>
+								</th>
+								<th class="text-center">Remarks</th>
+							</tr>
+						</thead>
+						<tbody>
+						</tbody>
+					</table>
+				</div>
+				<div class="card-footer text-center">
+					<button type="button" id="btnBackDetailWaiting" class="btn btn-outline-secondary me-2">
+						<i class="bx bx-arrow-back me-1"></i> Back
+					</button>
+					<button type="button" id="btnSubmit" class="btn btn-primary">
+						<i class="bx bx-save me-1"></i> Submit
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="mdlLog" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog modal-xl modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Log History Approval</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<div class="row mb-3">
+					<div class="col-md-6">
+						<table class="table table-bordered mb-0">
+							<tr>
+								<th class="bg-light">SO Number</th>
+								<td id="SONumberLog"></td>
+							</tr>
+						</table>
+					</div>
+					<div class="col-md-6">
+						<table class="table table-bordered mb-0">
+							<tr>
+								<th class="bg-light">Customer WO ID</th>
+								<td id="CustomerWOIDLog"></td>
+							</tr>
+						</table>
+					</div>
+				</div>
+				<ul class="nav nav-tabs mb-3 mt-3" id="logTabs" role="tablist">
+					<li class="nav-item" role="presentation">
+						<button class="nav-link active" id="approval-tab" data-bs-toggle="tab" data-bs-target="#tabApproval" type="button" role="tab" aria-controls="tabApproval" aria-selected="true">
+							<i class="bx bx-check-shield me-1"></i> Approval
+						</button>
+					</li>
+					<li class="nav-item" role="presentation">
+						<button class="nav-link" id="document-tab" data-bs-toggle="tab" data-bs-target="#tabDocument" type="button" role="tab" aria-controls="tabDocument" aria-selected="false">
+							<i class="bx bx-file me-1"></i> Document
+						</button>
+					</li>
+				</ul>
+				<div class="tab-content">
+
+					<div class="tab-pane fade show active" id="tabApproval" role="tabpanel" aria-labelledby="approval-tab">
+						<div class="table-responsive">
+							<table id="tbllogapproval" class="table table-bordered table-striped table-hover w-100">
+								<thead>
+									<tr>
+										<th class="text-center">View</th>
+										<th class="text-center">Document Name</th>
+										<th class="text-center">Status</th>
+										<th class="text-center">Created Date</th>
+										<th class="text-center">Created By</th>
+										<th class="text-center">Updated Date</th>
+										<th class="text-center">Updated By</th>
+									</tr>
+								</thead>
+								<tbody></tbody>
+							</table>
+						</div>
+					</div>
+
+					<div class="tab-pane fade" id="tabDocument" role="tabpanel" aria-labelledby="document-tab">
+						<div class="table-responsive">
+							<table id="tbllogdocument" class="table table-bordered table-striped table-hover w-100">
+								<thead>
+									<tr>
+										<th class="text-center">View</th>
+										<th class="text-center">Document Name</th>
+										<th class="text-center">Integration Status</th>
+										<th class="text-center">Created Date</th>
+										<th class="text-center">Created By</th>
+									</tr>
+								</thead>
+								<tbody></tbody>
+							</table>
+						</div>
+					</div>
+
+				</div>
+			</div>
+			<div class="modal-footer justify-content-center">
+				<button type="button" id="btnBackLog" class="btn btn-outline-secondary" data-bs-dismiss="modal">Back</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="mdlImage" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title"><span id="bTitle">Image</span></h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<div class="portlet-body text-center" style="min-height:50vh; display:flex; justify-content:center; align-items:center;">
+					<h4 id="hNotif" class="text-muted">Please Wait, Image is Loading...</h4>
+					<img id="imgShow" src="" alt="Document" class="img-fluid" style="display:none; max-height: 80vh;" />
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="mdlBackdrop" tabindex="-1" role="dialog" aria-hidden="true" data-bs-backdrop="static">
+	<div class="modal-dialog modal-lg modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Photo Preview</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+
+			<div class="modal-body text-center">
+				<img id="imgPreviewModal" src="" class="img-fluid" style="max-height:80vh; object-fit:contain;" />
+			</div>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script src="@Url.Content("~/js/RevenueAssurance/FTTH/DocumentVerification/Index.js")" asp-append-version="true"></script>
+	<script src="@Url.Content("~/js/RevenueAssurance/FTTH/DocumentVerification/Detail.js")" asp-append-version="true"></script>
+}

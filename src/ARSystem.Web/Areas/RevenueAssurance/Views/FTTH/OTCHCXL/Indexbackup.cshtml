@@ -1,0 +1,159 @@
+@model ARSystem.Web.Areas.Dashboard.Models.FTTH.OTCHCXL.IndexViewModel
+@{
+    ViewBag.Title = "OTC Home Connect XL";
+    ViewBag.Subtitle = "Please fill the necessary information to search data";
+    Layout = "_Layout";
+}
+<style>
+#tblSummary th, #tblSummary td,
+    #tblSummaryDetail th, #tblSummaryDetail th {
+        border: 1px solid var(--border-color);
+    }
+
+    .table-responsive-custom {
+        overflow-x: auto !important;
+        width: 100%;
+    }
+
+    .tooltip {
+        display: none !important;
+    }
+
+    #tblSummary th,
+    #tblSummary td {
+        white-space: nowrap;
+        text-align: center;
+    }
+
+    table.dataTable {
+        table-layout: auto !important;
+        width: 100% !important;
+    }
+
+</style>
+<div id="filter">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <div class="caption">
+                        <i class="fa fa-filter"></i>
+                        <span class="caption-subject">Select Criteria</span>
+                    </div>
+                </div>
+                <div class="card-body form">
+                    <form id="formFilter" class="form-horizontal ar-text-color" role="form">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <label class="col-md-4 col-form-label">PO Number</label>
+                                    <div class="col-md-8">
+                                        <input asp-for="PONumber" class="form-control text-center">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="col-md-1"></div>
+                                <div class="row align-items-center">
+                                    <label class="col-md-3 col-form-label text-md-end">Invoice Periode</label>
+                                    <div class="col-md-8 d-flex gap-1">
+                                        <input type="text" id="StartPeriod" class="form-control text-center" placeholder="Month-Year" style="max-width: 48%;">
+                                        <span class="input-group-text">to</span>
+                                        <input type="text" id="EndPeriod" class="form-control text-center" placeholder="Month-Year" style="max-width: 48%;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <label class="col-md-4 col-form-label">Status</label>
+                                    <div class="col-md-8">
+                                        <select asp-for="Status" class="form-control text-center"></select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="col-md-1"></div>
+                                <div class="row align-items-center">
+                                    <label class="col-md-3 col-form-label text-md-end">Submit PO Date</label>
+                                    <div class="col-md-8 d-flex gap-1">
+                                        <input type="text" id="StartPeriod" class="form-control text-center" placeholder="Month-Year" style="max-width: 48%;">
+                                        <span class="input-group-text">to</span>
+                                        <input type="text" id="EndPeriod" class="form-control text-center" placeholder="Month-Year" style="max-width: 48%;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <label class="col-md-4 col-form-label">Category</label>
+                                    <div class="col-md-8">
+                                        <select asp-for="Company" class="form-control text-center"></select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center">
+                    <button type="button" id="btnReset" class="btn btn-light text-dark">Reset</button>
+                    <button type="button" id="btnSearch" class="btn btn-primary">Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="summary" class="my-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <button type="button" id="btnAddPO" class="btn btn-primary ladda-button mb-2" data-style="zoom-in">
+                        <i class="fa fa-plus"></i> Add New PO
+                    </button>
+
+                    <div class="table-responsive">
+                        <div class="table-responsive-custom">
+                            <table id="tblSummary" class="table table-bordered table-striped table-hover" width="100%">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">Select</th>
+                                        <th class="text-center">Action</th>
+                                        <th class="text-center">Status</th>
+                                        <th class="text-center">PO Number</th>
+                                        <th class="text-center">Total Homepass</th>
+                                        <th class="text-center">Total Connected</th>
+                                        <th class="text-center">Total Dismantle</th>
+                                        <th class="text-center">Start Invoice Date</th>
+                                        <th class="text-center">End Invoice Date</th>
+                                        <th class="text-center">Total Amount</th>
+                                        <th class="text-center">Connected Price</th>
+                                        <th class="text-center">Dismantle Price</th>
+                                        <th class="text-center">Submit PO Date</th>
+                                        <th class="text-center">Category</th>
+                                        <th class="text-center">Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer text-center">
+                    <button id="btnSubmitPO" class="btn btn-primary">
+                        Submit PO
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="@Url.Content("~/js/RevenueAssurance/FTTH/OTCHCXL/Index.js")" asp-append-version="true"></script>
+}

@@ -1,0 +1,219 @@
+﻿
+
+<div id="pnlSelectionData">
+    <!-- FILTER-->
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <div class="caption">
+                <i class="fa fa-filter"></i>
+                <span class="caption-subject"> Select Criteria</span>
+            </div>
+        </div>
+        <div class="card-body form">
+            <form id="formGrid" class="form-horizontal ar-text-color" role="form">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="row align-items-center">
+                            <label class="col-md-4 col-form-label">Invoice Type</label>
+                            <div class="col-md-8">
+                                <div class="row align-items-center">
+                                    <div class="d-flex align-items-center gap-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="fInvoiceType" id="rdInvoiceTypeNew" value="1" checked>
+                                            <label class="form-check-label" for="rdInvoiceTypeNew">
+                                                New
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="fInvoiceType" id="rdInvoiceTypeRecurring" value="2">
+                                            <label class="form-check-label" for="rdInvoiceTypeRecurring">
+                                                Recurring
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-3" id="filterRequestNumber">
+                    <div class="col-md-6">
+                        <div class="row align-items-center">
+                            <label class="col-md-4 col-form-label">Request Number</label>
+                            <div class="col-md-8">
+                                <input class="form-control" type="text" id="fRequestNumber">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-3" id="filterDeploymentGroup">
+                    <div class="col-md-6">
+                        <div class="row align-items-center">
+                            <label class="col-md-4 col-form-label">Deployment Group</label>
+                            <div class="col-md-8">
+                                <input class="form-control" type="text" id="fDeploymentGroup">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="card-footer text-center">
+            <button type="button" id="btnReset" class="btn btn-light text-dark">Reset</button>
+            <button type="button" id="btnSearch" class="btn btn-primary">Search</button>
+        </div>
+    </div>
+
+    <!-- TABLE NEW-->
+    <section id="tableNew">
+        <!-- TABLE LIST OF CUSTOMER-->
+        <div id="tableListCustomer" class="my-3">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-header bg-primary text-light">
+                            <div class="caption text-white">
+                                <i class="fa fa-table"></i>
+                                <span class="caption-subject"> List of Customer</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped table-bordered table-hover" id="tblNewCustomer">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center">
+                                                <button type="button" id="btnNewAddAll" class="btn btn-sm btn-primary" disabled>
+                                                    <i class="fa fa-plus"></i>
+                                                </button>
+                                            </th>
+                                            <th>Customer ID</th>
+                                            <th>Customer Name</th>
+                                            <th>Sales Code</th>
+                                            <th>SN ONT</th>
+                                            <th>FAT</th>
+                                            <th>Installer</th>
+                                            <th>Company</th>
+                                            <th>IKR Amount</th>
+                                            <th>Activation Date</th>
+                                            <th>Start Lease Date</th>
+                                            <th>End Lease Date</th>
+                                            <th>Sharing Revenue Amount</th>
+                                            <th>Start Invoice Date</th>
+                                            <th>End Invoice Date</th>
+                                            <th>Term</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- TABLE SELECTED CUSTOMER-->
+        <div id="tableSelectedCustomer" class="my-3">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-header bg-primary text-light">
+                            <div class="caption text-white">
+                                <i class="fa fa-table"></i>
+                                <span class="caption-subject"> Selected Customer</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped table-bordered table-hover" id="tblNewSelectedCustomer">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center">
+                                                <button type="button" id="btnNewDeleteAll" class="btn btn-sm btn-danger" disabled>
+                                                    <i class="fa fa-minus"></i>
+                                                </button>
+                                            </th>
+                                            <th>Customer ID</th>
+                                            <th>Customer Name</th>
+                                            <th>Sales Code</th>
+                                            <th>SN ONT</th>
+                                            <th>FAT</th>
+                                            <th>Installer</th>
+                                            <th>Company</th>
+                                            <th>IKR Amount</th>
+                                            <th>Activation Date</th>
+                                            <th>Start Lease Date</th>
+                                            <th>End Lease Date</th>
+                                            <th>Sharing Revenue Amount</th>
+                                            <th>Start Invoice Date</th>
+                                            <th>End Invoice Date</th>
+                                            <th>Term</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TABLE Recurring-->
+    <section id="tableRecurring">
+        <div class="my-3">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-header bg-primary text-light">
+                            <div class="caption text-white">
+                                <i class="fa fa-table"></i>
+                                <span class="caption-subject"> Recurring</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped table-bordered table-hover" id="tblRecurring">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center">
+                                                <div class="chk-custom">
+                                                    <label class="chk-wrapper">
+                                                        <input type="checkbox" id="checkboxAllRecurring">
+                                                        <span class="chk-box"></span>
+                                                    </label>
+                                                </div>
+                                            </th>
+                                            <th>Customer ID</th>
+                                            <th>Customer Name</th>
+                                            <th>Sales Code</th>
+                                            <th>SN ONT</th>
+                                            <th>FAT</th>
+                                            <th>Installer</th>
+                                            <th>Company</th>
+                                            <th>IKR Amount</th>
+                                            <th>Activation Date</th>
+                                            <th>Start Lease Date</th>
+                                            <th>End Lease Date</th>
+                                            <th>Sharing Revenue Amount</th>
+                                            <th>Start Invoice Date</th>
+                                            <th>End Invoice Date</th>
+                                            <th>Term</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script src="~/js/RevenueAssurance/ReconcilePKP/RTIPKP/SelectionData.js" asp-append-version="true"></script>

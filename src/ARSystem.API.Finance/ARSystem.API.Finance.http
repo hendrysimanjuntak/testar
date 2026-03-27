@@ -1,0 +1,6 @@
+@ARSystem.API.Finance_HostAddress = http://localhost:5053
+
+GET {{ARSystem.API.Finance_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

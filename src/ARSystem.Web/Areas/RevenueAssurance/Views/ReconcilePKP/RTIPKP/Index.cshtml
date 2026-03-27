@@ -1,0 +1,250 @@
+@{
+    ViewBag.Title = "RTI PKP";
+    ViewBag.Subtitle = "Please fill all this form.";
+    Layout = "_Layout";
+
+}
+
+<style>
+    .text-dashboard {
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    .custom-toggle-wrapper {
+        display: inline-block;
+        user-select: none;
+    }
+
+    .custom-toggle-input {
+        display: none;
+    }
+
+    .custom-toggle-box {
+        width: 100px;
+        height: 40px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        position: relative;
+        cursor: pointer;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-weight: 500;
+        background-color: #f1f1f1;
+    }
+
+    .custom-toggle-text {
+        width: 50%;
+        height: 100%;
+        text-align: center;
+        line-height: 30px;
+        z-index: 2;
+        position: relative;
+        color: #333;
+    }
+
+    .custom-toggle-slider {
+        position: absolute;
+        width: 50%;
+        height: 100%;
+        background-color: #0d6efd;
+        top: 0;
+        left: 0;
+        border-radius: 6px;
+        transition: transform 0.3s ease;
+        z-index: 1;
+    }
+
+    .custom-toggle-input:checked + .custom-toggle-box .custom-toggle-slider {
+        transform: translateX(100%);
+    }
+
+    .custom-toggle-input:checked + .custom-toggle-box .on {
+        color: #333;
+    }
+
+    .custom-toggle-input:checked + .custom-toggle-box .off {
+        color: white;
+    }
+
+    .custom-toggle-input:not(:checked) + .custom-toggle-box .on {
+        color: white;
+    }
+
+    .custom-toggle-input:not(:checked) + .custom-toggle-box .off {
+        color: #333;
+    }
+
+    .btnExcel {
+        background-color: #DFFDE0 !important;
+        color: #4CAF50 !important;
+        border: none !important;
+    }
+
+    .btnColumn {
+        background-color: #EBEDF2 !important;
+        color: #666666 !important;
+        border: none !important;
+    }
+
+    #tblSummary th, #tblSummary td {
+        border: 1px solid #dee2e6;
+    }
+
+    .parsley-errors-list {
+        color: red;
+        list-style: none;
+        margin: 5px 0 0 0;
+        padding: 0;
+        font-size: 13px;
+    }
+
+    input.parsley-error,
+    select.parsley-error,
+    textarea.parsley-error {
+        border-color: red !important;
+    }
+
+    .chk-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+    }
+
+        .chk-wrapper input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+    .chk-box {
+        width: 24px;
+        height: 24px;
+        border: 3px solid #555;
+        border-radius: 6px;
+        background: #fff;
+        position: relative;
+        pointer-events: none;
+    }
+
+    .chk-wrapper input:checked + .chk-box::after {
+        content: "";
+        position: absolute;
+        left: 7px;
+        top: 3px;
+        width: 6px;
+        height: 12px;
+        border: solid #0d6efd;
+        border-width: 0 3px 3px 0;
+        transform: rotate(45deg);
+    }
+
+</style>
+
+<!-- COUNT -->
+<div id="statistic" class="my-2">
+    <div class="row g-3">
+        <div class="col">
+            <div class="card stat-card stat-primary shadow-sm h-100">
+                <div class="card-body text-center py-3 px-2">
+                    <div class="stat-icon">
+                        <i class="bx bx-group"></i>
+                    </div>
+                    <div class="stat-label">Total Customer</div>
+                    <div class="stat-value" id="txttotalCustomer">0</div>
+                    <div class="stat-sublabel">Customer</div>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card stat-card stat-warning shadow-sm h-100">
+                <div class="card-body text-center py-3 px-2">
+                    <div class="stat-icon">
+                        <i class="bx bx-receipt"></i>
+                    </div>
+                    <div class="stat-label">Ready To Invoice</div>
+                    <div class="stat-value" id="txttotalReadyToInvoice">0</div>
+                    <div class="stat-sublabel">Customer</div>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card stat-card stat-success shadow-sm h-100">
+                <div class="card-body text-center py-3 px-2">
+                    <div class="stat-icon">
+                        <i class="bx bx-check-double"></i>
+                    </div>
+                    <div class="stat-label">RTI Done</div>
+                    <div class="stat-value" id="txttotalRTIDone">0</div>
+                    <div class="stat-sublabel">Customer</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TABLE -->
+<div id="summary" class="my-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow-sm">
+                <div class="card-header sneat-card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bx bx-table me-2" style="color: var(--primary-color);"></i>
+                        RTI PKP Result
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-left">
+                        <button type="button" id="btnAddRTI" class="btn btn-primary" title="Adding RTI Data.">
+                            <i class="bx bx-plus"></i>
+                            Add RTI
+                        </button>
+                    </div>
+                    <br />
+                    <br />
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered table-hover" id="tblSummary">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">
+                                        <div class="chk-custom">
+                                            <label class="chk-wrapper">
+                                                <input type="checkbox" id="checkboxAll">
+                                                <span class="chk-box"></span>
+                                            </label>
+                                        </div>
+                                    </th>
+                                    <th>Status</th>
+                                    <th>Deployment Group ID</th>
+                                    <th>Deployment Group Name</th>
+                                    <th>Term</th>
+                                    <th>Total Home Connected</th>
+                                    <th>Total Isolir</th>
+                                    <th>Start Invoice Date</th>
+                                    <th>End Invoice Date</th>
+                                    <th>Total Invoice Amount</th>
+                                    <th>Submitted Date</th>
+                                    <th>Return Category</th>
+                                    <th>Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="@Url.Content("~/js/RevenueAssurance/ReconcilePKP/RTIPKP/Index.js")" asp-append-version="true"></script>
+}
+

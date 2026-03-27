@@ -1,0 +1,125 @@
+﻿<section id="tenant-information-section">
+    <div class="card">
+        <div class="card-header sneat-card-header">
+            <h5 class="card-title mb-0">
+                <i class="bx bx-receipt me-2 text-primary"></i>
+                Summary
+            </h5>
+        </div>
+        <header class="card-header">
+            <div class="caption">
+                <strong class="caption-subject">BAPS Information</strong>
+            </div>
+        </header>
+
+        <div class="card-body">
+            <table class="table table-bordered" style="width:100%">
+                <tbody>
+                    <tr>
+                        <th width="15%" class="th-light-grey">Start Lease Date</th>
+                        <td width="35%" id="summaryStartLeaseDate"></td>
+                        <th width="15%" class="th-light-grey">End Lease Date</th>
+                        <td width="35%" id="summaryEndLeaseDate"></td>
+                    </tr>
+                    <tr>
+                        <th width="15%" class="th-light-grey">BAPS Date</th>
+                        <td width="35%" id="summaryBAPSDate"></td>
+                        <th width="15%" class="th-light-grey">BAPS No</th>
+                        <td width="35%" id="summaryBAPSNo"></td>
+                    </tr>
+                    <tr>
+                        <th width="15%" class="th-light-grey">Document BAPS</th>
+                        <td width="35%" id="summaryDocumentBAPS"></td>
+                        <th width="15%" class="th-light-grey">TotalSONumber</th>
+                        <td width="35%" id="summaryTotalSONumber"></td>
+                    </tr>
+                    <tr>
+                        <th width="15%"></th>
+                        <td width="35%"></td>
+                        <th width="15%" class="th-light-grey">Remark</th>
+                        <td width="35%" id="summaryRemark"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <header class="card-header">
+            <div class="caption">
+                <strong class="caption-subject">First Invoice</strong>
+            </div>
+        </header>
+        <div class="card-body">
+            <table class="table table-bordered" style="width:100%">
+                <tbody>
+                    <tr>
+                        <th width="15%" class="th-light-grey">Invoice Term Type</th>
+                        <td width="35%" id="summaryInvoiceTermType"></td>
+                        <th width="15%" class="th-light-grey">Customer Invoice</th>
+                        <td width="35%" id="summaryCustomerInvoice"></td>
+                    </tr>
+                    <tr>
+                        <th width="15%" class="th-light-grey">Company Invoice</th>
+                        <td width="35%" id="summaryCompanyInvoice"></td>
+                        <th width="15%" class="th-light-grey">First Invoice End Date</th>
+                        <td width="35%" id="summaryEndFirstInvoice"></td>
+                    </tr>
+                    <tr>
+                        <th width="15%" class="th-light-grey">Start First Invoice</th>
+                        <td width="35%" id="summaryStartFirstInvoice"></td>
+                        <th width="15%" class="th-light-grey">Base Lease Price</th>
+                        <td width="35%" id="summaryBaseLeasePrice"></td>
+                    </tr>
+                    <tr>
+                        <th width="15%" class="th-light-grey">Base Lease Currency</th>
+                        <td width="35%" id="summaryBaseLeaseCurrency"></td>
+                        <th width="15%" class="th-light-grey">Service Price</th>
+                        <td width="35%" id="summaryServicePrice"></td>
+                    </tr>
+                    <tr>
+                        <th width="15%" class="th-light-grey">Service Currency</th>
+                        <td width="35%" id="summaryServiceCurrency"></td>
+                        <th width="15%" class="th-light-grey">Total Amount</th>
+                        <td width="35%" id="summaryTotalAmount"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+        <div class="card-footer">
+            <div class="form-actions text-center">
+                <button type="button" class="btn btn-outline-secondary btnPrev">
+                    <i class="bx bx-arrow-back me-1"></i>Back
+                </button>
+                <button type="button" id="btnSubmit" class="btn btn-primary">
+                    <i class="bx bx-check me-1"></i>Submit
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="modal fade" id="modalDetailSO" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Detail Selected SONumbers</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <table id="tblDetailSO" class="table table-bordered table-striped w-100">
+                    <thead>
+                        <tr>
+                            <th width="50">No</th>
+                            <th>SO Number</th>
+                            <th>Site Name</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,294 @@
+@model ARSystem.Web.Areas.Dashboard.Models.FTTH.Homepass.IndexViewModel
+
+@{
+    ViewBag.Title = "Billing Monitoring";
+}
+
+@section Styles {
+    <style>
+[data-bs-theme="dark"]
+[data-bs-theme="dark"]
+
+[data-bs-theme="dark"]
+[data-bs-theme="dark"]
+.card-body.form .input-group .form-control {
+            border-color: var(--border-color);
+        }
+
+        [data-bs-theme="dark"]
+.datepicker {
+            font-size: 0.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color, #d9dee3);
+    
+            padding: 0.5rem;
+        }
+
+        .datepicker table {
+            width: 100%;
+        }
+
+        .datepicker table tr td,
+        .datepicker table tr th {
+            border-radius: 0.375rem;
+            padding: 0.35rem 0.5rem;
+            font-size: 0.75rem;
+            text-align: center;
+        }
+.datepicker table tr td.today,
+        .datepicker table tr td span.focused {
+            background: var(--primary-soft) !important;
+            color: var(--primary-color) !important;
+            border-radius: 0.375rem;
+        }
+
+        .datepicker table tr td:hover,
+        .datepicker table tr td span:hover {
+            background: var(--bg-light);
+            border-radius: 0.375rem;
+        }
+.datepicker .prev,
+        .datepicker .next {
+            color: var(--text-body, #697a8d);
+            font-size: 0.875rem;
+        }
+/* Custom Toggle (compact) */
+        .custom-toggle-wrapper {
+            display: inline-block;
+            user-select: none;
+        }
+
+        .custom-toggle-input {
+            display: none;
+        }
+
+        .custom-toggle-box {
+            width: 80px;
+            height: 30px;
+            border: 1px solid var(--border-color, #d9dee3);
+            border-radius: 0.375rem;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 500;
+            background-color: var(--bg-light);
+        }
+
+        .custom-toggle-text {
+            width: 50%;
+            height: 100%;
+            text-align: center;
+            line-height: 28px;
+            z-index: 2;
+            position: relative;
+            color: var(--text-heading, #566a7f);
+        }
+
+        .custom-toggle-slider {
+            position: absolute;
+            width: 50%;
+            height: 100%;
+            background-color: var(--primary-color);
+            top: 0;
+            left: 0;
+            border-radius: 0.375rem;
+            transition: transform 0.3s ease;
+            z-index: 1;
+        }
+
+        .custom-toggle-input:checked + .custom-toggle-box .custom-toggle-slider { transform: translateX(100%); }
+        .custom-toggle-input:checked + .custom-toggle-box .on { color: var(--text-heading, #566a7f); }
+        .custom-toggle-input:checked + .custom-toggle-box .off { color: white; }
+        .custom-toggle-input:not(:checked) + .custom-toggle-box .on { color: white; }
+        .custom-toggle-input:not(:checked) + .custom-toggle-box .off { color: var(--text-heading, #566a7f); }
+#tblSummary th, #tblSummary td {
+            border: 1px solid var(--border-color, #e9ecef);
+        }
+
+        [data-bs-theme="dark"] #tblSummary th,
+        [data-bs-theme="dark"] #tblSummary td {
+            border-color: #444564;
+        }
+.card-datatable { padding: 0 0.75rem 0.75rem; }
+        .table.border-top { border-top: 1px solid var(--border-color, #d9dee3) !important; }
+[data-bs-theme="dark"]
+</style>
+}
+
+<div id="filter">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header sneat-card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bx bx-filter-alt me-2" style="color: var(--primary-color);"></i>Filter
+                    </h5>
+                </div>
+                <div class="card-body form">
+                    <form id="formFilter" class="form-horizontal ar-text-color" role="form">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="row align-items-center">
+                                    <label class="col-md-4 col-form-label">Company</label>
+                                    <div class="col-md-8">
+                                        <select asp-for="CompanyId" class="form-control text-center" disabled></select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row align-items-center">
+                                    <label class="col-md-4 col-form-label">Operator</label>
+                                    <div class="col-md-8">
+                                        <select asp-for="OperatorId" class="form-control text-center"></select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="row align-items-center">
+                                    <label class="col-md-4 col-form-label">Billing Period</label>
+                                    <div class="col-md-8">
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bx bx-calendar"></i></span>
+                                            <input type="text" id="StartPeriod" class="form-control text-center" placeholder="Start">
+                                            <span class="input-group-text">to</span>
+                                            <input type="text" id="EndPeriod" class="form-control text-center" placeholder="End">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row align-items-center">
+                                    <label class="col-md-4 col-form-label">Amount Mode</label>
+                                    <div class="col-md-8">
+                                        <div class="custom-toggle-wrapper">
+                                            <input type="checkbox" id="toggleAmount" class="custom-toggle-input">
+                                            <label for="toggleAmount" class="custom-toggle-box">
+                                                <span class="custom-toggle-text on">Off</span>
+                                                <span class="custom-toggle-text off">On</span>
+                                                <span class="custom-toggle-slider"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center">
+                    <button type="button" id="btnReset" class="btn btn-outline-secondary btn-sm me-2">
+                        <i class="bx bx-reset me-1"></i>Reset
+                    </button>
+                    <button type="button" id="btnSearch" class="btn btn-primary btn-sm">
+                        <i class="bx bx-search me-1"></i>Search
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="statistic" class="my-2">
+    <div class="row g-3">
+        <div class="col">
+            <div class="card stat-card stat-primary shadow-sm h-100">
+                <div class="card-body text-center py-3 px-2">
+                    <div class="stat-icon">
+                        <i class="bx bx-dollar-circle"></i>
+                    </div>
+                    <div class="stat-label">Monthly Recurring Cost</div>
+                    <div class="stat-value" id="MRC">0</div>
+                    <div class="stat-sublabel">Million</div>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card stat-card stat-info shadow-sm h-100">
+                <div class="card-body text-center py-3 px-2">
+                    <div class="stat-icon">
+                        <i class="bx bx-credit-card"></i>
+                    </div>
+                    <div class="stat-label">One Time Charge</div>
+                    <div class="stat-value" id="OTC">0</div>
+                    <div class="stat-sublabel">Million</div>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card stat-card stat-danger shadow-sm h-100">
+                <div class="card-body text-center py-3 px-2">
+                    <div class="stat-icon">
+                        <i class="bx bx-plug"></i>
+                    </div>
+                    <div class="stat-label">HC Installation</div>
+                    <div class="stat-value" id="HCInstallation">0</div>
+                    <div class="stat-sublabel">Homepass</div>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card stat-card stat-warning shadow-sm h-100">
+                <div class="card-body text-center py-3 px-2">
+                    <div class="stat-icon">
+                        <i class="bx bx-transfer-alt"></i>
+                    </div>
+                    <div class="stat-label">HC Uninstallation</div>
+                    <div class="stat-value" id="HCUninstallation">0</div>
+                    <div class="stat-sublabel">Homepass</div>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card stat-card stat-orange shadow-sm h-100">
+                <div class="card-body text-center py-3 px-2">
+                    <div class="stat-icon">
+                        <i class="bx bx-pie-chart-alt-2"></i>
+                    </div>
+                    <div class="stat-label">Percentage</div>
+                    <div class="stat-value" id="Percentage">0</div>
+                    <div class="stat-sublabel">Percent %</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="summary" class="my-2">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow-sm">
+                <div class="card-header sneat-card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bx bx-table me-2" style="color: var(--primary-color);"></i>Summary Detail
+                    </h5>
+                </div>
+                <div class="card-datatable">
+                    <table class="table border-top table-bordered" id="tblSummary">
+                        <thead>
+                            <tr>
+                                <th class="text-center">Customer</th>
+                                <th class="text-center">Homepass Done</th>
+                                <th class="text-center">Homeconnected Submitted</th>
+                                <th class="text-center">Homeconnected Approved</th>
+                                <th class="text-center">Homeconnected Rejected</th>
+                                <th class="text-center">Total</th>
+                                <th class="text-center">Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="@Url.Content("~/js/Dashboard/FTTH/Billing/Index.js")" asp-append-version="true"></script>
+}

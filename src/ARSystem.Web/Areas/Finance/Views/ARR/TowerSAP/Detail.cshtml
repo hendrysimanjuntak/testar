@@ -1,0 +1,208 @@
+﻿@{
+    ViewBag.Title = "Tower SAP";
+    Layout = "_Layout";
+}
+
+<input type="hidden" id="headerID" name="headerID" value="@ViewBag.ID" />
+
+<div class="row mb-4" style="margin-top:-35px;">
+    <div class="col-12">
+        <p>Please fill the necessary information to search Invoices</p>
+    </div>
+</div>
+
+<div id="pnlInvoiceInformation">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <div class="caption font-blue-steel">
+                <i class="fa-solid fa-circle-info"></i>
+                <span class="caption-subject">Invoice Information</span>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 ar-text-color">
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Company Invoice</div>
+                        <div id="txtCompanyInvoice" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Customer Invoice</div>
+                        <div id="txtCustomerInvoice" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Invoice Number</div>
+                        <div id="txtInvoiceNumber" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Paid Date</div>
+                        <div id="txtPaidDate" class="col-md-6 border p-2"></div>
+                    </div>
+                </div>
+                <div class="col-md-6 ar-text-color">
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Receipt</div>
+                        <div id="txtReceipt" class="col-md-6 border p-2">
+                            <button type="button" class="btn btn-primary" id="btnDownloadReceipt" style="padding: 4px 8px; font-size: 12px; border-radius: 4px;">
+                                Download
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Receipt Date</div>
+                        <div id="txtReceiptDate" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">PIC Internal</div>
+                        <div id="txtPICInternal" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Payment Bank</div>
+                        <div id="txtPaymentBank" class="col-md-6 border p-2"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" style="margin-top:30px;">
+                <div class="col-md-12">
+                    <h5 class="ar-text-color mb-3">Document Payment</h5>
+                    <hr>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 ar-text-color">
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Document Payment No.</div>
+                        <div id="txtDocumentPaymentNo" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Company Code</div>
+                        <div id="txtCompanyCode" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Bank Name</div>
+                        <div id="txtBankName" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Bank Account Number</div>
+                        <div id="txtBankAccountNumber" class="col-md-6 border p-2"></div>
+                    </div>
+                </div>
+                <div class="col-md-6 ar-text-color">
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Currency</div>
+                        <div id="txtCurrency" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Payment Date</div>
+                        <div id="txtPaymentDate" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Total Payment</div>
+                        <div id="txtTotalPayment" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Description</div>
+                        <div id="txtDescription" class="col-md-6 border p-2"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" style="margin-top:30px;">
+                <div class="col-md-12">
+                    <h5 class="ar-text-color mb-3">AR Monitoring</h5>
+                    <hr>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 ar-text-color">
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Currency</div>
+                        <div id="txtARCurrency" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Sub Total</div>
+                        <div id="txtSubTotal" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">DPP Amount</div>
+                        <div id="txtDPPAmount" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">VAT (12%)</div>
+                        <div id="txtVAT" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Include PPH</div>
+                        <div id="txtIncludePPH" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">PPF Amount (10%)</div>
+                        <div id="txtPPFAmount" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Penalty After Tax Amount</div>
+                        <div id="txtPenaltyAfterTax" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Detail Amount</div>
+                        <div id="txtDetailAmount" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Partial Paid</div>
+                        <div id="txtPartialPaid" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Balance Invoice</div>
+                        <div id="txtBalanceInvoice" class="col-md-6 border p-2"></div>
+                    </div>
+                </div>
+                <div class="col-md-6 ar-text-color">
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Total Invoice Include Tax</div>
+                        <div id="txtTotalInvoiceIncludeTax" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Paid Amount</div>
+                        <div id="txtPaidAmount" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Rounding</div>
+                        <div id="txtRounding" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">WAPU</div>
+                        <div id="txtWAPU" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">RTGS</div>
+                        <div id="txtRTGS" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Penalty Amount</div>
+                        <div id="txtPenaltyAmount" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Expired PPN</div>
+                        <div id="txtExpiredPPN" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Expired PPN Amount</div>
+                        <div id="txtExpiredPPNAmount" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Payment Type</div>
+                        <div id="txtPaymentType" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Balance</div>
+                        <div id="txtBalance" class="col-md-6 border p-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="@Url.Content("~/js/FIN/ARR/TowerSAP/Detail.js")" asp-append-version="true"></script>
+}

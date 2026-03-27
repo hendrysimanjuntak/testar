@@ -1,0 +1,338 @@
+﻿<style>
+    table.dataTable {
+        width: 100% !important;
+    }
+
+    .select-doc-checkbox {
+        transform: scale(1.3);
+        margin: 0 4px;
+        cursor: pointer;
+    }
+
+    #tblDocumentPayment td,
+    #tblDocumentPayment th {
+        white-space: nowrap;
+    }
+
+    .dataTables_scrollBody {
+        overflow-x: auto !important;
+    }
+
+    #tblDocumentPayment tr.row-selected {
+        background-color: rgba(13,110,253,.15) !important;
+    }
+
+
+
+</style>
+<section id="single-section">
+    <section id="invoice-information-section">
+        <div class="card">
+            <div class="card-header sneat-card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bx bx-info-circle me-2 text-primary"></i>
+                    Invoice Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="col-md-3">
+                    <button type="button" id="btnViewPaymentHistory" class="btn btn-primary btn-sm">
+                        <i class="bx bx-show me-1"></i> View Payment History
+                    </button>
+                </div>
+                <table class="table table-bordered mt-4" style="width:100%">
+                    <tr>
+                        <th width="15%" class="th-light-grey">Company Invoice</th>
+                        <td width="35%" id="CompanyInvoiceHistory"></td>
+                        <th width="15%" class="th-light-grey">Receipt Date</th>
+                        <td width="35%" id="ReceiptDateHistory"></td>
+                    </tr>
+                    <tr>
+                        <th width="15%" class="th-light-grey">Customer Invoice</th>
+                        <td width="35%" id="CustomerInvoiceHistory"></td>
+                        <th width="15%" class="th-light-grey">PIC Internal</th>
+                        <td width="35%" id="PICInternalHistory"></td>
+                    </tr>
+                    <tr>
+                        <th width="15%" class="th-light-grey">Invoice Number</th>
+                        <td width="35%" id="InvoiceNumberHistory"></td>
+                        <th width="15%" class="th-light-grey">Payment Bank</th>
+                        <td width="35%" id="PaymentBankHistory"></td>
+                    </tr>
+                </table>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group row mb-3">
+                            <label for="dpPaidDate" class="col-md-4 col-form-label text-md-start">Paid Date <span class="text-danger">*</span></label>
+                            <div class="col-md-8">
+                                <div class="input-group">
+                                    <input type="text" id="dpPaidDate" class="form-control datepicker" required
+                                           data-parsley-required-message="Paid Date is required" />
+                                    <span class="input-group-text">
+                                        <i class="bx bx-calendar"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group row mb-3 align-items-center">
+                            <label class="col-md-4 col-form-label text-md-start">
+                                Receipt
+                            </label>
+
+                            <div class="col-md-8">
+                                <button type="button"
+                                        id="btnDownloadReceipt"
+                                        class="btn btn-primary text-white">
+                                    <i class="bx bx-download me-2"></i>
+                                    Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="document-payment-section">
+        <div class="card">
+            <div class="card-header sneat-card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bx bx-edit me-2 text-primary"></i>
+                    Document Payment
+                </h5>
+            </div>
+            <div class="card-body">
+                <table id="tblDocumentPayment" class="table table-striped table-bordered table-hover w-100 nowrap">
+                    <thead>
+                        <tr>
+                            <th>Select</th>
+                            <th>Document Payment</th>
+                            <th>Company Code</th>
+                            <th>Payment Date</th>
+                            <th>Currency</th>
+                            <th>Total Payment</th>
+                            <th>Bank Name</th>
+                            <th>Bank Account Number</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="ar-monitoring-section">
+        <div class="card">
+            <div class="card-header sneat-card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bx bx-bar-chart-alt-2 me-2 text-primary"></i>
+                    AR Monitoring
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group row mb-3">
+                            <label for="tbCurrency" class="col-md-4 col-form-label text-md-start">Currency</label>
+                            <div class="col-md-8">
+                                <input type="text" id="tbCurrency" class="form-control" readonly/>
+                            </div>
+                        </div>
+                        <div class="form-group row mb-3">
+                            <label for="tbSubTotal" class="col-md-4 col-form-label text-md-start">Sub Total</label>
+                            <div class="col-md-8">
+                                <input type="text" id="tbSubTotal" class="form-control" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row mb-3">
+                            <label for="tbDPPAmount" class="col-md-4 col-form-label text-md-start">DPP Amount</label>
+                            <div class="col-md-8">
+                                <input type="text" id="tbDPPAmount" class="form-control" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row mb-3">
+                            <label for="tbVAT" class="col-md-4 col-form-label text-md-start">VAT (12%)</label>
+                            <div class="col-md-8">
+                                <input type="text" id="tbVAT" class="form-control" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row mb-3">
+                            <label for="ddlPPHType" class="col-md-4 col-form-label text-md-start">
+                                PPH Type
+                            </label>
+                            <div class="col-md-8">
+                                <select id="ddlPPHType" class="form-control"></select>
+                            </div>
+                        </div>
+                        <div class="form-group row mb-3">
+                            <label for="tbPPHAmount" class="col-md-4 col-form-label text-md-start">PPH Amount</label>
+                            <div class="col-md-8">
+                                <input type="text" id="tbPPHAmount" class="form-control" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row mb-3">
+                            <label for="tbPenaltyAfterTaxAmount" class="col-md-4 col-form-label text-md-start">Penalty After Tax Amount</label>
+                            <div class="col-md-8">
+                                <input type="text" id="tbPenaltyAfterTaxAmount" class="form-control" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row mb-3">
+                            <label for="tbDealAmount" class="col-md-4 col-form-label text-md-start">Deal Amount</label>
+                            <div class="col-md-8">
+                                <input type="text" id="tbDealAmount" class="form-control" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row mb-3">
+                            <label for="tbPartialPaid" class="col-md-4 col-form-label text-md-start">Partial Paid</label>
+                            <div class="col-md-8">
+                                <input type="text" id="tbPartialPaid" class="form-control" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row mb-3">
+                            <label for="tbBalanceInvoice" class="col-md-4 col-form-label text-md-start">Balance Invoice</label>
+                            <div class="col-md-8">
+                                <input type="text" id="tbBalanceInvoice" class="form-control" readonly />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group row mb-3">
+                            <label for="tbTotalInvoiceIncludeTax" class="col-md-4 col-form-label text-md-start">Total Invoice Include Tax</label>
+                            <div class="col-md-8">
+                                <input type="text" id="tbTotalInvoiceIncludeTax" class="form-control" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row mb-3">
+                            <label for="tbPaidAmount" class="col-md-4 col-form-label text-md-start">Paid Amount</label>
+                            <div class="col-md-8">
+                                <input type="text" id="tbPaidAmount" class="form-control amount-input" />
+                            </div>
+                        </div>
+                        <div class="form-group row mb-3">
+                            <label for="tbRounding" class="col-md-4 col-form-label text-md-start">Rounding</label>
+                            <div class="col-md-8">
+                                <input type="text" id="tbRounding" class="form-control amount-input" />
+                            </div>
+                        </div>
+                        <div class="form-group row mb-3">
+                            <label for="tbWAPU" class="col-md-4 col-form-label text-md-start">WAPU</label>
+                            <div class="col-md-8">
+                                <input type="text" id="tbWAPU" class="form-control amount-input" />
+                            </div>
+                        </div>
+                        <div class="form-group row mb-3">
+                            <label for="tbRTGS" class="col-md-4 col-form-label text-md-start">RTGS</label>
+                            <div class="col-md-8">
+                                <input type="text" id="tbRTGS" class="form-control amount-input" />
+                            </div>
+                        </div>
+                        <div class="form-group row mb-3">
+                            <label for="tbPenalty" class="col-md-4 col-form-label text-md-start">Penalty</label>
+                            <div class="col-md-8">
+                                <input type="text" id="tbPenalty" class="form-control amount-input" />
+                            </div>
+                        </div>
+                        <div class="form-group row mb-3 align-items-center">
+                            <label class="control-label col-md-4">PPN Expired</label>
+
+                            <div class="col-md-8">
+                                <label class="switch-swap">
+                                    <input type="checkbox" id="cbPPNExpired">
+                                    <div class="swap-track">
+                                        <div class="swap-bg"></div>
+                                        <span class="swap-option no">No</span>
+                                        <span class="swap-option yes">Yes</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group row mb-3">
+                            <label for="tbPPNExpiredAmount" class="col-md-4 col-form-label text-md-start">
+                                PPN Expired Amount
+                            </label>
+                            <div class="col-md-8">
+                                <input type="text" id="tbPPNExpiredAmount" class="form-control amount-input" />
+                            </div>
+                        </div>
+                        <div class="form-group row mb-3">
+                            <label for="tbPaymentType" class="col-md-4 col-form-label text-md-start">Payment Type</label>
+                            <div class="col-md-8">
+                                <input type="text" id="tbPaymentType" class="form-control" readonly />
+                            </div>
+                        </div>
+                        <div class="form-group row mb-3">
+                            <label for="tbBalance" class="col-md-4 col-form-label text-md-start">Balance</label>
+                            <div class="col-md-8">
+                                <input type="text" id="tbBalance" class="form-control amount-input" readonly />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="form-actions text-center">
+                    <button type="button" class="btn btn-outline-secondary btnPrev">
+                        <i class="bx bx-arrow-back me-1"></i>Back
+                    </button>
+                    <button type="button" id="btnSubmit" class="btn btn-primary">
+                        <i class="bx bx-check me-1"></i>Submit
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+</section>
+
+<div class="modal fade" id="modalInvoiceNumber" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div style="text-align:left; font-weight:500; font-size:18px; display:flex; align-items:center;">
+                    <span>Select Invoice Number</span>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <div class="table-responsive" style="overflow-x:auto;">
+                    <table class="table table-bordered table-hover w-100 nowrap"
+                           id="tblInvoiceNumber">
+                        <thead class="table-light">
+                            <tr>
+                                <th width="80">Action</th>
+                                <th>Invoice Status</th>
+                                <th>Invoice Number</th>
+                                <th>Invoice Temp</th>
+                                <th>Invoice Date</th>
+                                <th>Invoice Term Type</th>
+                                <th>Company Invoice</th>
+                                <th>Customer Invoice</th>
+                                <th>Aging Days</th>
+                                <th>PIC Internal</th>
+                                <th>PPH Type</th>
+                                <th style="display:none;">Is PPN Expired</th>
+                                <th style="display:none;">PPN Expired Amount</th>
+                                <th>Loss PPN Amount</th>
+                                <th>Penalty Amount</th>
+                                <th>Total Invoice</th>
+                                <th style="display:none;">Receipt Date</th>
+                                <th style="display:none;">Payment Bank</th>
+                            </tr>
+                        </thead>
+
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="modal-footer justify-content-center pt-2">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

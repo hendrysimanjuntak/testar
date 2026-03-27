@@ -1,0 +1,3123 @@
+﻿@using ARSystem.Application.DTOs.Master
+@using ARSystem.Application.Security
+@using ARSystem.Web.Helper
+@using Microsoft.Extensions.Options
+@using SecureAccessServiceReference
+@using System.Security.Claims
+@inject IOptions<ARSystem.Web.Models.ApiModulesSettings> ApiSettings
+
+@{
+	var allMenuItems = ViewData["UserMenu"] as List<vwUserMenuNew> ?? new List<vwUserMenuNew>();
+	var companies = ViewData["AllCompanies"] as List<UserCompanyDto> ?? new List<UserCompanyDto>();
+	var selectedCompany = ViewData["SelectedCompany"] as UserCompanyDto;
+	string userFullName = "Unknown User";
+	if (ViewBag.UserFullName != null)
+	{
+		userFullName = ViewBag.UserFullName.ToString();
+	}
+	else
+	{
+		userFullName = (User as ClaimsPrincipal)?.FindFirst(CustomClaimTypes.FullName)?.Value ?? "Guest";
+	}
+
+	string userAvatarUrl = "assets/images/profile/pic1.jpg";
+	if (ViewBag.UserAvatar != null)
+	{
+		userAvatarUrl = ViewBag.UserAvatar.ToString();
+	}
+	else
+	{
+		userAvatarUrl = (User as ClaimsPrincipal)?.FindFirst(CustomClaimTypes.Avatar)?.Value ?? "assets/images/profile/pic1.jpg";
+	}
+
+	string userPosition = "Unknown Position";
+	if (ViewBag.UserPosition != null)
+	{
+		userPosition = ViewBag.UserPosition.ToString();
+	}
+	else
+	{
+		// Fallback ke Claims
+		userPosition = (User as ClaimsPrincipal)?.FindFirst(CustomClaimTypes.PositionName)?.Value ?? "-";
+	}
+}
+
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ARSystem</title>
+
+    <!-- Performance Optimizations -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+
+    <!-- Google Fonts: Public Sans (Sneat Pro default font) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Favicon (LOCAL) -->
+    <link rel="shortcut icon" href="@Url.Content("~/assets/media/logos/favicon.png")" />
+    <!-- Boxicons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <!-- Select2 (CDN) -->
+    <link href="~/assets/vendor/select2/css/select2.min.css" rel="stylesheet" asp-append-version="true" />
+    <!-- Chartist Vendor (LOCAL) -->
+    <link href="~/assets/vendor/chartist/css/chartist.min.css" rel="stylesheet" type="text/css" asp-append-version="true" />
+    <!-- Bootstrap Select Vendor (LOCAL) -->
+    <link href="~/assets/vendor/bootstrap-select/dist/css/bootstrap-select.min.css" rel="stylesheet" type="text/css" asp-append-version="true" />
+
+    <!-- Toastr -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+
+    <!-- Bootstrap Datepicker -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-datepicker@1.10.0/dist/css/bootstrap-datepicker3.min.css" />
+    <!-- SmartWizard -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/smartwizard@6/dist/css/smart_wizard_all.min.css" />
+    <!-- DataTables FixedColumns -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/fixedcolumns/4.3.0/css/fixedColumns.dataTables.min.css" />
+
+    <!-- Sneat Pro Common Styles -->
+    <link rel="stylesheet" href="~/css/sneat-common.css" asp-append-version="true" />
+
+    <!-- Theme Customizer Styles -->
+    <link rel="stylesheet" href="~/css/theme-customizer.css" asp-append-version="true" />
+    <!-- Seasonal Themes -->
+    <link rel="stylesheet" href="~/css/theme-ramadan-green.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/theme-ramadan-blue.css" asp-append-version="true" />
+
+    <style>
+        :root {
+            --sidebar-width: 260px;
+            --sidebar-collapsed-width: 64px;
+            --navbar-height: 56px;
+
+            /* PRIMARY — default Blue, overridden by theme-init script below */
+            --primary-color: #0d6efd;
+            --primary-hover: #0d6efd;
+            --primary-accent: #0d6efd;
+            --primary-accent-rgb: 13, 110, 253;
+            --primary-soft: rgba(13, 110, 253, 0.16);
+
+            /* DANGER (Darker Red) */
+            --danger-color: #b02a37;
+            --danger-hover: #dc3545;
+            --danger-soft: rgba(176, 42, 55, 0.16);
+
+            /* SUCCESS (Darker Green) */
+            --success-color: #157347;
+            --success-hover: #198754;
+            --success-soft: rgba(21, 115, 71, 0.16);
+
+            /* WARNING (KUNING) */
+            --warning-color: #ff9f43;
+            --warning-hover: #e6892e;
+            --warning-soft: rgba(255, 159, 67, 0.16);
+
+            /* INFO (BIRU MUDA) */
+            --info-color: #0dcaf0;
+            --info-hover: #31d2f2;
+            --info-soft: rgba(13, 202, 240, 0.16);
+
+            /* BACKGROUND */
+            --bg-light: #f5f5f9;
+            --bg-dark: #232333;
+            --sidebar-bg: #ffffff;
+            --sidebar-dark-bg: #2b2c40;
+            --menu-hover-bg: rgba(13, 110, 253, 0.08);
+            --shadow-sm: 0 0.125rem 0.25rem rgba(0,0,0,0.075);
+            --shadow-lg: 0 0.5rem 1rem rgba(0,0,0,0.15);
+            --transition-speed: 0.3s;
+
+            /* TEXT COLORS */
+            --text-heading: #566a7f;
+            --text-body: #697a8d;
+            --text-muted: #a1acb8;
+            --border-color: #d9dee3;
+            --card-bg: #ffffff;
+        }
+    </style>
+
+    <!-- Instant theme init — runs BEFORE render to prevent color flash -->
+    <script>
+        (function() {
+            var c = document.cookie;
+            function gc(n) { var v = '; ' + c; var p = v.split('; ' + n + '='); if (p.length === 2) return p.pop().split(';').shift(); return null; }
+            function sc(n, v) { var d = new Date(); d.setTime(d.getTime() + 365*24*60*60*1000); document.cookie = n+'='+v+';expires='+d.toUTCString()+';path=/'; }
+            var hex = gc('primaryColor');
+            var mode = gc('themeMode');
+            var season = gc('themeSeason');
+            if (season === null) season = 'ramadan-blue'; // Default to Ramadan Blue
+
+            var r = document.documentElement;
+            /* Migrate old Indigo default */
+            if (hex && hex.toLowerCase() === '#696cff') { hex = '#0d6efd'; sc('primaryColor', hex); }
+            if (mode) { r.setAttribute('data-bs-theme', mode); r.setAttribute('data-theme', mode); }
+            if (season) {
+                r.setAttribute('data-theme-season', season);
+                /* Override primary color with seasonal color */
+                if (season === 'ramadan-green') { hex = '#1B7A3D'; }
+                else if (season === 'ramadan-blue') {
+                    hex = '#D4A017'; // Force Ramadan Blue (Gold primary)
+                    r.style.setProperty('--primary-accent-rgb', '212, 160, 23');
+                    r.style.setProperty('--primary-soft', 'rgba(212, 160, 23, 0.16)');
+                    r.style.setProperty('--menu-hover-bg', 'rgba(212, 160, 23, 0.08)');
+                }
+            }
+            if (hex) {
+                var m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+                var rgb = m ? parseInt(m[1],16)+', '+parseInt(m[2],16)+', '+parseInt(m[3],16) : '13, 110, 253';
+                r.style.setProperty('--primary-accent', hex);
+                r.style.setProperty('--primary-accent-rgb', rgb);
+                r.style.setProperty('--primary-color', hex);
+                r.style.setProperty('--primary-hover', hex);
+                r.style.setProperty('--primary-soft', 'rgba('+rgb+', 0.16)');
+                r.style.setProperty('--menu-hover-bg', 'rgba('+rgb+', 0.08)');
+            }
+        })();
+    </script>
+
+    <style>
+        body {
+            font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        /* Spinner Overlay Styles */
+        #global-spinner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(255, 255, 255, 0.8);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.3s ease-out;
+        }
+
+        [data-bs-theme="dark"] #global-spinner {
+            background-color: rgba(35, 35, 51, 0.9);
+        }
+
+        .spinner-border-lg {
+            width: 3rem;
+            height: 3rem;
+            border-width: 0.25em;
+        }
+
+        /* Hide spinner when loaded */
+        .spinner-hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* Ensure content is pushed down for fixed navbar */
+        @* body {
+            padding-top: var(--navbar-height);
+        } *@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 14px;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #646e78; /* User requested default styling, this color is good */
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative; /* For relative positioning context */
+        }
+
+        [data-bs-theme="dark"] body {
+            background-color: var(--bg-dark);
+            color: #cfd3ec;
+        }
+
+
+        /* Consistent text color for all elements */
+        h1, h2, h3, h4, h5, h6,
+        .h1, .h2, .h3, .h4, .h5, .h6 {
+            color: #566a7f;
+        }
+
+        [data-bs-theme="dark"] h1, [data-bs-theme="dark"] h2,
+        [data-bs-theme="dark"] h3, [data-bs-theme="dark"] h4,
+        [data-bs-theme="dark"] h5, [data-bs-theme="dark"] h6,
+        [data-bs-theme="dark"] .h1, [data-bs-theme="dark"] .h2,
+        [data-bs-theme="dark"] .h3, [data-bs-theme="dark"] .h4,
+        [data-bs-theme="dark"] .h5, [data-bs-theme="dark"] .h6 {
+            color: #e9ecef;
+        }
+
+        table, .table,
+        th, td,
+        label,
+        .form-label,
+        .form-control,
+        .form-select,
+        .card-title,
+        .card-text,
+        p, span, div, a:not(.btn) {
+            color: inherit;
+        }
+
+        .table > :not(caption) > * > * {
+            color: #646e78;
+        }
+
+        [data-bs-theme="dark"] .table > :not(caption) > * > * {
+            color: #cfd3ec;
+        }
+
+        .table > thead > tr > th {
+            color: #566a7f;
+            font-weight: 600;
+        }
+
+        [data-bs-theme="dark"] .table > thead > tr > th {
+            color: #a3a4b9;
+        }
+
+        /* ===== DataTable Button Colors (Global) ===== */
+        /* Copy button — dark yellow */
+        .dt-buttons .buttons-copy,
+        .dt-buttons .btn.buttons-copy,
+        .dt-buttons .ar-dt-button-copy {
+            background-color: #FFF3CD !important;
+            color: #997404 !important;
+            border: 1px solid #FFDA6A !important;
+            font-weight: 500 !important;
+        }
+
+        /* Excel/Export button — dark green */
+        .dt-buttons .buttons-excel,
+        .dt-buttons .btn.buttons-excel,
+        .dt-buttons .ar-dt-button-excel,
+        .dt-buttons .dt-button[title="Export to Excel"] {
+            background-color: #D1E7DD !important;
+            color: #0A6640 !important;
+            border: 1px solid #A3CFBB !important;
+            font-weight: 500 !important;
+        }
+
+        /* Column button — clean gray */
+        .dt-buttons .buttons-colvis,
+        .dt-buttons .btn.buttons-colvis,
+        .dt-buttons .ar-dt-button-columns {
+            background-color: #E2E3E5 !important;
+            color: #41464B !important;
+            border: 1px solid #D3D6D8 !important;
+            font-weight: 500 !important;
+        }
+
+        /* ===== Column Visibility Dropdown — Scrollable, Below Button ===== */
+        .dt-buttons {
+            position: relative;
+        }
+
+        .dt-button-collection {
+            position: absolute !important;
+            top: 100% !important;
+            right: 0 !important;
+            left: auto !important;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 0.5rem 0;
+            border-radius: 0.5rem;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+            border: 1px solid #d9dee3;
+            background: #fff;
+            z-index: 1050;
+            min-width: 180px;
+        }
+
+        .dt-button-collection .dt-button {
+            padding: 0.35rem 1rem;
+            font-size: 0.8125rem;
+            border: none !important;
+            background: transparent !important;
+            color: #566a7f;
+            display: block;
+            width: 100%;
+            text-align: left;
+        }
+
+        .dt-button-collection .dt-button:hover {
+            background-color: #f5f5f9 !important;
+        }
+
+        .dt-button-collection .dt-button.active {
+            background-color: rgba(13, 110, 253, 0.08) !important;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        [data-bs-theme="dark"] .dt-button-collection {
+            background-color: #2b2c40;
+            border-color: #444564;
+        }
+
+        [data-bs-theme="dark"] .dt-button-collection .dt-button {
+            color: #cfd3ec;
+        }
+
+        [data-bs-theme="dark"] .dt-button-collection .dt-button:hover {
+            background-color: rgba(255, 255, 255, 0.05) !important;
+        }
+
+        /* Hide the DataTables default backdrop overlay */
+        .dt-button-background {
+            display: none !important;
+        }
+
+        /* ===== Favorite Star Button ===== */
+        .page-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .page-header .page-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #566a7f;
+            margin-bottom: 0;
+        }
+
+        [data-bs-theme="dark"] .page-header .page-title {
+            color: #cfd3ec;
+        }
+
+        .page-header .page-subtitle {
+            font-size: 0.8125rem;
+            color: #a1acb8;
+            margin-left: auto;
+        }
+
+        .favorite-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.25rem;
+            font-size: 1.25rem;
+            color: #a1acb8;
+            transition: all 0.2s ease;
+            line-height: 1;
+            border-radius: 0.25rem;
+        }
+
+        .favorite-btn:hover {
+            color: #ffc107;
+            transform: scale(1.2);
+        }
+
+        .favorite-btn.is-favorite {
+            color: #ffc107;
+        }
+
+        .favorite-btn.is-favorite:hover {
+            color: #e0a800;
+        }
+
+        [data-bs-theme="dark"] .favorite-btn {
+            color: #6c6d8e;
+        }
+
+        [data-bs-theme="dark"] .favorite-btn:hover,
+        [data-bs-theme="dark"] .favorite-btn.is-favorite {
+            color: #ffc107;
+        }
+
+        /* Quick Access — remove button */
+        .btn-remove-fav {
+            position: absolute;
+            top: 4px;
+            right: 6px;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            color: #a1acb8;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .quick-card:hover .btn-remove-fav {
+            opacity: 1;
+        }
+
+        .btn-remove-fav:hover {
+            color: #ea5455;
+        }
+
+        .quick-card-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--sidebar-bg);
+            border-right: 1px solid rgba(0, 0, 0, 0.06);
+            transition: width var(--transition-speed) ease;
+            z-index: 1040;
+            overflow: visible;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.03);
+        }
+
+        [data-bs-theme="dark"] .sidebar {
+            background: var(--sidebar-dark-bg);
+            border-color: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* State untuk collapse desktop besar */
+        @@media (min-width: 992px) {
+            /* Sidebar collapse */
+            .sidebar.collapsed {
+                width: var(--sidebar-collapsed-width);
+            }
+            /* Main content ikut collapse */
+            .sidebar.collapsed ~ .main-content {
+                margin-left: var(--sidebar-collapsed-width);
+                width: calc(100% - var(--sidebar-collapsed-width));
+            }
+            /* Hover expand */
+            .sidebar.collapsed:hover {
+                width: var(--sidebar-width);
+                box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
+            }
+
+            /* --- Hide text/badge when collapsed --- */
+            .sidebar.collapsed .app-brand-text,
+            .sidebar.collapsed .menu-text-wrapper,
+            .sidebar.collapsed .menu-badge {
+                opacity: 0;
+                width: 0;
+                max-width: 0;
+                margin: 0;
+                padding: 0;
+                flex: 0 0 0;
+                overflow: hidden;
+                white-space: nowrap;
+                transition: opacity 0.15s ease, width 0.15s ease, max-width 0.15s ease, margin 0.15s ease;
+            }
+
+            /* Remove active inset shadow in collapsed */
+            .sidebar.collapsed .menu-link.active {
+                box-shadow: none;
+            }
+            .sidebar.collapsed:hover .menu-link.active {
+                box-shadow: inset 3px 0 0 var(--primary-color);
+            }
+
+            /* --- Show text/badge on hover expand --- */
+            .sidebar.collapsed:hover .app-brand-text {
+                opacity: 1;
+                width: auto;
+                max-width: 200px;
+                margin-left: 0.75rem;
+                flex: 0 0 auto;
+                transition: opacity 0.2s ease 0.1s, width 0.2s ease 0.1s;
+            }
+            .sidebar.collapsed:hover .menu-text-wrapper {
+                opacity: 1;
+                width: auto;
+                max-width: 200px;
+                margin-left: 0.75rem;
+                flex: 1;
+                transition: opacity 0.2s ease 0.1s, width 0.2s ease 0.1s;
+            }
+            .sidebar.collapsed:hover .menu-badge {
+                opacity: 1;
+                width: auto;
+                max-width: 100px;
+                margin-left: 0.75rem;
+                flex: 0 0 auto;
+                transition: opacity 0.2s ease 0.1s, width 0.2s ease 0.1s;
+            }
+
+            /* --- Center icon when collapsed --- */
+            .sidebar.collapsed .menu-link {
+                justify-content: center;
+                padding: 0.5rem 0;
+                margin-right: 0;
+                border-radius: 0.375rem;
+                margin-left: 0.5rem;
+                margin-right: 0.5rem;
+            }
+            .sidebar.collapsed .menu-icon {
+                margin-right: 0;
+                margin-left: 0;
+                font-size: 1rem;
+                width: 1.25rem;
+            }
+
+            /* --- Restore normal menu-link on hover --- */
+            .sidebar.collapsed:hover .menu-link {
+                justify-content: flex-start;
+                padding: 0.5rem 1rem;
+                margin-right: 0.75rem;
+                margin-left: 0;
+                border-radius: 0 0.5rem 0.5rem 0;
+            }
+            .sidebar.collapsed:hover .menu-icon {
+                margin-right: 0;
+                margin-left: 0;
+                font-size: 0.875rem;
+                width: 0.875rem;
+            }
+
+            /* --- Toggle button stays in place --- */
+            .sidebar.collapsed .sidebar-toggle {
+                right: -12px;
+            }
+        }
+
+        /* Sidebar untuk layar kecil */
+        @@media (max-width: 991.98px) {
+            .sidebar.collapsed:hover ~ .main-content {
+                margin-left: var(--sidebar-width);
+                width: calc(100% - var(--sidebar-width));
+            }
+            .sidebar
+            {
+                transform: translateX(-100%);
+                width: var(--sidebar-width) !important;
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
+            }
+
+            .sidebar .app-brand-text,
+            .sidebar .menu-text,
+            .sidebar .menu-badge {
+                opacity: 1 !important;
+                width: auto !important;
+            }
+
+            .sidebar .menu-icon {
+                margin-right: 0.75rem !important;
+                margin-left: 0 !important;
+            }
+
+            .sidebar-toggle {
+                display: none !important;
+            }
+
+        }
+
+        /* Brand */
+        .app-brand {
+            height: var(--navbar-height);
+            display: flex;
+            align-items: center;
+            padding: 0 1rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            position: relative;
+            background: linear-gradient(135deg, rgba(var(--primary-accent-rgb), 0.03) 0%, transparent 100%);
+        }
+
+        [data-bs-theme="dark"] .app-brand {
+            border-color: rgba(255, 255, 255, 0.06);
+            background: linear-gradient(135deg, rgba(var(--primary-accent-rgb), 0.06) 0%, transparent 100%);
+        }
+
+        .app-brand-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--primary-color);
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .app-brand-logo {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .app-brand-logo svg {
+                width: 100%;
+                height: 100%;
+            }
+
+        .app-brand-text {
+            margin-left: 0.75rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #566a7f;
+            white-space: nowrap;
+            transition: opacity var(--transition-speed);
+            flex-shrink: 0;
+        }
+
+        [data-bs-theme="dark"] .app-brand-text {
+            color: #a3a4b9;
+        }
+
+        /* Dark mode: Logo turns white */
+        .app-brand-logo svg path,
+        .app-brand-text svg path {
+            transition: fill 0.3s ease;
+        }
+
+        [data-bs-theme="dark"] .app-brand-logo svg path,
+        [data-bs-theme="dark"] .app-brand-text svg path {
+            fill: #ffffff;
+        }
+
+        .sidebar-toggle {
+            position: absolute;
+            right: -12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 26px;
+            height: 26px;
+            background: var(--primary-color);
+            color: white;
+            border: 2px solid var(--sidebar-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1050;
+            font-size: 0.75rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            transition: all 0.2s;
+            padding: 0;
+            flex-shrink: 0;
+        }
+
+        [data-bs-theme="dark"] .sidebar-toggle {
+            border-color: var(--sidebar-dark-bg);
+        }
+
+        .sidebar-toggle:hover {
+            background: var(--primary-hover);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .sidebar-toggle i {
+            transition: transform 0.3s;
+        }
+
+        .sidebar.collapsed .sidebar-toggle i {
+            transform: rotate(180deg);
+        }
+
+        /* Struktur dari menu level */
+        .menu-inner {
+            list-style: none;
+            padding: 0.5rem 0;
+            margin: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            height: calc(100vh - var(--navbar-height));
+        }
+
+        .menu-inner > .menu-item:first-child {
+            margin-top: 0.25rem;
+        }
+
+        .menu-item {
+            position: relative;
+            margin: 0.125rem 0;
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            color: #697a8d;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border-radius: 0 0.5rem 0.5rem 0;
+            margin-right: 0.75rem;
+            margin-bottom: 0.125rem;
+            white-space: nowrap;
+            min-height: 36px;
+        }
+
+        [data-bs-theme="dark"] .menu-link {
+            color: #a3a4b9;
+        }
+
+        .menu-link:hover {
+            background: var(--menu-hover-bg);
+            color: var(--primary-color);
+        }
+
+        .menu-link.active {
+            background: var(--primary-soft);
+            color: var(--primary-color);
+            font-weight: 600;
+            box-shadow: inset 3px 0 0 var(--primary-color);
+        }
+
+        /* Parent toggle: subtle style when branch is active (not the page itself) */
+        .menu-link.menu-toggle.active {
+            background: transparent;
+            box-shadow: none;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .menu-link:hover .menu-icon,
+        .menu-link.active .menu-icon {
+            color: var(--primary-color);
+        }
+
+        .menu-icon {
+            font-size: 0.875rem;
+            width: 0.875rem;
+            text-align: center;
+            flex-shrink: 0;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #566a7f;
+            transition: color 0.2s ease;
+        }
+
+        [data-bs-theme="dark"] .menu-icon {
+            color: #cfd3ec;
+        }
+
+
+        .menu-text {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-size: 0.775rem;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .menu-text-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex: 1;
+            overflow: hidden;
+            margin-left: 0.75rem;
+        }
+
+        /* Pas sidebar kebuka */
+        .sidebar:not(.collapsed) .menu-toggle::after,
+        .sidebar.show .menu-toggle::after {
+            content: '\ea50';
+            font-family: 'boxicons';
+            margin-left: auto;
+            font-size: 1.25rem;
+            transition: transform 0.3s;
+            flex-shrink: 0;
+        }
+
+        .sidebar:not(.collapsed) .menu-toggle[aria-expanded="true"]::after,
+        .sidebar.show .menu-toggle[aria-expanded="true"]::after {
+            transform: rotate(90deg);
+        }
+
+        .menu-badge {
+            margin-left: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .badge.bg-label-primary {
+            background-color: var(--danger-soft) !important;
+            color: var(--danger-color) !important;
+            border: 1px solid rgba(220, 53, 69, 0.35);
+            font-size: 0.6rem;
+            padding: 0.25em 0.5em;
+            font-weight: 600;
+        }
+
+        [data-bs-theme="dark"] .badge.bg-label-primary {
+            background-color: rgba(220, 53, 69, 0.25) !important;
+            color: #ff6b6b !important;
+            border-color: rgba(220, 53, 69, 0.5);
+        }
+
+        /* Submenu Style untuk sidebar terbuka */
+        .menu-sub {
+            list-style: none;
+            padding: 0.25rem 0;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .menu-item > .menu-sub {
+            background: rgba(0, 0, 0, 0.015);
+        }
+
+        [data-bs-theme="dark"] .menu-item > .menu-sub {
+            background: rgba(0, 0, 0, 0.08);
+        }
+
+        .menu-sub .menu-sub {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        [data-bs-theme="dark"] .menu-sub .menu-sub {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-sub .menu-sub .menu-sub {
+            background: rgba(0, 0, 0, 0.03);
+        }
+
+        [data-bs-theme="dark"] .menu-sub .menu-sub .menu-sub {
+            background: rgba(0, 0, 0, 0.12);
+        }
+
+        .menu-sub .menu-item {
+            margin: 0;
+            position: relative;
+        }
+
+        .menu-item > .menu-sub > .menu-item > .menu-link {
+            padding-left: 2.75rem;
+            font-size: 0.775rem;
+            min-height: 34px;
+            margin-bottom: 0.075rem;
+        }
+
+        .menu-item > .menu-sub > .menu-item > .menu-sub > .menu-item > .menu-link {
+            padding-left: 3.75rem;
+            font-size: 0.75rem;
+            min-height: 32px;
+        }
+
+        .menu-item > .menu-sub > .menu-item > .menu-sub > .menu-item > .menu-sub > .menu-item > .menu-link {
+            padding-left: 5rem;
+            font-size: 0.75rem;
+        }
+
+        /* Sidebar collapse flyout desktop */
+        @@media (min-width: 992px) {
+            .sidebar.collapsed .menu-sub
+
+        {
+            display: none !important;
+            position: absolute;
+            left: 100%;
+            top: 0;
+            min-width: 220px;
+            background: var(--sidebar-bg) !important;
+            border-radius: 0 0.5rem 0.5rem 0;
+            box-shadow: var(--shadow-lg);
+            padding: 0.75rem 0;
+            z-index: 1050;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        [data-bs-theme="dark"] .sidebar.collapsed .menu-sub {
+            background: var(--sidebar-dark-bg) !important;
+        }
+
+        .sidebar.collapsed .menu-item:hover > .menu-sub {
+            display: block !important;
+        }
+
+        .sidebar.collapsed .menu-sub .menu-link {
+            padding-left: 1.25rem !important;
+            font-size: 0.875rem !important;
+            margin-right: 0;
+            border-radius: 0;
+            margin-bottom: 0.15rem;
+        }
+
+        .sidebar.collapsed .menu-sub .menu-sub .menu-link {
+            padding-left: 2.5rem !important;
+        }
+
+        .sidebar.collapsed .menu-sub .menu-sub .menu-sub .menu-link {
+            padding-left: 3.5rem !important;
+        }
+
+        .sidebar.collapsed .menu-sub .menu-sub {
+            left: 100%;
+            top: 0;
+            position: absolute;
+            display: none !important;
+        }
+
+        .sidebar.collapsed .menu-sub .menu-item:hover > .menu-sub {
+            display: block !important;
+        }
+
+        .sidebar.collapsed .menu-toggle::after {
+            display: none;
+        }
+
+        }
+
+        /* Submenu untuk di mobile ngga flyout */
+        @@media (max-width: 991.98px) {
+            .sidebar .menu-sub
+
+        {
+            position: static !important;
+            display: block !important;
+            box-shadow: none !important;
+            background: rgba(0, 0, 0, 0.02) !important;
+            padding-left: 0 !important;
+        }
+
+        .sidebar .menu-sub.collapse:not(.show) {
+            display: none !important;
+        }
+
+        .sidebar .menu-sub.collapse.show {
+            display: block !important;
+        }
+
+        .sidebar .menu-sub .menu-link {
+            padding-left: 3.25rem !important;
+        }
+
+        .sidebar .menu-sub .menu-sub .menu-link {
+            padding-left: 4.5rem !important;
+        }
+
+        }
+
+        /* Main content */
+        .layout-wrapper {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            transition: margin-left var(--transition-speed) ease, width var(--transition-speed) ease;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        @@media (min-width: 992px) {
+            .sidebar.collapsed ~ .main-content
+
+            {
+                margin-left: var(--sidebar-collapsed-width);
+                width: calc(100% - var(--sidebar-collapsed-width));
+            }
+
+        }
+
+        @@media (max-width: 991.98px) {
+            .main-content
+            {
+                margin-left: 0 !important;
+                width: 100% !important;
+            }
+
+        }
+
+        /* Navbar */
+        .navbar-wrapper {
+            padding: 1rem 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            width: 100%;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 1rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+            padding: 0.5rem 1rem;
+            min-height: var(--navbar-height);
+        }
+
+        [data-bs-theme="dark"] .navbar {
+            background: rgba(43, 44, 64, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+        }
+
+        .navbar > .container-fluid {
+            flex-wrap: nowrap;
+            padding: 0;
+        }
+
+        /* Navbar Search */
+        .navbar-search {
+            position: relative;
+            flex: 1;
+            max-width: 380px;
+            margin: 0 1rem;
+        }
+
+        .navbar-search .search-input {
+            width: 100%;
+            padding: 0.4rem 0.75rem 0.4rem 2.25rem;
+            font-size: 0.8125rem;
+            border: 1px solid #d9dee3;
+            border-radius: 0.5rem;
+            background: rgba(0, 0, 0, 0.02);
+            color: #566a7f;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        .navbar-search .search-input:focus {
+            border-color: var(--primary-color);
+            background: #fff;
+            box-shadow: 0 0 0 3px var(--primary-soft);
+        }
+
+        .navbar-search .search-input::placeholder {
+            color: #a1acb8;
+        }
+
+        .navbar-search .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a1acb8;
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+
+        [data-bs-theme="dark"] .navbar-search .search-input {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: #444564;
+            color: #cfd3ec;
+        }
+
+        [data-bs-theme="dark"] .navbar-search .search-input:focus {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        [data-bs-theme="dark"] .navbar-search .search-icon {
+            color: #6c6d8e;
+        }
+
+        /* ===== Navbar Right Section ===== */
+        .navbar-nav-right {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-left: auto;
+        }
+
+        /* ===== Theme Toggle Button ===== */
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-body, #697a8d);
+            transition: all 0.2s ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary-soft, rgba(13, 110, 253, 0.16));
+            color: var(--primary-color, #0d6efd);
+        }
+
+        [data-bs-theme="dark"] .theme-toggle {
+            color: #a3a4b9;
+        }
+
+        [data-bs-theme="dark"] .theme-toggle:hover {
+            background: rgba(var(--primary-accent-rgb), 0.16);
+            color: #8b8dff;
+        }
+
+        @@media (max-width: 767.98px) {
+            .navbar-search {
+                display: none;
+            }
+        }
+
+        /* ===== Dark Mode Select Fix ===== */
+        [data-bs-theme="dark"] .form-select,
+        [data-bs-theme="dark"] .form-control,
+        [data-bs-theme="dark"] select.form-control {
+            color: #cfd3ec;
+        }
+
+        [data-bs-theme="dark"] .form-select option {
+            background-color: #2b2c40;
+            color: #cfd3ec;
+        }
+
+        /* Select2 — all variants */
+        [data-bs-theme="dark"] .select2-container--default .select2-selection--single .select2-selection__rendered {
+            color: #cfd3ec;
+        }
+
+        [data-bs-theme="dark"] .select2-container--default .select2-selection--single {
+            background-color: #2b2c40;
+            border-color: #444564;
+            color: #cfd3ec;
+        }
+
+        [data-bs-theme="dark"] .select2-container--default .select2-selection--multiple {
+            background-color: #2b2c40;
+            border-color: #444564;
+        }
+
+        [data-bs-theme="dark"] .select2-container--default .select2-selection--multiple .select2-selection__choice {
+            background-color: #3b3e5e;
+            border-color: #444564;
+            color: #cfd3ec;
+        }
+
+        [data-bs-theme="dark"] .select2-dropdown {
+            background-color: #2b2c40;
+            border-color: #444564;
+            color: #cfd3ec;
+        }
+
+        [data-bs-theme="dark"] .select2-container--default .select2-results__option {
+            color: #cfd3ec;
+        }
+
+        [data-bs-theme="dark"] .select2-container--default .select2-results__option--highlighted[aria-selected] {
+            background-color: rgba(var(--primary-accent-rgb), 0.16);
+            color: #8b8dff;
+        }
+
+        [data-bs-theme="dark"] .select2-container--default .select2-search--dropdown .select2-search__field {
+            background-color: #232333;
+            border-color: #444564;
+            color: #cfd3ec;
+        }
+
+        /* Bootstrap dropdown menus */
+        [data-bs-theme="dark"] .dropdown-menu {
+            background-color: #2b2c40;
+            border-color: #444564;
+        }
+
+        [data-bs-theme="dark"] .dropdown-item {
+            color: #cfd3ec;
+        }
+
+        [data-bs-theme="dark"] .dropdown-item:hover,
+        [data-bs-theme="dark"] .dropdown-item:focus {
+            background-color: rgba(var(--primary-accent-rgb), 0.16);
+            color: #8b8dff;
+        }
+
+        /* ===== Collapsible Filter Section ===== */
+        .filter-collapse-toggle {
+            background: none;
+            border: none;
+            color: var(--text-muted, #a1acb8);
+            cursor: pointer;
+            padding: 0.25rem;
+            transition: transform 0.3s ease;
+            font-size: 1.125rem;
+            line-height: 1;
+        }
+
+        .filter-collapse-toggle:hover {
+            color: var(--primary-color);
+        }
+
+        .filter-collapse-toggle .bx {
+            transition: transform 0.3s ease;
+            display: inline-block;
+        }
+
+        .filter-collapse-toggle.collapsed .bx {
+            transform: rotate(-90deg);
+        }
+
+        /* ===== Navbar Search Results Dropdown ===== */
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #fff;
+            border: 1px solid #d9dee3;
+            border-top: none;
+            border-radius: 0 0 0.5rem 0.5rem;
+            box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1);
+            max-height: 360px;
+            overflow-y: auto;
+            z-index: 1060;
+            display: none;
+        }
+
+        .search-results.show {
+            display: block;
+        }
+
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            padding: 0.6rem 1rem;
+            text-decoration: none;
+            color: #566a7f;
+            transition: background 0.15s;
+            border-bottom: 1px solid #f5f5f9;
+            gap: 0.75rem;
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .search-result-item:hover,
+        .search-result-item.active {
+            background: #f5f5f9;
+            color: var(--primary-color);
+        }
+
+        .search-result-item .result-icon {
+            font-size: 1rem;
+            width: 32px;
+            height: 32px;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-soft);
+            color: var(--primary-color);
+            flex-shrink: 0;
+        }
+
+        .search-result-item .result-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .search-result-item .result-title {
+            font-size: 0.8125rem;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .search-result-item .result-title mark {
+            background: rgba(255, 193, 7, 0.35);
+            padding: 0;
+            border-radius: 2px;
+        }
+
+        .search-result-item .result-path {
+            font-size: 0.6875rem;
+            color: #a1acb8;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .search-no-results {
+            padding: 1.5rem 1rem;
+            text-align: center;
+            color: #a1acb8;
+            font-size: 0.8125rem;
+        }
+
+        [data-bs-theme="dark"] .search-results {
+            background: #2b2c40;
+            border-color: #444564;
+        }
+
+        [data-bs-theme="dark"] .search-result-item {
+            color: #cfd3ec;
+            border-color: #3b3c54;
+        }
+
+        [data-bs-theme="dark"] .search-result-item:hover,
+        [data-bs-theme="dark"] .search-result-item.active {
+            background: rgba(255,255,255,0.05);
+        }
+
+        [data-bs-theme="dark"] .search-result-item .result-path {
+            color: #6c6d8e;
+        }
+
+        /* Navbar items alignment */
+        .navbar-nav-right {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+            gap: 0.5rem;
+        }
+
+        .content-wrapper {
+            flex: 1;
+            padding: 1.5rem;
+            min-width: 0;
+            overflow-x: hidden;
+        }
+
+        .card {
+            border-radius: 0.75rem;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+        }
+
+@*         .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        } *@
+
+        .card-body {
+            padding: 1.25rem;
+        }
+
+        /* Dark mode support */
+        [data-bs-theme="dark"] .card {
+            background-color: #2b2c40;
+            color: #e9ecef;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        [data-bs-theme="dark"] .card:hover {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Theme toggle */
+        .theme-toggle {
+            background: rgba(var(--primary-accent-rgb), 0.1);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--primary-color);
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: rotate(15deg);
+        }
+
+        [data-bs-theme="dark"] .theme-toggle {
+            background: rgba(255,255,255,0.1);
+            color: #a3a4b9;
+        }
+
+        /* Mobile Toggle */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #697a8f;
+            margin-right: 0.5rem;
+            padding: 0.25rem;
+            border-radius: 0.375rem;
+            transition: background 0.2s;
+            flex-shrink: 0;
+        }
+
+        .mobile-toggle:hover {
+            background: rgba(0,0,0,0.05);
+        }
+
+        @@media (max-width: 991.98px) {
+            .mobile-toggle
+
+            {
+                display: flex;
+            }
+
+        }
+
+        /* Overlay */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(2px);
+            z-index: 1035;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        @@media (max-width: 991.98px) {
+            .sidebar-overlay.show
+            {
+                display: block;
+                opacity: 1;
+            }
+
+        }
+
+        /* Scrollbar */
+        .menu-inner::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .menu-inner::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .menu-inner::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 1rem 1.5rem;
+            text-align: center;
+            color: #697a8d;
+            font-size: 0.875rem;
+        }
+
+        [data-bs-theme="dark"] .footer {
+            color: #a3a4b9;
+        }
+
+        /* Toastr Custom Styles */
+        .toast-custom-progress {
+            width: 320px !important;
+            background-color: #fff !important;
+            color: #333 !important;
+            border-radius: 8px !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1), 0 0 1px rgba(0,0,0,0.05) !important;
+            border: none !important;
+            opacity: 1 !important;
+            padding: 15px !important;
+        }
+
+        .toast-custom-progress .toast-close-button {
+            color: #999 !important;
+            opacity: 1 !important;
+            right: 10px !important;
+            top: 10px !important;
+        }
+
+        .toast-custom-progress .toast-close-button:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .custom-upload-progress {
+            width: 100%;
+            padding: 0 !important;
+            margin: 0 !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .upload-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .upload-title {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--primary-color);
+        }
+
+        .upload-bar {
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 5px 0;
+        }
+
+        .upload-bar-fill {
+            height: 100%;
+            background: var(--primary-color);
+            width: 0%;
+            transition: width 0.4s cubic-bezier(0.25,0.8,0.25,1);
+        }
+
+        .upload-footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-top: 5px;
+            font-weight: 500;
+            color: #666;
+        }
+
+        .upload-percent {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .upload-message {
+            font-style: italic;
+        }
+
+        /* ===== NOTIFICATION DROPDOWN STYLES ===== */
+        .dropdown-notifications {
+            position: relative;
+            list-style: none;
+        }
+
+            .dropdown-notifications > a {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                color: #697a8d;
+                text-decoration: none;
+                transition: all 0.2s;
+                position: relative;
+            }
+
+            .dropdown-notifications > a:hover {
+                background: rgba(var(--primary-accent-rgb), 0.1);
+                color: var(--primary-color);
+            }
+
+        [data-bs-theme="dark"] .dropdown-notifications > a {
+            color: #a3a4b9;
+        }
+
+        .dropdown-notifications .dropdown-menu {
+            width: 340px;
+            max-height: 500px;
+            padding: 0;
+            border: none;
+            border-radius: 0.75rem;
+            box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+            position: absolute;
+            right: 0;
+            left: auto;
+            top: 100%;
+        }
+
+        [data-bs-theme="dark"] .dropdown-notifications .dropdown-menu {
+            background: #2b2c40;
+            box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.3);
+        }
+
+        .dropdown-notifications .dropdown-menu-header {
+            padding: 1rem;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        [data-bs-theme="dark"] .dropdown-notifications .dropdown-menu-header {
+            border-color: #444564;
+        }
+
+        .dropdown-notifications .dropdown-header {
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .dropdown-notifications .dropdown-header h6 {
+            margin: 0;
+            font-weight: 600;
+            color: #566a7f;
+        }
+
+        [data-bs-theme="dark"] .dropdown-notifications .dropdown-header h6 {
+            color: #a3a4b9;
+        }
+
+        .dropdown-notifications-list {
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .dropdown-notifications-list .list-group-item {
+            border: none;
+                padding: 0.75rem 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .dropdown-notifications-list .list-group-item:hover {
+            background-color: rgba(var(--primary-accent-rgb), 0.04);
+        }
+
+        [data-bs-theme="dark"] .dropdown-notifications-list .list-group-item:hover {
+            background-color: rgba(var(--primary-accent-rgb), 0.08);
+        }
+
+        .dropdown-notifications-list .list-group-item.marked-as-read {
+            background-color: rgba(0,0,0,0.02);
+        }
+
+        [data-bs-theme="dark"] .dropdown-notifications-list .list-group-item.marked-as-read {
+            background-color: rgba(0,0,0,0.1);
+        }
+
+        .dropdown-notifications-item {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .dropdown-notifications-item .avatar {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+        }
+
+        .dropdown-notifications-item .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .dropdown-notifications-item .avatar-initial {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .dropdown-notifications-item .flex-grow-1 h6 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: #566a7f;
+        }
+
+        [data-bs-theme="dark"] .dropdown-notifications-item .flex-grow-1 h6 {
+            color: #e9ecef;
+        }
+
+        .dropdown-notifications-item .flex-grow-1 small {
+            font-size: 0.75rem;
+            color: #697a8d;
+        }
+
+        [data-bs-theme="dark"] .dropdown-notifications-item .flex-grow-1 small {
+            color: #a3a4b9;
+        }
+
+        .dropdown-notifications-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .dropdown-notifications-item:hover .dropdown-notifications-actions {
+            opacity: 1;
+        }
+
+        .dropdown-notifications-actions a {
+            color: #697a8d;
+            text-decoration: none;
+            font-size: 0.875rem;
+            padding: 0.25rem;
+            border-radius: 0.25rem;
+            transition: all 0.2s;
+        }
+
+            .dropdown-notifications-actions a:hover {
+                background-color: rgba(var(--primary-accent-rgb), 0.1);
+                color: var(--primary-color);
+            }
+
+        .dropdown-notifications-read .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            display: inline-block;
+        }
+
+        .dropdown-notifications-item.marked-as-read .dropdown-notifications-read .badge-dot {
+            background-color: #d9dee3;
+        }
+
+        [data-bs-theme="dark"] .dropdown-notifications-item.marked-as-read .dropdown-notifications-read .badge-dot {
+            background-color: #444564;
+        }
+
+        .dropdown-notifications-all {
+            color: #697a8d;
+            text-decoration: none;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dropdown-notifications-all:hover {
+            background-color: rgba(var(--primary-accent-rgb), 0.1);
+            color: var(--primary-color);
+        }
+
+        .dropdown-notifications .border-top {
+            border-top: 1px solid #e9ecef;
+            padding: 1rem;
+        }
+
+        [data-bs-theme="dark"] .dropdown-notifications .border-top {
+            border-color: #444564;
+        }
+
+        .dropdown-notifications .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .dropdown-notifications .btn-primary:hover {
+            background-color: var(--primary-hover);
+            border-color: var(--primary-hover);
+        }
+
+        /* Badge dot for notification bell */
+        .badge-dot {
+            position: absolute;
+            top: 0;
+            right: 0;
+            transform: translate(25%, -25%);
+        }
+
+        .badge-notifications {
+            border: 2px solid #fff;
+        }
+
+        [data-bs-theme="dark"] .badge-notifications {
+            border-color: #2b2c40;
+        }
+
+        /* User dropdown adjustments */
+        .navbar-nav-right .dropdown > a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .navbar-nav-right .dropdown-menu {
+            border: none;
+            box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+        }
+
+        [data-bs-theme="dark"] .navbar-nav-right .dropdown-menu {
+            background: #2b2c40;
+            box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.3);
+        }
+
+        /* Prevent text selection on toggle buttons */
+        .sidebar-toggle,
+        .mobile-toggle,
+        .theme-toggle,
+        .dropdown-notifications > a {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Smooth transitions for all interactive elements */
+        a, button {
+            transition: all 0.2s ease;
+        }
+
+        /* ===== GLOBAL DATATABLE SNEAT PRO OVERRIDES ===== */
+
+        /* Wrapper spacing */
+        .dataTables_wrapper {
+            padding: 0.5rem 0;
+        }
+
+        .dataTables_wrapper .dataTables_length,
+        .dataTables_wrapper .dataTables_filter {
+            margin-bottom: 0.75rem;
+        }
+
+        /* Length dropdown */
+        .dataTables_wrapper .dataTables_length label {
+            font-size: 0.8125rem;
+            color: #697a8d;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dataTables_wrapper .dataTables_length select {
+            border: 1px solid #d9dee3;
+            border-radius: 0.375rem;
+            padding: 0.3rem 2rem 0.3rem 0.5rem;
+            font-size: 0.8125rem;
+            color: #697a8d;
+            background-color: #fff;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .dataTables_wrapper .dataTables_length select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px var(--primary-soft);
+            outline: none;
+        }
+
+        /* Search input */
+        .dataTables_wrapper .dataTables_filter label {
+            font-size: 0.8125rem;
+            color: #697a8d;
+            font-weight: 400;
+        }
+
+        .dataTables_wrapper .dataTables_filter input {
+            border: 1px solid #d9dee3;
+            border-radius: 0.375rem;
+            padding: 0.3rem 0.75rem;
+            font-size: 0.8125rem;
+            color: #566a7f;
+            margin-left: 0.5rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .dataTables_wrapper .dataTables_filter input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px var(--primary-soft);
+            outline: none;
+        }
+
+        /* Info text */
+        .dataTables_wrapper .dataTables_info {
+            font-size: 0.8125rem;
+            color: #a1acb8;
+            padding-top: 0.75rem;
+        }
+
+        /* ===== PAGINATION ===== */
+        .dataTables_wrapper .dataTables_paginate {
+            padding-top: 0.75rem;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 2rem;
+            height: 2rem;
+            padding: 0 0.5rem;
+            margin: 0 0.125rem;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: #697a8d !important;
+            background: transparent;
+            border: 1px solid transparent !important;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            transition: all 0.15s ease-in-out;
+            text-decoration: none !important;
+            box-sizing: border-box;
+            line-height: 1;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button:hover:not(.current):not(.disabled) {
+            background: var(--primary-soft) !important;
+            color: var(--primary-color) !important;
+            border-color: transparent !important;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+        .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+            background: var(--primary-color) !important;
+            color: #fff !important;
+            border-color: var(--primary-color) !important;
+            box-shadow: 0 2px 6px rgba(var(--primary-accent-rgb), 0.4);
+            font-weight: 600;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button.disabled,
+        .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover {
+            color: #c7cdd4 !important;
+            background: transparent !important;
+            border-color: transparent !important;
+            cursor: not-allowed;
+            opacity: 0.6;
+            box-shadow: none !important;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button.previous,
+        .dataTables_wrapper .dataTables_paginate .paginate_button.next {
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        /* DT Buttons (Export) */
+        .dataTables_wrapper .dt-buttons {
+            margin-bottom: 0.75rem;
+        }
+
+        .dataTables_wrapper .dt-buttons .dt-button {
+            border-radius: 0.375rem;
+            font-weight: 500;
+            font-size: 0.8125rem;
+            padding: 0.35rem 1rem;
+            border: 1px solid #d9dee3;
+            background: #fff;
+            color: #697a8d;
+            transition: all 0.2s ease;
+            margin-right: 0.25rem;
+        }
+
+        .dataTables_wrapper .dt-buttons .dt-button:hover {
+            background: var(--primary-soft);
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        /* Processing indicator */
+        .dataTables_wrapper .dataTables_processing {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--primary-color);
+            font-size: 0.875rem;
+            font-weight: 500;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ===== DARK MODE ===== */
+        [data-bs-theme="dark"] .dataTables_wrapper .dataTables_length label,
+        [data-bs-theme="dark"] .dataTables_wrapper .dataTables_filter label {
+            color: #a3a4b9;
+        }
+
+        [data-bs-theme="dark"] .dataTables_wrapper .dataTables_length select {
+            background-color: #2b2c40;
+            border-color: #444564;
+            color: #cfd3ec;
+        }
+
+        [data-bs-theme="dark"] .dataTables_wrapper .dataTables_filter input {
+            background-color: #2b2c40;
+            border-color: #444564;
+            color: #cfd3ec;
+        }
+
+        [data-bs-theme="dark"] .dataTables_wrapper .dataTables_length select:focus,
+        [data-bs-theme="dark"] .dataTables_wrapper .dataTables_filter input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(var(--primary-accent-rgb), 0.15);
+        }
+
+        [data-bs-theme="dark"] .dataTables_wrapper .dataTables_info {
+            color: #7c7e97;
+        }
+
+        [data-bs-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_button {
+            color: #a3a4b9 !important;
+        }
+
+        [data-bs-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_button:hover:not(.current):not(.disabled) {
+            background: rgba(var(--primary-accent-rgb), 0.12) !important;
+            color: #8b8dff !important;
+        }
+
+        [data-bs-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
+            color: #555672 !important;
+        }
+
+        [data-bs-theme="dark"] .dataTables_wrapper .dt-buttons .dt-button {
+            background: #2b2c40;
+            border-color: #444564;
+            color: #a3a4b9;
+        }
+
+        [data-bs-theme="dark"] .dataTables_wrapper .dt-buttons .dt-button:hover {
+            background: rgba(var(--primary-accent-rgb), 0.12);
+            color: #8b8dff;
+            border-color: var(--primary-color);
+        }
+
+        [data-bs-theme="dark"] .dataTables_wrapper .dataTables_processing {
+            background: rgba(43, 44, 64, 0.95);
+        }
+    </style>
+
+    @RenderSection("Styles", required: false)
+    
+    <script>
+        // Global Spinner Logic
+        document.addEventListener("DOMContentLoaded", function () {
+            const spinner = document.getElementById('global-spinner');
+            
+            // Function to show spinner
+            window.showSpinner = function() {
+                spinner.classList.remove('spinner-hidden');
+            };
+
+            // Function to hide spinner
+            window.hideSpinner = function() {
+                spinner.classList.add('spinner-hidden');
+            };
+
+            // Hide initial spinner on load
+            window.hideSpinner();
+
+            // Hook into jQuery AJAX if available
+            if (typeof $ !== 'undefined') {
+                $(document).ajaxStart(function () {
+                    window.showSpinner();
+                }).ajaxStop(function () {
+                    window.hideSpinner();
+                });
+            }
+
+            // Hook into Fetch API
+            const originalFetch = window.fetch;
+            window.fetch = async function (...args) {
+                window.showSpinner();
+                try {
+                    const response = await originalFetch(...args);
+                    return response;
+                } finally {
+                    window.hideSpinner();
+                }
+            };
+        });
+    </script>
+</head>
+
+<body>
+    <!-- Global Spinner -->
+    <div id="global-spinner">
+        <div class="spinner-border text-primary spinner-border-lg" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <div class="layout-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar collapsed" id="sidebar">
+            <div class="app-brand">
+                <a href="@Url.Action("Index", "Home")" class="app-brand-link">
+                    <div class="app-brand-logo">
+                        <!-- Logo SVG 100x100 viewbox -->
+                        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="100" viewbox="0 0 712 509">
+                            <path class="svg-logo-rect" d="M0 0 C1.14130403 -0.00541148 2.28260805 -0.01082296 3.45849705 -0.01639843 C36.6299336 0.06056987 69.05516472 12.21287864 93.97290039 34.1496582 C94.81336914 34.86895508 95.65383789 35.58825195 96.51977539 36.3293457 C122.89771445 59.34860308 140.40217821 92.18440468 143.97290039 127.1496582 C144.0824707 128.14223633 144.19204102 129.13481445 144.30493164 130.1574707 C148.11968821 170.7464806 138.14157119 209.96268009 112.02758789 241.71606445 C111.34954102 242.51915039 110.67149414 243.32223633 109.97290039 244.1496582 C109.27422852 244.98368164 108.57555664 245.81770508 107.85571289 246.67700195 C99.40137226 256.44011062 87.69144492 267.29038594 75.97290039 273.1496582 C77.26545806 277.34426385 78.85727385 281.06041435 80.95727539 284.91137695 C81.55564209 286.01658691 82.15400879 287.12179687 82.77050781 288.26049805 C83.08829193 288.84257019 83.40607605 289.42464233 83.73348999 290.02435303 C85.43961261 293.15032373 87.1298039 296.28488642 88.82055664 299.41918945 C89.16786331 300.06235107 89.51516998 300.7055127 89.8730011 301.36816406 C93.38149919 307.87969822 96.77582422 314.44786531 100.16040039 321.0246582 C104.29125664 329.0398982 108.49352708 337.00362977 112.84790039 344.8996582 C118.08665031 354.40069681 123.06264108 364.02548979 128.0133667 373.67834473 C132.22986497 381.89497061 136.50716127 390.06470744 140.97290039 398.1496582 C145.80625888 406.90016162 150.41130569 415.75570678 154.97290039 424.6496582 C159.64080875 433.75006505 164.35802268 442.81090298 169.28540039 451.7746582 C169.7573584 452.63687988 170.22931641 453.49910156 170.71557617 454.38745117 C172.66409498 457.94634956 174.61469486 461.50386697 176.58276367 465.05200195 C178.18635711 467.95151988 179.76882893 470.86172988 181.34790039 473.7746582 C181.84330322 474.65847168 182.33870605 475.54228516 182.84912109 476.45288086 C183.28957764 477.27320801 183.73003418 478.09353516 184.18383789 478.9387207 C184.57877441 479.65753418 184.97371094 480.37634766 185.38061523 481.11694336 C185.97290039 483.1496582 185.97290039 483.1496582 185.33520508 485.2878418 C183.70452707 487.51643508 182.51797055 488.13372089 179.96508789 489.1496582 C179.15128662 489.47756348 178.33748535 489.80546875 177.49902344 490.14331055 C176.62415283 490.47540527 175.74928223 490.8075 174.84790039 491.1496582 C173.94789307 491.49851074 173.04788574 491.84736328 172.12060547 492.20678711 C137.3906238 505.34454125 99.30973856 504.28533949 65.28881836 489.3815918 C50.97334837 482.77723067 38.65067266 473.65148697 26.97290039 463.1496582 C26.3090332 462.55797852 25.64516602 461.96629883 24.96118164 461.35668945 C10.73338975 447.92485795 1.79900246 429.96110991 -7.02514648 412.8112793 C-10.53415137 405.99305968 -14.13322693 399.23738781 -17.83959961 392.5246582 C-23.09811366 382.9817555 -28.09545531 373.31547064 -33.06729126 363.621521 C-37.28388068 355.40471112 -41.56126117 347.23478878 -46.02709961 339.1496582 C-50.86046579 330.39914086 -55.46518453 321.5434545 -60.02709961 312.6496582 C-65.00112958 302.95555351 -70.05319351 293.32087776 -75.31274414 283.77758789 C-79.93701873 275.36785344 -84.42200779 266.88674227 -88.90209961 258.3996582 C-94.40261543 247.98118289 -99.92841907 237.57827075 -105.52709961 227.2121582 C-109.68020341 219.51855723 -113.81835253 211.81784464 -117.90209961 204.0871582 C-118.32555664 203.28866455 -118.74901367 202.4901709 -119.18530273 201.66748047 C-122.02709961 196.26891362 -122.02709961 196.26891362 -122.02709961 195.1496582 C-116.43572549 194.79485794 -110.84411004 194.44411934 -105.25228882 194.09643555 C-103.14095162 193.9650716 -101.02964381 193.83323437 -98.91836548 193.70092773 C-84.75348886 192.81599598 -70.58718219 192.00955527 -56.41301918 191.29102325 C-53.94285769 191.16536946 -51.4727822 191.03814793 -49.00273132 190.91033936 C-48.18681928 190.86813892 -47.37090723 190.82593849 -46.53027058 190.78245926 C-44.88276004 190.69721145 -43.23525269 190.61190215 -41.58774853 190.52653122 C-36.70479065 190.27455345 -31.82143915 190.0333737 -26.93758011 189.79955673 C-23.84027057 189.64877337 -20.74352899 189.48805799 -17.64684677 189.32494354 C-16.20575692 189.25112421 -14.76444962 189.18140757 -13.32294083 189.1162796 C-1.47246064 188.57787399 9.40621128 187.73589474 19.13305664 180.4543457 C20.97290039 179.1496582 20.97290039 179.1496582 23.97290039 178.1496582 C25.06106997 176.29685019 25.06106997 176.29685019 25.97290039 174.1496582 C26.77347623 172.89198791 27.58638572 171.64209777 28.41040039 170.3996582 C34.3788268 160.85721834 36.1958699 151.02868722 33.81665039 139.9465332 C30.39744259 128.61249252 23.35480456 120.84746045 13.03540039 115.2746582 C4.56777409 111.00350984 -4.39322048 110.89954356 -13.65209961 111.3996582 C-14.78510498 111.45049561 -15.91811035 111.50133301 -17.08544922 111.55371094 C-21.0668488 111.73703891 -25.04696235 111.94114918 -29.02709961 112.1496582 C-30.65062993 112.23389857 -32.2741653 112.31804172 -33.89770508 112.40209961 C-35.16142944 112.46764542 -35.16142944 112.46764542 -36.45068359 112.53451538 C-38.1959426 112.62478528 -39.94122287 112.71464503 -41.68652344 112.80410767 C-45.98817359 113.0246402 -50.28939349 113.25003956 -54.59008789 113.48852539 C-84.63943172 115.11260703 -84.63943172 115.11260703 -96.71459961 112.9621582 C-97.89082886 112.761427 -97.89082886 112.761427 -99.09082031 112.55664062 C-117.66694878 109.17179131 -134.5283078 101.18012923 -149.02709961 89.1496582 C-149.8765918 88.46387695 -150.72608398 87.7780957 -151.60131836 87.0715332 C-172.13850247 69.6616754 -185.01150966 43.73749329 -188.02709961 17.1496582 C-188.06462737 14.48243942 -188.03959282 11.81730365 -188.02709961 9.1496582 C-152.45688156 7.09310906 -116.88160121 5.15795175 -81.29736328 3.35986328 C-76.03054654 3.0933818 -70.76397445 2.82262814 -65.49755859 2.54833984 C-58.95927394 2.20782386 -52.42065989 1.87444852 -45.88176155 1.54593468 C-43.45141533 1.42274651 -41.02118382 1.2972668 -38.59109306 1.16913795 C-25.72534632 0.49281275 -12.88495392 0.03602144 0 0 Z " fill="#2296D2" transform="translate(506.027099609375,-0.149658203125)" />
+                            <path class="svg-logo-rect" d="M0 0 C0.90492188 0.68449219 1.80984375 1.36898437 2.7421875 2.07421875 C12.48933362 9.76424763 21.26365925 18.28906432 28.6875 28.25 C29.29174805 29.05171631 29.29174805 29.05171631 29.90820312 29.86962891 C37.79828626 40.84236376 43.78954424 53.20919442 49.42889404 65.44714355 C50.7706701 68.35852321 52.12718232 71.26297811 53.48233032 74.16815186 C54.20616096 75.72027214 54.92927807 77.27272537 55.65170288 78.82550049 C59.44898626 86.98318848 63.31069383 95.10992671 67.17782593 103.23468018 C69.18907917 107.46041917 71.19793921 111.68729567 73.20703125 115.9140625 C73.60590042 116.75307098 74.00476959 117.59207947 74.41572571 118.45651245 C78.63939753 127.34218135 82.85192373 136.23311978 87.0625 145.125 C87.43179626 145.90484253 87.80109253 146.68468506 88.18157959 147.48815918 C90.04322096 151.41945336 91.90470963 155.35081982 93.76611328 159.28222656 C97.13448774 166.39624816 100.50430129 173.50958808 103.87399292 180.62298584 C105.74938628 184.58196324 107.62468858 188.54098378 109.5 192.5 C110.24999956 194.08333354 110.99999956 195.66666687 111.75 197.25 C131.25 238.41666667 150.75 279.58333333 170.25 320.75 C170.62125504 321.53376007 170.99251007 322.31752014 171.37501526 323.12503052 C172.12496615 324.7082613 172.87491528 326.29149291 173.62486267 327.87472534 C175.50059976 331.83463455 177.3763673 335.79452932 179.25219727 339.75439453 C182.61837222 346.86044455 185.984345 353.9665899 189.34915161 361.07328796 C191.21178371 365.00726334 193.07463445 368.94113517 194.9375 372.875 C195.30315063 373.64721893 195.66880127 374.41943787 196.04553223 375.21505737 C200.40506182 384.42135104 204.77054672 393.6247832 209.14453125 402.82421875 C209.7866581 404.17498505 209.7866581 404.17498505 210.4417572 405.55303955 C212.50438413 409.89178244 214.56776681 414.23016269 216.63256836 418.56787109 C218.43441301 422.35454167 220.23043187 426.14392345 222.0222168 429.93536377 C222.96941807 431.93542478 223.92304051 433.93233285 224.87695312 435.92919922 C225.70356445 437.67934326 225.70356445 437.67934326 226.546875 439.46484375 C227.26375488 440.97292603 227.26375488 440.97292603 227.99511719 442.51147461 C229 445 229 445 229 448 C192.89950796 463.36191151 154.57329688 464.51103793 118 450 C102.60709018 443.45596422 89.39919381 434.13067048 77 423 C76.19691406 422.28199219 75.39382813 421.56398438 74.56640625 420.82421875 C51.56611915 399.05389353 39.90875944 366.70284901 26.94628906 338.62402344 C22.76760695 329.59316281 18.46194676 320.6282748 14.11502075 311.67779541 C9.26068393 301.67696029 4.55096065 291.61412638 -0.10546875 281.51953125 C-3.9826407 273.13620303 -7.96504701 264.80804164 -12 256.5 C-17.1516978 245.89256047 -22.16599154 235.22774098 -27.10546875 224.51953125 C-30.9826407 216.13620303 -34.96504701 207.80804164 -39 199.5 C-44.1516978 188.89256047 -49.16599154 178.22774098 -54.10546875 167.51953125 C-58.2665871 158.52224629 -62.55572654 149.59159075 -66.88626099 140.67523193 C-71.1619419 131.86687244 -75.33810557 123.01706881 -79.4375 114.125 C-84.01640998 104.19469889 -88.71467835 94.33196612 -93.5 84.5 C-98.83952761 73.52935719 -104.04435938 62.50790601 -109.15185547 51.42675781 C-113.33298283 42.37810669 -117.65024441 33.40155845 -122.00619507 24.43637085 C-127.86148311 12.37698564 -133.47981772 0.21592725 -139 -12 C-135.97578603 -15.30492336 -132.59910632 -16.5114 -128.4375 -17.9375 C-127.69242188 -18.19619873 -126.94734375 -18.45489746 -126.1796875 -18.72143555 C-84.00623477 -32.89513038 -35.87391437 -27.14637998 0 0 Z " fill="#0B4E92" transform="translate(239,49)" />
+                            <path class="svg-logo-rect" d="M0 0 C14.98314529 11.41572974 25.02700335 26.54082409 28.35546875 45.1875 C29.94598634 66.29641069 26.29397894 83.97970952 13.04296875 101 C0.11553079 115.99495749 -17.20834983 123.89007089 -36.796875 125.34765625 C-56.06614085 126.0850824 -73.39487961 118.79222541 -87.64453125 106.1875 C-98.5057896 95.71860238 -106.81492997 80.99981185 -107.80566406 65.69897461 C-108.15257036 44.14439577 -105.38307029 25.36801779 -89.92602539 9.21850586 C-65.6660943 -14.83318548 -28.54980024 -19.56736678 0 0 Z " fill="#2296D2" transform="translate(107.64453125,381.8125)" />
+                        </svg>
+                    </div>
+                    <span class="app-brand-text">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="120" viewBox="0 0 1642 256" style="display: block;">
+                            <path d="M0 0 C18.15 0 36.3 0 55 0 C60.74270852 13.78250045 60.74270852 13.78250045 63.3203125 20.6015625 C63.61705872 21.38178268 63.91380493 22.16200287 64.21954346 22.96586609 C65.18981506 25.51823631 66.15740761 28.07161304 67.125 30.625 C67.8131316 32.43651128 68.50144989 34.24795165 69.18994141 36.05932617 C70.6674235 39.94750665 72.1437472 43.83612414 73.61914062 47.72509766 C77.44265623 57.80337308 81.27160695 67.87958418 85.10003662 77.95599365 C86.36037612 81.27400074 87.61996021 84.59229377 88.87939453 87.91064453 C89.65656752 89.95735981 90.43374813 92.00407219 91.2109375 94.05078125 C91.56544983 94.98540695 91.91996216 95.92003265 92.28521729 96.88298035 C93.8245489 100.9354877 95.36797108 104.98362173 97 109 C101.38150805 99.80383602 105.11703605 90.36655739 108.87258911 80.90270996 C110.83458352 75.95999022 112.806631 71.02127984 114.77734375 66.08203125 C115.19273911 65.04033783 115.60813446 63.99864441 116.03611755 62.92538452 C120.7155706 51.19550379 125.42422143 39.47742224 130.14624023 27.76461792 C131.09061015 25.42105108 132.03396928 23.07707668 132.97631836 20.73269653 C134.29555772 17.45100992 135.618039 14.17064877 136.94140625 10.890625 C137.33848282 9.9011235 137.73555939 8.91162201 138.14466858 7.89213562 C138.50757492 6.99477188 138.87048126 6.09740814 139.24438477 5.17285156 C139.56093521 4.38702698 139.87748566 3.60120239 140.20362854 2.79156494 C141 1 141 1 142 0 C143.7492872 -0.09365006 145.50236254 -0.11744438 147.25415039 -0.11352539 C148.37523697 -0.11344986 149.49632355 -0.11337433 150.65138245 -0.11329651 C152.48103798 -0.10555458 152.48103798 -0.10555458 154.34765625 -0.09765625 C156.2100016 -0.09553383 156.2100016 -0.09553383 158.10997009 -0.09336853 C161.41605491 -0.08870591 164.72207146 -0.07971497 168.02813721 -0.06866455 C171.3996115 -0.05844827 174.77109283 -0.05387045 178.14257812 -0.04882812 C184.76173775 -0.03777395 191.38086493 -0.02101736 198 0 C203.68315779 36.99747993 209.35007334 73.99743044 215 111 C215.18416222 112.20581978 215.36832443 113.41163956 215.55806732 114.65399933 C217.76053882 129.07560866 219.95668395 143.49815294 222.14105225 157.92251587 C222.75365714 161.96663855 223.3687198 166.01037571 223.98590088 170.05380249 C224.70823407 174.78689518 225.42562271 179.52071029 226.13908577 184.25514793 C226.39918844 185.97562587 226.66102903 187.69584215 226.92477226 189.41576576 C227.28287742 191.75304079 227.63454862 194.09119757 227.98461914 196.4296875 C228.18205215 197.73147949 228.37948517 199.03327148 228.582901 200.37451172 C228.99450579 203.95224346 229.07543011 207.40227935 229 211 C221.18547248 211.02526563 213.37095542 211.04283105 205.55639648 211.05493164 C202.89558519 211.05997383 200.23477668 211.06680736 197.57397461 211.07543945 C193.75894484 211.08751009 189.94395156 211.09322929 186.12890625 211.09765625 C184.33206139 211.10539818 184.33206139 211.10539818 182.49891663 211.11329651 C180.84731789 211.11340981 180.84731789 211.11340981 179.16235352 211.11352539 C177.7000808 211.11685631 177.7000808 211.11685631 176.20826721 211.12025452 C174 211 174 211 173 210 C172.72284592 208.48722242 172.50446107 206.96362272 172.31028748 205.43797302 C172.1827005 204.45214233 172.05511353 203.46631165 171.92366028 202.4506073 C171.78699448 201.36016617 171.65032867 200.26972504 171.50952148 199.14624023 C171.3630719 198.00492645 171.21662231 196.86361267 171.06573486 195.68771362 C170.58012261 191.89518065 170.10060034 188.10190312 169.62109375 184.30859375 C169.2865922 181.68680644 168.95171322 179.06506726 168.61647034 176.44337463 C167.82329281 170.23542292 167.03449111 164.02692332 166.24724203 157.81821734 C165.35097048 150.75139268 164.44984989 143.68518909 163.54831207 136.61903465 C161.69346066 122.08004377 159.84473043 107.54027846 158 93 C144.33286617 125.62822451 144.33286617 125.62822451 130.72036743 158.27926636 C124.93973829 172.17450261 119.15606848 186.06859185 113.3125 199.9375 C112.87301025 200.98494385 112.43352051 202.0323877 111.98071289 203.11157227 C111.39664673 204.49300415 111.39664673 204.49300415 110.80078125 205.90234375 C110.47247314 206.68085693 110.14416504 207.45937012 109.8059082 208.26147461 C109 210 109 210 108 211 C106.29227642 211.08713831 104.58101351 211.10700007 102.87109375 211.09765625 C101.31938477 211.09282227 101.31938477 211.09282227 99.73632812 211.08789062 C98.64771484 211.07951172 97.55910156 211.07113281 96.4375 211.0625 C94.7987793 211.05573242 94.7987793 211.05573242 93.12695312 211.04882812 C90.41791241 211.03699825 87.70899178 211.01967721 85 211 C81.25762069 202.99247391 77.8818644 194.8779432 74.640625 186.65625 C74.13331085 185.37527664 73.62575132 184.09440043 73.1179657 182.81361389 C71.76982148 179.41122141 70.42504838 176.00750631 69.08097458 172.60350418 C67.68692188 169.07464089 66.28970127 165.54703234 64.89282227 162.01928711 C62.38009147 155.67216689 59.87003153 149.32399487 57.36137676 142.97526264 C54.76755798 136.41114175 52.17099936 129.84810595 49.57421875 123.28515625 C45.71284613 113.52474 41.85489219 103.76297742 38 94 C36.46951337 95.53048663 36.58562255 97.13088718 36.27905273 99.25590515 C36.14449677 100.1741658 36.0099408 101.09242645 35.87130737 102.03851318 C35.65463913 103.56185272 35.65463913 103.56185272 35.43359375 105.1159668 C35.20169846 106.71106834 35.20169846 106.71106834 34.96511841 108.33839417 C34.45198511 111.8747794 33.94476444 115.41198731 33.4375 118.94921875 C33.08298307 121.39969826 32.72807908 123.85012181 32.37280273 126.30049133 C31.53163421 132.10817726 30.69410358 137.9163785 29.8584013 143.72485334 C28.63403794 152.23333586 27.40332645 160.74090014 26.17280579 169.24849415 C25.28933812 175.35698203 24.40680073 181.46559918 23.52709961 187.57463074 C23.36466766 188.70106995 23.20223572 189.82750916 23.03488159 190.98808289 C22.73229384 193.08659432 22.43019596 195.18517648 22.12869263 197.28384399 C21.99413666 198.21620377 21.85958069 199.14856354 21.72094727 200.10917664 C21.60517838 200.91352489 21.48940948 201.71787313 21.37013245 202.54659557 C20.94429648 205.36922797 20.46928899 208.18426603 20 211 C1.52 211 -16.96 211 -36 211 C-32.52959817 186.70718718 -32.52959817 186.70718718 -30.68165588 175.85151672 C-30.546028 175.0528097 -30.41040012 174.25410267 -30.27066231 173.4311924 C-30.06018666 172.19222238 -30.06018666 172.19222238 -29.84545898 170.92822266 C-29.54263002 169.13358655 -29.24002485 167.33891268 -28.93762207 165.54420471 C-28.12824692 160.7451128 -27.31551441 155.94659568 -26.50187945 151.14822435 C-25.81985864 147.12426625 -25.13947524 143.10003193 -24.45905358 139.07580316 C-22.85482325 129.58819996 -21.24777033 120.10107791 -19.63891602 110.61425781 C-17.98240472 100.84610774 -16.3308218 91.07713321 -14.68158668 81.30775225 C-13.25931289 72.8838742 -11.83397609 64.46051832 -10.40618759 56.03757322 C-9.55597304 51.02170952 -8.70691788 46.00565672 -7.86083794 40.98909378 C-7.06734946 36.28514454 -6.27003378 31.58185979 -5.46977997 26.87905693 C-5.17736269 25.15677716 -4.88628878 23.43426867 -4.59667397 21.71151543 C-4.20051742 19.35632287 -3.79946452 17.0020138 -3.39720154 14.64785767 C-3.22808051 13.63186397 -3.22808051 13.63186397 -3.05554289 12.59534514 C-2.30489075 8.24314474 -1.22708572 4.29480004 0 0 Z " fill="#0B4E92" transform="translate(1408,23)" />
+                            <path d="M0 0 C109.17539856 0 109.17539856 0 123.4375 7.6875 C124.09161865 8.0285376 124.7457373 8.3695752 125.41967773 8.72094727 C138.85258288 16.02493406 148.2664577 27.53344375 153 42 C157.8845144 58.68735394 156.94941981 79.61519291 149.421875 95.28515625 C140.36466893 111.74724026 128.32104272 119.13319521 111 125 C111.37697021 125.48243164 111.75394043 125.96486328 112.14233398 126.46191406 C118.6592797 134.80725542 125.16117826 143.15772259 131.48828125 151.6484375 C136.88665668 158.87489402 142.38977813 166.02338211 147.86083984 173.19482422 C149.98803141 175.98430506 152.11347422 178.77510874 154.23828125 181.56640625 C154.92656006 182.47044189 155.61483887 183.37447754 156.32397461 184.3059082 C157.67783632 186.08425173 159.03151841 187.86273201 160.38500977 189.64135742 C163.31958583 193.49475582 166.25944561 197.3434571 169.2265625 201.171875 C169.70174316 201.78546875 170.17692383 202.3990625 170.66650391 203.03125 C171.90036606 204.6215813 173.13753882 206.20934256 174.375 207.796875 C176 210 176 210 176 211 C167.09942875 211.46609533 158.2031215 211.81998967 149.29295826 212.03624344 C145.1535337 212.14012456 141.02251806 212.28050134 136.88793945 212.50878906 C110.32556322 213.93695148 110.32556322 213.93695148 103.30001831 209.16677856 C98.93137671 204.57619291 96.36645445 199.29785549 94.02432251 193.46160889 C92.64926596 190.15713067 90.86868302 187.43208641 88.87109375 184.46484375 C87.7247703 182.62351036 86.58019987 180.78108431 85.4375 178.9375 C84.17225112 176.90471376 82.9066212 174.87216465 81.640625 172.83984375 C80.72313477 171.36620361 80.72313477 171.36620361 79.78710938 169.86279297 C76.67369497 164.87537531 73.53008255 159.90710919 70.38256836 154.94116211 C65.55366546 147.3152981 60.78428654 139.65485846 56 132 C55.67 158.07 55.34 184.14 55 211 C36.85 211 18.7 211 0 211 C0 141.37 0 71.74 0 0 Z M55 42 C55 59.16 55 76.32 55 94 C68.57209769 94 79.23333224 93.4548155 90.8125 86.25 C95.15392355 81.78453577 97.5307267 76.39063013 98.03515625 70.140625 C97.92204064 63.25314139 96.48035006 57.35152924 92 52 C85.49669326 45.78572911 79.19042137 43.65977722 70.5 42.8125 C69.77941406 42.73064453 69.05882812 42.64878906 68.31640625 42.56445312 C63.80332874 42.07886884 59.59716022 42 55 42 Z " fill="#0B4E92" transform="translate(250,23)" />
+                            <path d="M0 0 C20.46 0 40.92 0 62 0 C71.17254499 22.93136247 71.17254499 22.93136247 75.03125 33.3828125 C75.46467712 34.54974136 75.89810425 35.71667023 76.34466553 36.91896057 C77.49462736 40.01528709 78.64262572 43.11233299 79.78999329 46.20962143 C81.98463832 52.13009511 84.18786109 58.04738713 86.390625 63.96484375 C86.75457493 64.9428126 86.75457493 64.9428126 87.12587738 65.94053841 C91.44518311 77.54417407 95.82530779 89.12367624 100.25 100.6875 C107.81369961 120.46282612 115.25331609 140.28361759 122.6708374 160.11418152 C125.26024386 167.03349278 127.86365459 173.94743171 130.47265625 180.859375 C131.5221881 183.64361214 132.57144046 186.42795442 133.62057495 189.21234131 C134.28587274 190.97599797 134.95230093 192.73922867 135.61990356 194.50201416 C136.53337363 196.91431668 137.44290513 199.3280689 138.3515625 201.7421875 C138.62247208 202.45429382 138.89338165 203.16640015 139.17250061 203.90008545 C141 208.77225556 141 208.77225556 141 211 C121.2 211 101.4 211 81 211 C78.855 205.26625 76.71 199.5325 74.5 193.625 C73.82130859 191.81596191 73.14261719 190.00692383 72.44335938 188.14306641 C71.90989718 186.7126617 71.37667732 185.28216658 70.84375 183.8515625 C70.42270996 182.73334106 70.42270996 182.73334106 69.99316406 181.5925293 C68 176.2281436 68 176.2281436 68 174 C43.25 174 18.5 174 -7 174 C-7.33 175.65 -7.66 177.3 -8 179 C-8.85903077 181.43368733 -9.74713699 183.83287267 -10.6875 186.234375 C-10.95006592 186.91300598 -11.21263184 187.59163696 -11.4831543 188.29083252 C-12.03597142 189.71694464 -12.5907772 191.1422873 -13.14746094 192.56689453 C-14.00190192 194.75487026 -14.84905426 196.94556692 -15.6953125 199.13671875 C-16.23394742 200.52360364 -16.77299536 201.91032821 -17.3125 203.296875 C-17.56668701 203.9541156 -17.82087402 204.6113562 -18.08276367 205.28851318 C-19.8844388 209.8844388 -19.8844388 209.8844388 -21 211 C-22.84118029 211.09381302 -24.68597641 211.11743954 -26.52954102 211.11352539 C-27.71068985 211.11344986 -28.89183868 211.11337433 -30.10877991 211.11329651 C-31.3941716 211.10813522 -32.67956329 211.10297394 -34.00390625 211.09765625 C-35.9661338 211.09553383 -35.9661338 211.09553383 -37.96800232 211.09336853 C-41.45162859 211.0895441 -44.93521339 211.07971446 -48.41882324 211.06866455 C-51.97126708 211.05844882 -55.52371759 211.05387056 -59.07617188 211.04882812 C-66.05079832 211.03809212 -73.02539717 211.0210166 -80 211 C-79.46254528 207.36861067 -78.80147584 204.06305793 -77.4597168 200.64599609 C-77.1431311 199.83113739 -76.82654541 199.01627869 -76.50036621 198.17672729 C-76.15348755 197.30114166 -75.80660889 196.42555603 -75.44921875 195.5234375 C-74.9009845 194.1185759 -74.9009845 194.1185759 -74.3416748 192.68533325 C-73.54706935 190.65096959 -72.74983602 188.61763084 -71.95028687 186.58520508 C-70.21890936 182.18376806 -68.50033519 177.77736576 -66.78083801 173.37127686 C-65.87800056 171.05823595 -64.97449675 168.74545503 -64.07035828 166.43292236 C-59.81057052 155.5340777 -55.60514466 144.61470353 -51.41195679 133.69009399 C-49.33480714 128.27846764 -47.25538372 122.86771541 -45.17578125 117.45703125 C-44.75597488 116.36470688 -44.33616852 115.27238251 -43.90364075 114.1469574 C-39.37255182 102.36119389 -34.82216071 90.58289509 -30.27218628 78.80441284 C-20.13221555 52.55494927 -10.05193359 26.28333455 0 0 Z M30 67 C27.40604066 74.73548877 24.81534578 82.47205986 22.22878361 90.21002483 C21.02757219 93.8032326 19.82524997 97.39606057 18.62036133 100.98803711 C17.45710339 104.45604239 16.29679984 107.9250233 15.13851738 111.39469337 C14.69662466 112.71668302 14.25367782 114.0383208 13.80964851 115.35959435 C13.18677688 117.2136415 12.56803594 119.06907481 11.94946289 120.92456055 C11.59638565 121.97935104 11.24330841 123.03414154 10.87953186 124.12089539 C9.85011192 127.32075943 9.85011192 127.32075943 9 132 C23.52 132 38.04 132 53 132 C49.81713053 122.15871393 46.63399827 112.31769872 43.43351746 102.48216248 C42.14655802 98.52688045 40.86053531 94.57132003 39.58056641 90.61376953 C38.35411181 86.82297363 37.1154915 83.03622759 35.875 79.25 C35.32694702 77.54880005 35.32694702 77.54880005 34.76782227 75.81323242 C34.42936279 74.78689697 34.09090332 73.76056152 33.7421875 72.703125 C33.4519873 71.81270508 33.16178711 70.92228516 32.86279297 70.00488281 C32.17805239 67.82036041 32.17805239 67.82036041 30 67 Z " fill="#0B4E92" transform="translate(92,23)" />
+                            <path d="M0 0 C-6.575326 14.22993531 -13.6624187 28.14884385 -21 42 C-25.59888161 42 -27.873275 40.51550908 -31.625 38.1875 C-41.72390496 32.19777757 -52.79644252 28.47970612 -64.6875 30.625 C-70.39200234 32.15097998 -75.29764464 34.80341244 -78.9375 39.5 C-80.7875121 43.85296964 -81.36577648 45.86202872 -79.875 50.5 C-74.36729647 60.7810466 -63.62953852 63.23574023 -53.13671875 66.61328125 C-52.45013687 66.83437561 -51.76355499 67.05546997 -51.0561676 67.28326416 C-48.23078979 68.18855275 -45.40423521 69.0893007 -42.5715332 69.97143555 C-23.64548176 75.89007222 -6.72529851 83.77729383 3.5625 101.65234375 C7.46581327 110.74239667 8.52670877 119.28323533 8.4375 129.125 C8.42920166 130.30989014 8.42090332 131.49478027 8.41235352 132.71557617 C8.04731052 151.7926451 2.96304068 169.48583219 -10.9296875 183.24609375 C-27.8192781 198.91836738 -50.84569283 204.6169048 -73.375 204.375 C-74.05320801 204.37067963 -74.73141602 204.36635925 -75.43017578 204.36190796 C-85.59253063 204.28608511 -95.18973641 203.79327827 -105 201 C-106.21558594 200.6596875 -107.43117188 200.319375 -108.68359375 199.96875 C-122.68703991 195.65551372 -135.94592927 189.3311072 -148 181 C-146.30293293 174.9637255 -143.35335606 169.63900493 -140.4375 164.125 C-139.90608398 163.11300537 -139.37466797 162.10101074 -138.82714844 161.05834961 C-134.37337547 152.61635253 -129.75600452 144.27496746 -125 136 C-121.18451064 136 -120.56392382 137.01149595 -117.75 139.5 C-104.03250863 150.8073904 -87.86323413 157.21641191 -70 156 C-63.22821274 154.8665661 -57.26105509 152.58749924 -53 147 C-50.43912658 142.09513495 -49.41706194 137.65348294 -50.875 132.25 C-54.09249159 124.57128057 -60.491002 121.53591304 -67.76269531 118.29345703 C-74.27632377 115.69095299 -81.05774873 113.90779811 -87.80615234 112.02319336 C-103.65737672 107.56868156 -122.38638272 101.35767385 -132 87 C-140.97615554 70.6274923 -141.83270336 49.70847859 -137.5 31.6875 C-131.70905107 14.13178114 -121.35966733 0.07981537 -105 -9 C-97.09233166 -12.93439747 -88.7882941 -15.89793096 -80 -17 C-79.11570312 -17.12117188 -78.23140625 -17.24234375 -77.3203125 -17.3671875 C-51.0370841 -20.28754621 -22.59874039 -13.49536087 0 0 Z " fill="#0B4E92" transform="translate(1047,35)" />
+                            <path d="M0 0 C-6.575326 14.22993531 -13.6624187 28.14884385 -21 42 C-25.59888161 42 -27.873275 40.51550908 -31.625 38.1875 C-41.72390496 32.19777757 -52.79644252 28.47970612 -64.6875 30.625 C-70.39200234 32.15097998 -75.29764464 34.80341244 -78.9375 39.5 C-80.7875121 43.85296964 -81.36577648 45.86202872 -79.875 50.5 C-74.36729647 60.7810466 -63.62953852 63.23574023 -53.13671875 66.61328125 C-52.45013687 66.83437561 -51.76355499 67.05546997 -51.0561676 67.28326416 C-48.23078979 68.18855275 -45.40423521 69.0893007 -42.5715332 69.97143555 C-23.64548176 75.89007222 -6.72529851 83.77729383 3.5625 101.65234375 C7.46581327 110.74239667 8.52670877 119.28323533 8.4375 129.125 C8.42920166 130.30989014 8.42090332 131.49478027 8.41235352 132.71557617 C8.04731052 151.7926451 2.96304068 169.48583219 -10.9296875 183.24609375 C-27.8192781 198.91836738 -50.84569283 204.6169048 -73.375 204.375 C-74.05320801 204.37067963 -74.73141602 204.36635925 -75.43017578 204.36190796 C-85.59253063 204.28608511 -95.18973641 203.79327827 -105 201 C-106.21558594 200.6596875 -107.43117188 200.319375 -108.68359375 199.96875 C-122.68703991 195.65551372 -135.94592927 189.3311072 -148 181 C-146.30293293 174.9637255 -143.35335606 169.63900493 -140.4375 164.125 C-139.90608398 163.11300537 -139.37466797 162.10101074 -138.82714844 161.05834961 C-134.37337547 152.61635253 -129.75600452 144.27496746 -125 136 C-121.18451064 136 -120.56392382 137.01149595 -117.75 139.5 C-104.03250863 150.8073904 -87.86323413 157.21641191 -70 156 C-63.22821274 154.8665661 -57.26105509 152.58749924 -53 147 C-50.43912658 142.09513495 -49.41706194 137.65348294 -50.875 132.25 C-54.09249159 124.57128057 -60.491002 121.53591304 -67.76269531 118.29345703 C-74.27632377 115.69095299 -81.05774873 113.90779811 -87.80615234 112.02319336 C-103.65737672 107.56868156 -122.38638272 101.35767385 -132 87 C-140.97615554 70.6274923 -141.83270336 49.70847859 -137.5 31.6875 C-131.70905107 14.13178114 -121.35966733 0.07981537 -105 -9 C-97.09233166 -12.93439747 -88.7882941 -15.89793096 -80 -17 C-79.11570312 -17.12117188 -78.23140625 -17.24234375 -77.3203125 -17.3671875 C-51.0370841 -20.28754621 -22.59874039 -13.49536087 0 0 Z " fill="#0B4E92" transform="translate(674,35)" />
+                            <path d="M0 0 C39.93 0 79.86 0 121 0 C121 15.51 121 31.02 121 47 C99.22 47 77.44 47 55 47 C55 58.22 55 69.44 55 81 C75.46 81 95.92 81 117 81 C117 96.51 117 112.02 117 128 C96.54 128 76.08 128 55 128 C55 139.88 55 151.76 55 164 C76.78 164 98.56 164 121 164 C121 179.51 121 195.02 121 211 C81.07 211 41.14 211 0 211 C0 141.37 0 71.74 0 0 Z " fill="#0B4E92" transform="translate(1231,23)" />
+                            <path d="M0 0 C8.59712768 -0.25559342 17.19265324 -0.45066624 25.79264832 -0.56993389 C29.78680165 -0.62719835 33.77834518 -0.70475954 37.77099609 -0.82983398 C41.62918407 -0.94993091 45.48487406 -1.01523549 49.3447876 -1.04364967 C50.81226949 -1.06387753 52.27962388 -1.10338667 53.74603271 -1.16303062 C65.21048361 -1.61050952 65.21048361 -1.61050952 69.62004089 2.35795593 C71.67349686 5.15425678 73.35463926 7.94977524 75 11 C76.06101324 12.56860362 77.13724126 14.12719707 78.23828125 15.66796875 C79.26465764 17.17336449 80.28937621 18.67989177 81.3125 20.1875 C82.43470831 21.83476318 83.55710749 23.48189635 84.6796875 25.12890625 C85.23366211 25.94246582 85.78763672 26.75602539 86.35839844 27.59423828 C88.87295039 31.27930595 91.40563319 34.95181853 93.9375 38.625 C97.6742 44.05103041 101.37717268 49.49697116 105 55 C113.43187348 44.62670193 120.81713609 33.41255633 128.29418945 22.34399414 C129.51841924 20.53679778 130.77632921 18.75206352 132.06298828 16.98876953 C133.59782356 14.62055003 134.51144714 12.80182704 135.49560547 10.22607422 C137.47989445 5.71106289 139.55217393 2.36858901 144 0 C154.32089729 -2.26265974 165.25844 -1.38180638 175.74530029 -0.96130371 C179.71979014 -0.81716232 183.69551595 -0.75395635 187.671875 -0.68359375 C195.45131763 -0.53416801 203.22459947 -0.29580693 211 0 C209.08822816 3.96583512 206.69104363 7.5142045 204.1875 11.125 C203.70394043 11.82584717 203.22038086 12.52669434 202.72216797 13.2487793 C198.56136217 19.25109006 194.2806719 25.16297557 189.98364258 31.06811523 C186.01468528 36.54247854 182.17142157 42.09238768 178.375 47.6875 C174.06685846 54.03380538 169.65662846 60.27932251 165.09106445 66.44262695 C160.13265181 73.14388798 155.34640956 79.96400596 150.55566406 86.78564453 C147.85409749 90.63109475 145.14595502 94.47190001 142.4375 98.3125 C141.93677979 99.02390137 141.43605957 99.73530273 140.92016602 100.46826172 C140.45022217 101.13486816 139.98027832 101.80147461 139.49609375 102.48828125 C139.08544678 103.07134033 138.6747998 103.65439941 138.25170898 104.25512695 C137 106 137 106 135.4487915 107.50120544 C133.17954256 111.4150791 133.56076459 115.27826954 133.56762695 119.72558594 C133.5574353 120.71128067 133.54724365 121.6969754 133.53674316 122.71253967 C133.50655436 125.96987549 133.49733807 129.22691752 133.48828125 132.484375 C133.47143896 134.74311302 133.45328934 137.00184163 133.43388367 139.26055908 C133.38632886 145.20514998 133.35655482 151.14970277 133.33044434 157.09442139 C133.29543096 164.2272661 133.23840262 171.35996445 133.18505096 178.49269104 C133.10647288 189.32844236 133.0559153 200.16400123 133 211 C114.85 211 96.7 211 78 211 C78.07863281 203.91789063 78.15726563 196.83578125 78.23828125 189.5390625 C78.25913286 185.01800491 78.27610178 180.49758332 78.27929688 175.9765625 C78.2847178 168.82007471 78.30351068 161.66558284 78.40795898 154.50976562 C78.49138993 148.73176367 78.50982078 142.95669034 78.48558617 137.17817307 C78.48736059 134.98795322 78.51148278 132.79761927 78.55968666 130.60792923 C78.88371108 114.96034911 76.04002243 105.82324593 65.68341637 93.99323654 C62.8584437 90.64834881 60.41722982 87.04115248 57.9375 83.4375 C56.94667961 82.02768404 55.95465486 80.61871302 54.9609375 79.2109375 C53.48053571 77.10597596 52.00052171 75.0007421 50.52050781 72.89550781 C49.03540872 70.78386724 47.54932091 68.67292857 46.0625 66.5625 C45.56927246 65.86229736 45.07604492 65.16209473 44.56787109 64.44067383 C40.94143204 59.30449279 37.2586479 54.2111475 33.5625 49.125 C28.49410031 42.14675756 23.59979537 35.06383148 18.7565918 27.92797852 C13.14803788 19.69268767 7.37230418 11.53635919 1.1953125 3.71484375 C0 2 0 2 0 0 Z " fill="#0B4E92" transform="translate(685,23)" />
+                            <path d="M0 0 C48.51 0 97.02 0 147 0 C147 15.51 147 31.02 147 47 C131.82 47 116.64 47 101 47 C101 101.12 101 155.24 101 211 C82.85 211 64.7 211 46 211 C46 156.88 46 102.76 46 47 C30.82 47 15.64 47 0 47 C0 31.49 0 15.98 0 0 Z " fill="#0B4E92" transform="translate(1064,23)" />
+                        </svg>
+                    </span>
+                </a>
+                <button class="sidebar-toggle" id="sidebarToggle" title="Toggle sidebar" type="button">
+                    <i class="bx bx-chevron-left"></i>
+                </button>
+            </div>
+
+            @await Html.PartialAsync("_Sidebar", allMenuItems)
+        </aside>
+
+        <!-- Overlay for mobile -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Floating Navbar -->
+            <div class="navbar-wrapper">
+                <nav class="navbar navbar-expand-lg">
+                    <div class="container-fluid">
+                        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Toggle menu">
+                            <i class="bx bx-menu"></i>
+                        </button>
+
+                        <!-- Search Bar -->
+                        <div class="navbar-search">
+                            <i class="bx bx-search search-icon"></i>
+                            <input type="text" class="search-input" id="navbarSearch" placeholder="Search..." autocomplete="off" />
+                            <div class="search-results" id="searchResults"></div>
+                        </div>
+
+                        <div class="navbar-nav-right">
+                            <button class="theme-toggle" id="systemThemeBtn" title="Use system theme" type="button">
+                                <i class="bx bx-desktop fs-5"></i>
+                            </button>
+                            <button class="theme-toggle" id="themeToggle" title="Toggle dark/light" type="button">
+                                <i class="bx bx-sun fs-5" id="themeIcon"></i>
+                            </button>
+
+                            <!-- Notification Dropdown -->
+                            @* <li class="nav-item dropdown-notifications dropdown">
+                                <a class="dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifications">
+                                    <span class="position-relative">
+                                        <i class="bx bx-bell fs-5"></i>
+                                        <span class="badge rounded-pill bg-danger badge-dot badge-notifications border"></span>
+                                    </span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end p-0">
+                                    <li class="dropdown-menu-header border-bottom">
+                                        <div class="dropdown-header d-flex align-items-center py-3">
+                                            <h6 class="mb-0 me-auto">Notification</h6>
+                                            <div class="d-flex align-items-center h6 mb-0">
+                                                <span class="badge bg-label-primary me-2">8 New</span>
+                                                <a href="javascript:void(0)" class="dropdown-notifications-all" data-bs-toggle="tooltip" data-bs-placement="top" title="Mark all as read">
+                                                    <i class="bx bx-envelope-open"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="dropdown-notifications-list scrollable-container">
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item list-group-item-action dropdown-notifications-item">
+                                                <div class="d-flex">
+                                                    <div class="flex-shrink-0 me-3">
+                                                        <div class="avatar">
+                                                            <img src="@userAvatarUrl" alt="" class="rounded-circle">
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex-grow-1">
+                                                        <h6 class="small mb-0">Congratulation Lettie 🎉</h6>
+                                                        <small class="mb-1 d-block text-body">Won the monthly best seller gold badge</small>
+                                                        <small class="text-body-secondary">1h ago</small>
+                                                    </div>
+                                                    <div class="flex-shrink-0 dropdown-notifications-actions">
+                                                        <a href="javascript:void(0)" class="dropdown-notifications-read"><span class="badge badge-dot"></span></a>
+                                                        <a href="javascript:void(0)" class="dropdown-notifications-archive"><span class="bx bx-x"></span></a>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                            <li class="list-group-item list-group-item-action dropdown-notifications-item">
+                                                <div class="d-flex">
+                                                    <div class="flex-shrink-0 me-3">
+                                                        <div class="avatar">
+                                                            <span class="avatar-initial rounded-circle bg-label-danger">CF</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex-grow-1">
+                                                        <h6 class="small mb-0">Charles Franklin</h6>
+                                                        <small class="mb-1 d-block text-body">Accepted your connection</small>
+                                                        <small class="text-body-secondary">12hr ago</small>
+                                                    </div>
+                                                    <div class="flex-shrink-0 dropdown-notifications-actions">
+                                                        <a href="javascript:void(0)" class="dropdown-notifications-read"><span class="badge badge-dot"></span></a>
+                                                        <a href="javascript:void(0)" class="dropdown-notifications-archive"><span class="bx bx-x"></span></a>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                            <li class="list-group-item list-group-item-action dropdown-notifications-item marked-as-read">
+                                                <div class="d-flex">
+                                                    <div class="flex-shrink-0 me-3">
+                                                        <div class="avatar">
+                                                            <img src="@userAvatarUrl" alt="" class="rounded-circle">
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex-grow-1">
+                                                        <h6 class="small mb-0">New Message ✉️</h6>
+                                                        <small class="mb-1 d-block text-body">You have new message from Natalie</small>
+                                                        <small class="text-body-secondary">1h ago</small>
+                                                    </div>
+                                                    <div class="flex-shrink-0 dropdown-notifications-actions">
+                                                        <a href="javascript:void(0)" class="dropdown-notifications-read"><span class="badge badge-dot"></span></a>
+                                                        <a href="javascript:void(0)" class="dropdown-notifications-archive"><span class="bx bx-x"></span></a>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                            <li class="list-group-item list-group-item-action dropdown-notifications-item">
+                                                <div class="d-flex">
+                                                    <div class="flex-shrink-0 me-3">
+                                                        <div class="avatar">
+                                                            <span class="avatar-initial rounded-circle bg-label-success"><i class="bx bx-cart"></i></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex-grow-1">
+                                                        <h6 class="small mb-0">Whoo! You have new order 🛒</h6>
+                                                        <small class="mb-1 d-block text-body">ACME Inc. made new order $1,154</small>
+                                                        <small class="text-body-secondary">1 day ago</small>
+                                                    </div>
+                                                    <div class="flex-shrink-0 dropdown-notifications-actions">
+                                                        <a href="javascript:void(0)" class="dropdown-notifications-read"><span class="badge badge-dot"></span></a>
+                                                        <a href="javascript:void(0)" class="dropdown-notifications-archive"><span class="bx bx-x"></span></a>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                            <li class="list-group-item list-group-item-action dropdown-notifications-item marked-as-read">
+                                                <div class="d-flex">
+                                                    <div class="flex-shrink-0 me-3">
+                                                        <div class="avatar">
+                                                            <img src="@userAvatarUrl" alt="" class="rounded-circle">
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex-grow-1">
+                                                        <h6 class="small mb-0">Application has been approved 🚀</h6>
+                                                        <small class="mb-1 d-block text-body">Your ABC project application has been approved.</small>
+                                                        <small class="text-body-secondary">2 days ago</small>
+                                                    </div>
+                                                    <div class="flex-shrink-0 dropdown-notifications-actions">
+                                                        <a href="javascript:void(0)" class="dropdown-notifications-read"><span class="badge badge-dot"></span></a>
+                                                        <a href="javascript:void(0)" class="dropdown-notifications-archive"><span class="bx bx-x"></span></a>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="border-top">
+                                        <div class="d-grid p-3">
+                                            <a class="btn btn-primary btn-sm d-flex justify-content-center" href="javascript:void(0);">
+                                                <small class="align-middle">View all notifications</small>
+                                            </a>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </li> *@
+
+                            @if (companies != null && companies.Any())
+                            {
+                                <select id="companyGroupSelect" class="form-select form-select-sm border-0 bg-light" style="width: 180px; border-radius: 0.5rem;">
+                                    @foreach (var c in companies)
+                                    {
+                                        var isSelected = c.MstCompanyGroupID == selectedCompany?.MstCompanyGroupID;
+                                        <option value="@Common.EncodeBTOA(c.MstCompanyGroupID.ToString())" selected="@isSelected">
+                                            @c.CompanyGroupName
+                                        </option>
+                                    }
+                                </select>
+                            }
+
+                            <div class="dropdown">
+                                <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <img src="@userAvatarUrl" alt="" class="rounded-circle" width="38" height="38" style="object-fit: cover; border: 2px solid var(--primary-color);">
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0" style="border-radius: 0.75rem; min-width: 220px;">
+                                    <li class="dropdown-header px-3 py-3">
+                                        <div class="d-flex align-items-center">
+                                            <img src="@userAvatarUrl" alt="" class="rounded-circle me-3" width="40" height="40" style="object-fit: cover;">
+                                            <div>
+                                                <h6 class="mb-0 fw-semibold">@userFullName</h6>
+                                                <small class="text-muted">@userPosition</small>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li><hr class="dropdown-divider mx-3"></li>
+                                    <li>
+                                        <a class="dropdown-item py-2 px-3 d-flex align-items-center rounded-2 mx-1" href="#">
+                                            <i class="bx bx-user me-2 text-primary"></i>Profile
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item py-2 px-3 d-flex align-items-center rounded-2 mx-1" href="#">
+                                            <i class="bx bx-cog me-2 text-primary"></i>Settings
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider mx-3"></li>
+                                    <li>
+                                        <form asp-controller="Account" asp-action="Logout" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="dropdown-item py-2 px-3 text-danger d-flex align-items-center rounded-2 mx-1">
+                                                <i class="bx bx-power-off me-2"></i>Log Out
+                                            </button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="content-wrapper">
+                @if (ViewData["Title"] != null && ViewData["Title"].ToString() != "Dashboard")
+                {
+                    <div class="page-header">
+                        <h4 class="page-title" id="pageHeaderTitle">@ViewData["Title"]</h4>
+                        <button class="favorite-btn" id="btnFavorite" title="Add to Favorites" type="button">
+                            <i class="bx bx-star"></i>
+                        </button>
+                        @if (ViewBag.Subtitle != null)
+                        {
+                            <small class="page-subtitle">@ViewBag.Subtitle</small>
+                        }
+                    </div>
+                }
+                @RenderBody()
+            </div>
+
+            <footer class="footer">
+                <div class="container-fluid">
+                    <div class="row align-items-center">
+                        <div class="col-md-6 text-center text-md-start">
+                            © @DateTime.Now.Year - <span class="fw-semibold text-primary">ARSystem</span> | PT.Tower Bersama Infrastructure Group Tbk. 2026
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/assets/vendor/select2/js/select2.full.min.js" type="text/javascript" asp-append-version="true"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+    <script src="~/assets/vendor/bootstrap-select/dist/js/bootstrap-select.min.js" type="text/javascript" asp-append-version="true"></script>
+    <script src="~/assets/vendor/peity/jquery.peity.min.js" type="text/javascript" asp-append-version="true"></script>
+    <script src="~/assets/vendor/bootstrap-datetimepicker/js/moment.js" type="text/javascript" asp-append-version="true"></script>
+    <script src="~/assets/vendor/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js" type="text/javascript" asp-append-version="true"></script>
+    <script src="~/assets/vendor/apexchart/apexchart.js" type="text/javascript" asp-append-version="true"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <script src="~/js/sneat-chart-defaults.js" type="text/javascript" asp-append-version="true"></script>
+    <script src="~/assets/vendor/parsley/parsley.min.js" type="text/javascript" asp-append-version="true"></script>
+    <script src="~/assets/js/custom.min.js" type="text/javascript" asp-append-version="true"></script>
+    <script src="~/assets/js/deznav-init.js" type="text/javascript" asp-append-version="true"></script>
+    <script src="~/assets/vendor/datatables/js/jquery.dataTables.min.js" type="text/javascript" asp-append-version="true"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/common.js" asp-append-version="true"></script>
+    <script src="~/js/favorite.js" asp-append-version="true"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-datepicker@1.10.0/dist/js/bootstrap-datepicker.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap5-toggle@5.1.2/js/bootstrap5-toggle.jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/smartwizard@6/dist/js/jquery.smartWizard.min.js"></script>
+    <script src="https://cdn.datatables.net/fixedcolumns/4.3.0/js/dataTables.fixedColumns.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.5.6/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.5.6/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.5.6/js/buttons.colVis.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.5.6/js/buttons.flash.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.5.6/js/buttons.print.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+
+
+    <script>
+        // Global
+        window.isProd = @Html.Raw(Json.Serialize(ViewBag.IsProduction ?? false));
+        window.API_URLS = @Html.Raw(Json.Serialize(ApiSettings.Value));
+        window.BASE_URL = '@(ApiSettings.Value?.BaseUrl ?? "")';
+
+        // App config for SignalR and other modules
+        window.appConfig = {
+            currentUserId: '@((User as ClaimsPrincipal)?.FindFirst(CustomClaimTypes.UserId)?.Value ?? "")',
+            isProd: @Html.Raw(Json.Serialize(ViewBag.IsProduction ?? false))
+        };
+
+        const isProd = @Html.Raw(Json.Serialize(ViewBag.IsProduction));
+        const API_URLS = @Html.Raw(Json.Serialize(ApiSettings.Value));
+        const BASE_URL = '@ApiSettings.Value.BaseUrl';
+
+        // ===== NAVBAR SEARCH SHORTCUT =====
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === '/') {
+                e.preventDefault();
+                var searchInput = document.getElementById('navbarSearch');
+                if (searchInput) searchInput.focus();
+            }
+            if (e.key === 'Escape') {
+                var searchInput = document.getElementById('navbarSearch');
+                if (searchInput && document.activeElement === searchInput) {
+                    searchInput.blur();
+                    document.getElementById('searchResults').classList.remove('show');
+                }
+            }
+        });
+
+        // ===== NAVBAR MENU SEARCH =====
+        (function() {
+            var menuIndex = [];
+            var searchInput = document.getElementById('navbarSearch');
+            var searchResults = document.getElementById('searchResults');
+            var activeIndex = -1;
+
+            function buildMenuIndex() {
+                menuIndex = [];
+                var links = document.querySelectorAll('#sidebarMenu .menu-link');
+                links.forEach(function(link) {
+                    var href = link.getAttribute('href');
+                    if (!href || href === '#' || href === 'javascript:void(0);') return;
+
+                    var textEl = link.querySelector('.menu-text');
+                    if (!textEl) return;
+
+                    var title = textEl.textContent.trim();
+                    var iconEl = link.querySelector('.menu-icon');
+                    var iconClass = iconEl ? iconEl.className.replace('menu-icon', '').trim() : 'bx bx-circle';
+
+                    // Build breadcrumb path from parent menus
+                    var path = [];
+                    var parent = link.closest('.menu-sub');
+                    while (parent) {
+                        var parentItem = parent.closest('.menu-item');
+                        if (parentItem) {
+                            var parentText = parentItem.querySelector(':scope > .menu-link .menu-text');
+                            if (parentText) path.unshift(parentText.textContent.trim());
+                        }
+                        parent = parentItem ? parentItem.parentElement.closest('.menu-sub') : null;
+                    }
+
+                    menuIndex.push({
+                        title: title,
+                        titleLower: title.toLowerCase(),
+                        url: href,
+                        icon: iconClass,
+                        path: path.join(' › ')
+                    });
+                });
+            }
+
+            function highlightMatch(text, query) {
+                if (!query) return text;
+                var regex = new RegExp('(' + query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+                return text.replace(regex, '<mark>$1</mark>');
+            }
+
+            function renderResults(query) {
+                if (!query || query.length < 1) {
+                    searchResults.classList.remove('show');
+                    return;
+                }
+
+                var q = query.toLowerCase();
+                var matches = menuIndex.filter(function(item) {
+                    return item.titleLower.indexOf(q) !== -1 ||
+                           item.path.toLowerCase().indexOf(q) !== -1;
+                }).slice(0, 8);
+
+                activeIndex = -1;
+
+                if (matches.length === 0) {
+                    searchResults.innerHTML = '<div class="search-no-results"><i class="bx bx-search-alt" style="font-size:1.5rem"></i><p class="mb-0 mt-1">No menu found for "' + query + '"</p></div>';
+                } else {
+                    var html = '';
+                    matches.forEach(function(item, i) {
+                        html += '<a href="' + item.url + '" class="search-result-item" data-index="' + i + '">' +
+                            '<div class="result-icon"><i class="' + item.icon + '"></i></div>' +
+                            '<div class="result-info">' +
+                                '<div class="result-title">' + highlightMatch(item.title, query) + '</div>' +
+                                (item.path ? '<div class="result-path">' + item.path + '</div>' : '') +
+                            '</div>' +
+                        '</a>';
+                    });
+                    searchResults.innerHTML = html;
+                }
+
+                searchResults.classList.add('show');
+            }
+
+            function setActive(index) {
+                var items = searchResults.querySelectorAll('.search-result-item');
+                items.forEach(function(el) { el.classList.remove('active'); });
+                if (index >= 0 && index < items.length) {
+                    items[index].classList.add('active');
+                    items[index].scrollIntoView({ block: 'nearest' });
+                }
+                activeIndex = index;
+            }
+
+            if (searchInput && searchResults) {
+                document.addEventListener('DOMContentLoaded', buildMenuIndex);
+
+                var debounceTimer;
+                searchInput.addEventListener('input', function() {
+                    clearTimeout(debounceTimer);
+                    var val = this.value.trim();
+                    debounceTimer = setTimeout(function() { renderResults(val); }, 150);
+                });
+
+                searchInput.addEventListener('keydown', function(e) {
+                    var items = searchResults.querySelectorAll('.search-result-item');
+                    if (!items.length) return;
+
+                    if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        setActive(Math.min(activeIndex + 1, items.length - 1));
+                    } else if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        setActive(Math.max(activeIndex - 1, 0));
+                    } else if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (activeIndex >= 0 && items[activeIndex]) {
+                            window.location.href = items[activeIndex].getAttribute('href');
+                        }
+                    }
+                });
+
+                // Close on click outside
+                document.addEventListener('click', function(e) {
+                    if (!e.target.closest('.navbar-search')) {
+                        searchResults.classList.remove('show');
+                    }
+                });
+
+                // Re-show on focus if has value
+                searchInput.addEventListener('focus', function() {
+                    if (this.value.trim()) renderResults(this.value.trim());
+                });
+            }
+        })();
+
+        // ===== SIDEBAR STATE MANAGEMENT =====
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const mobileToggle = document.getElementById('mobileToggle');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        // Check if mobile view
+        function isMobile() {
+            return window.innerWidth < 992;
+        }
+
+        // Toggle sidebar collapsed state (desktop only)
+        sidebarToggle?.addEventListener('click', (e) => {
+            e.stopPropagation();
+
+            // Jangan toggle kalau mobile
+            if (isMobile()) return;
+
+            const willBeCollapsed = !sidebar.classList.contains('collapsed');
+            sidebar.classList.toggle('collapsed');
+            localStorage.setItem('sidebarCollapsed', willBeCollapsed);
+
+            if (willBeCollapsed) {
+                document.querySelectorAll('.menu-sub.show').forEach(sub => {
+                    const bsCollapse = bootstrap.Collapse.getInstance(sub);
+                    if (bsCollapse) bsCollapse.hide();
+                });
+            }
+        });
+
+        // Mobile toggle - buka/tutup sidebar
+        mobileToggle?.addEventListener('click', () => {
+            sidebar.classList.add('show');
+            sidebarOverlay.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        });
+
+        // Tutup sidebar saat overlay diklik
+        sidebarOverlay?.addEventListener('click', () => {
+            sidebar.classList.remove('show');
+            sidebarOverlay.classList.remove('show');
+            document.body.style.overflow = '';
+        });
+
+        // Tutup mobile menu saat klik link navigasi (bukan dropdown toggle)
+        document.querySelectorAll('.menu-link').forEach(link => {
+            link.addEventListener('click', function() {
+                if (isMobile() && !this.classList.contains('menu-toggle')) {
+                    sidebar.classList.remove('show');
+                    sidebarOverlay.classList.remove('show');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+
+        // Restore sidebar state (hanya untuk desktop)
+        function initSidebar() {
+            if (!isMobile()) {
+                const savedCollapsed = localStorage.getItem('sidebarCollapsed');
+                if (savedCollapsed === 'true') {
+                    sidebar.classList.add('collapsed');
+                } else {
+                    sidebar.classList.remove('collapsed');
+                }
+            } else {
+                // Mobile: selalu tutup sidebar saat init
+                sidebar.classList.remove('show');
+                sidebar.classList.remove('collapsed'); // Hapus class collapsed di mobile
+            }
+        }
+
+        // Init saat load
+        initSidebar();
+
+        // Handle resize window
+        window.addEventListener('resize', () => {
+            if (isMobile()) {
+                // Reset ke state mobile
+                sidebar.classList.remove('collapsed');
+                sidebar.classList.remove('show');
+                sidebarOverlay.classList.remove('show');
+                document.body.style.overflow = '';
+            } else {
+                // Restore desktop state
+                const savedCollapsed = localStorage.getItem('sidebarCollapsed');
+                if (savedCollapsed === 'true') {
+                    sidebar.classList.add('collapsed');
+                } else {
+                    sidebar.classList.remove('collapsed');
+                }
+            }
+        });
+
+        // Menu toggle handler
+        document.querySelectorAll('.menu-toggle').forEach(toggle => {
+            toggle.addEventListener('click', function(e) {
+                // Desktop collapsed: expand sidebar dulu
+                if (!isMobile() && sidebar.classList.contains('collapsed')) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    sidebar.classList.remove('collapsed');
+                    localStorage.setItem('sidebarCollapsed', 'false');
+
+                    setTimeout(() => {
+                        const targetId = this.getAttribute('data-bs-target');
+                        const target = document.querySelector(targetId);
+                        if (target) {
+                            const bsCollapse = bootstrap.Collapse.getOrCreateInstance(target);
+                            bsCollapse.toggle();
+                        }
+                    }, 350);
+                }
+                // Mobile: biarkan Bootstrap handle collapse
+            });
+        });
+
+        // Prevent submenu click from closing mobile menu
+        document.querySelectorAll('.menu-sub').forEach(sub => {
+            sub.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+        });
+
+        // Flyout positioning untuk desktop collapsed
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                if (isMobile()) return;
+                if (!sidebar.classList.contains('collapsed')) return;
+
+                const submenu = this.querySelector(':scope > .menu-sub');
+                if (!submenu) return;
+
+                submenu.style.top = '0';
+                submenu.style.bottom = 'auto';
+
+                const rect = submenu.getBoundingClientRect();
+                const viewportHeight = window.innerHeight;
+
+                if (rect.bottom > viewportHeight - 20) {
+                    submenu.style.top = 'auto';
+                    submenu.style.bottom = '0';
+                }
+            });
+        });
+
+        // ===== THEME TOGGLE =====
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        // Auto-detect system theme on first visit
+        function getInitialTheme() {
+            var saved = localStorage.getItem('theme');
+            if (saved) return saved;
+            // Detect system/browser preference
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                return 'dark';
+            }
+            return 'light';
+        }
+
+        const savedTheme = getInitialTheme();
+        html.setAttribute('data-bs-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+
+        themeToggle?.addEventListener('click', () => {
+            const current = html.getAttribute('data-bs-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-bs-theme', next);
+            localStorage.setItem('theme', next);
+            updateThemeIcon(next);
+        });
+
+        // Listen for system theme changes
+        if (window.matchMedia) {
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+                // Only auto-switch if user hasn't manually set a preference
+                if (!localStorage.getItem('theme')) {
+                    var newTheme = e.matches ? 'dark' : 'light';
+                    html.setAttribute('data-bs-theme', newTheme);
+                    updateThemeIcon(newTheme);
+                }
+            });
+        }
+
+        function updateThemeIcon(theme) {
+            themeIcon.className = theme === 'dark' ? 'bx bx-moon fs-5' : 'bx bx-sun fs-5';
+        }
+
+        // System theme button — reset to OS preference
+        document.getElementById('systemThemeBtn')?.addEventListener('click', function() {
+            localStorage.removeItem('theme');
+            var systemTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+            html.setAttribute('data-bs-theme', systemTheme);
+            updateThemeIcon(systemTheme);
+        });
+
+        // ===== COLLAPSIBLE FILTER SECTIONS =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Find filter card headers that have sneat-card-header class
+            var filterHeaders = document.querySelectorAll('.sneat-card-header');
+            filterHeaders.forEach(function(header) {
+                var card = header.closest('.card');
+                if (!card) return;
+                var cardBody = card.querySelector('.card-body');
+                var cardFooter = card.querySelector('.card-footer');
+                if (!cardBody) return;
+
+                // Only apply to filter cards (check if title contains 'Filter' or 'Select Criteria')
+                var titleEl = header.querySelector('.card-title');
+                if (!titleEl) return;
+                var titleText = titleEl.textContent.trim().toLowerCase();
+                if (titleText.indexOf('filter') === -1 && titleText.indexOf('select criteria') === -1) return;
+
+                // Add collapse toggle button
+                var toggleBtn = document.createElement('button');
+                toggleBtn.className = 'filter-collapse-toggle';
+                toggleBtn.type = 'button';
+                toggleBtn.innerHTML = '<i class="bx bx-chevron-down"></i>';
+                toggleBtn.title = 'Collapse/Expand filter';
+                header.style.cursor = 'pointer';
+
+                // Make header flex if not already
+                if (!header.classList.contains('d-flex')) {
+                    header.classList.add('d-flex', 'justify-content-between', 'align-items-center');
+                }
+                header.appendChild(toggleBtn);
+
+                // Click handler for both header and button
+                function toggleFilter() {
+                    var isCollapsed = toggleBtn.classList.contains('collapsed');
+                    if (isCollapsed) {
+                        cardBody.style.maxHeight = cardBody.scrollHeight + 'px';
+                        cardBody.style.overflow = 'hidden';
+                        cardBody.style.opacity = '1';
+                        if (cardFooter) { cardFooter.style.maxHeight = cardFooter.scrollHeight + 'px'; cardFooter.style.opacity = '1'; }
+                        toggleBtn.classList.remove('collapsed');
+                    } else {
+                        cardBody.style.maxHeight = cardBody.scrollHeight + 'px';
+                        if (cardFooter) cardFooter.style.maxHeight = cardFooter.scrollHeight + 'px';
+                        // Trigger reflow
+                        cardBody.offsetHeight;
+                        cardBody.style.maxHeight = '0';
+                        cardBody.style.overflow = 'hidden';
+                        cardBody.style.opacity = '0';
+                        if (cardFooter) { cardFooter.style.maxHeight = '0'; cardFooter.style.overflow = 'hidden'; cardFooter.style.opacity = '0'; }
+                        toggleBtn.classList.add('collapsed');
+                    }
+                }
+
+                // Setup transitions
+                cardBody.style.transition = 'max-height 0.3s ease, opacity 0.2s ease';
+                if (cardFooter) cardFooter.style.transition = 'max-height 0.3s ease, opacity 0.2s ease';
+
+                header.addEventListener('click', function(e) {
+                    if (e.target.closest('button:not(.filter-collapse-toggle)') || e.target.closest('a')) return;
+                    toggleFilter();
+                });
+            });
+        });
+
+        // ===== NOTIFICATION INTERACTIONS =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize tooltips
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+
+            // Mark individual notification as read
+            document.querySelectorAll('.dropdown-notifications-read').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const item = this.closest('.dropdown-notifications-item');
+                    item.classList.toggle('marked-as-read');
+                });
+            });
+
+            // Archive/remove notification
+            document.querySelectorAll('.dropdown-notifications-archive').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const item = this.closest('.list-group-item');
+                    item.style.transition = 'all 0.3s';
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateX(20px)';
+                    setTimeout(() => item.remove(), 300);
+                });
+            });
+
+            // Mark all as read
+            document.querySelector('.dropdown-notifications-all')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                document.querySelectorAll('.dropdown-notifications-item').forEach(item => {
+                    item.classList.add('marked-as-read');
+                });
+            });
+        });
+
+        // ===== COMPANY SELECTOR =====
+        $('#companyGroupSelect').on('change', function () {
+            var selectedId = $(this).val();
+            var expires = new Date(Date.now() + 8 * 60 * 60 * 1000).toUTCString();
+
+            var cookieParts = [
+                `CompanyGroupID=${selectedId}`,
+                `expires=${expires}`,
+                `path=/`
+            ];
+
+            if (isProd) {
+                cookieParts.push("domain=.tower-bersama.com", "SameSite=None", "Secure");
+            } else {
+                // Untuk localhost, IP, atau dev server
+                cookieParts.push("SameSite=Lax");
+            }
+
+            document.cookie = cookieParts.join("; ");
+            location.reload();
+        });
+
+        document.querySelector('form[action*="Logout"]')?.addEventListener('submit', () => {
+            var cookieParts = [
+                "CompanyGroupID=;",
+                "expires=Thu, 01 Jan 1970 00:00:00 UTC;",
+                "path=/"
+            ];
+
+            if (isProd) {
+                cookieParts.push("domain=.tower-bersama.com");
+            }
+
+            document.cookie = cookieParts.join("; ");
+        });
+
+        // ===== LOGOUT =====
+        $(document).on('submit', 'form[action*="Logout"]', function() {
+            let cookieParts = ["CompanyGroupID=;", "expires=Thu, 01 Jan 1970 00:00:00 UTC;", "path=/"];
+            if (window.appConfig.isProd) {
+                cookieParts.push("domain=.tower-bersama.com");
+            }
+            document.cookie = cookieParts.join("; ");
+        });
+
+        // ===== SIGNALR & TOASTR =====
+        document.addEventListener("DOMContentLoaded", function() {
+            const CURRENT_USER_ID = window.appConfig.currentUserId;
+            const activeToasts = {};
+            const toastChannel = new BroadcastChannel("progress-toast-channel");
+
+            if (!CURRENT_USER_ID) {
+                console.warn("⚠ CURRENT_USER_ID masih kosong! Pastikan ada claim UserId.");
+                return;
+            }
+
+            const hubUrls = @Html.Raw(Json.Serialize(ApiSettings.Value?.SignalRUrls ?? new List<string>()));
+            const PRIMARY_COLOR = '#0d6efd';
+            const ICON_HTML = '<i class="fa fa-cloud-upload-alt" style="font-size:24px; margin-right:10px;"></i>';
+
+            function createProgressToast(processId) {
+                const newToast = toastr.warning(`
+                    <div class="custom-upload-progress" id="progress-${processId}">
+                        <div class="upload-header">${ICON_HTML}<span class="upload-title">Processing...</span></div>
+                        <div class="upload-bar"><div class="upload-bar-fill" style="width: 0%;"></div></div>
+                        <div class="upload-footer">
+                            <span class="upload-message">Initializing...</span>
+                            <span class="upload-percent">0%</span>
+                        </div>
+                    </div>
+                `, "", {
+                    timeOut: 0,
+                    extendedTimeOut: 0,
+                    closeButton: true,
+                    tapToDismiss: false,
+                    allowHtml: true,
+                    positionClass: 'toast-bottom-right',
+                    toastClass: 'toast-custom-progress',
+                    onHidden: () => delete activeToasts[processId]
+                });
+
+                activeToasts[processId] = newToast;
+                return newToast[0];
+            }
+
+            function updateProgressToast(payload) {
+                if (!payload || payload.userId !== CURRENT_USER_ID) return;
+
+                if (payload.percent === 100 && !payload.status) payload.status = "Completed";
+                if (payload.percent === -1 && !payload.status) payload.status = "Failed";
+
+                const pId = payload.processId;
+                if (!pId) return;
+
+                let toastEl = activeToasts[pId] ? activeToasts[pId][0] : createProgressToast(pId);
+                const barFill = toastEl.querySelector(".upload-bar-fill");
+                const percentText = toastEl.querySelector(".upload-percent");
+                const messageText = toastEl.querySelector(".upload-message");
+                const title = toastEl.querySelector(".upload-title");
+
+                switch (payload.status) {
+                    case "Canceled":
+                        if (barFill) {
+                            barFill.style.width = "100%";
+                            barFill.style.backgroundColor = "#ffc107";
+                        }
+                        if (title) title.innerText = "Canceled";
+                        if (percentText) {
+                            percentText.innerText = "CANCELED";
+                            percentText.style.color = "#ffc107";
+                        }
+                        if (messageText) messageText.innerText = payload.message;
+                        return;
+
+                    case "Failed":
+                        if (barFill) {
+                            barFill.style.width = "100%";
+                            barFill.style.backgroundColor = "#dc3545";
+                        }
+                        if (title) title.innerText = "Failed";
+                        if (percentText) {
+                            percentText.innerText = "FAILED";
+                            percentText.style.color = "#dc3545";
+                        }
+                        if (messageText) messageText.innerText = payload.message;
+                        return;
+
+                    case "Completed":
+                        if (barFill) {
+                            barFill.style.width = "100%";
+                            barFill.style.backgroundColor = "#28a745";
+                        }
+                        if (title) title.innerText = "Completed!";
+                        if (percentText) {
+                            percentText.innerText = "100%";
+                            percentText.style.color = "#28a745";
+                        }
+                        if (messageText) messageText.innerText = payload.message;
+                        return;
+                }
+
+                if (payload.percent != null) {
+                    if (barFill) barFill.style.width = payload.percent + "%";
+                    if (percentText) percentText.innerText = payload.percent + "%";
+                }
+                if (messageText) messageText.innerText = payload.message;
+                if (title && payload.title) title.innerText = payload.title;
+            }
+
+            // Connect to all hubs
+            const hubs = hubUrls.map(url => {
+                const hub = new signalR.HubConnectionBuilder()
+                    .withUrl(`${url}?userId=${CURRENT_USER_ID}`)
+                    .withAutomaticReconnect([0, 2000, 5000, 10000])
+                    .build();
+
+                hub.on("Notify", payload => {
+                    updateProgressToast(payload);
+                    toastChannel.postMessage(payload);
+                });
+
+                hub.start()
+                    .then(async () => {
+                        console.log("SignalR connected:", url);
+                        const connId = await hub.invoke("GetConnectionId");
+                        console.log("📌 ConnectionId:", connId, "for hub:", url);
+                    })
+                    .catch(err => console.error("SignalR error on", url, err));
+
+                return hub;
+            });
+
+            toastChannel.onmessage = event => updateProgressToast(event.data);
+
+            window.joinBatchRoom = function(batchId) {
+                if (!CURRENT_USER_ID) return console.error("UserId tidak ditemukan.");
+                const groupName = `batch-${batchId}-${CURRENT_USER_ID}`;
+                hubs.forEach(hub => {
+                    hub.invoke("JoinGroup", groupName)
+                        .then(() => console.log("Joined group:", groupName, "on hub:", hub.connectionId))
+                        .catch(err => console.error("JoinGroup failed:", err));
+                });
+            };
+        });
+    </script>
+
+    <script src="~/js/common.js" asp-append-version="true"></script>
+    <script src="~/js/theme-customizer.js" asp-append-version="true"></script>
+    <script src="~/js/apiHelper.js" asp-append-version="true"></script>
+    <script src="~/js/DataTableHelper.js" asp-append-version="true"></script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

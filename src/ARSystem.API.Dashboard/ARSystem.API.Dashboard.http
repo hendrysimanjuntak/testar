@@ -1,0 +1,6 @@
+@ARSystem.API.Dashboard_HostAddress = http://localhost:5195
+
+GET {{ARSystem.API.Dashboard_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,326 @@
+@model ARSystem.Web.ViewModels.RAS.BADownTime.BADownTimeViewModel
+@{
+    ViewBag.Title = "Payment Deduction Document";
+}
+
+@section Styles {
+    <style>
+[data-bs-theme="dark"]
+[data-bs-theme="dark"]
+.card-body.form .text-danger {
+            font-size: 0.625rem;
+        }
+
+        [data-bs-theme="dark"]
+[data-bs-theme="dark"]
+/* Compact card footer */
+/* DataTable compact - overrides now handled globally in _Layout.cshtml */
+        .card-datatable {
+            padding: 0 0.75rem 0.75rem;
+        }
+.datepicker {
+            font-size: 0.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color, #d9dee3);
+
+            padding: 0.5rem;
+            z-index: 9999 !important;
+        }
+
+        .datepicker table tr td,
+        .datepicker table tr th {
+            border-radius: 0.375rem;
+            padding: 0.35rem 0.5rem;
+            font-size: 0.75rem;
+            text-align: center;
+        }
+.datepicker table tr td:hover,
+        .datepicker table tr td span:hover {
+            background: var(--bg-light);
+            border-radius: 0.375rem;
+        }
+/* Button utility classes (kept from original) */
+/* Log History Modal */
+        #mdlLog .modal-body .table > tbody > tr {
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.15s ease;
+        }
+
+        #mdlLog .modal-body .table > tbody > tr:hover {
+            background-color: rgba(105, 108, 255, 0.04);
+        }
+
+        #mdlLog .modal-body
+[data-bs-theme="dark"] #mdlLog .modal-content {
+            background: #2b2c40;
+        }
+
+        [data-bs-theme="dark"] #mdlLog .modal-body .table > thead > tr {
+            background: #3b3e5e !important;
+        }
+
+        [data-bs-theme="dark"] #mdlLog .modal-body
+[data-bs-theme="dark"] #mdlLog .modal-body .table > tbody > tr {
+            border-color: #444564;
+        }
+
+        [data-bs-theme="dark"] #mdlLog .modal-body .table > tbody > tr:hover {
+            background-color: rgba(105, 108, 255, 0.08);
+        }
+
+        [data-bs-theme="dark"] #mdlLog .modal-footer {
+            background: #232333 !important;
+            border-color: #444564 !important;
+        }
+    </style>
+}
+
+<!-- ========== Filter Section ========== -->
+<section id="pnlSummary">
+    <div class="card shadow-sm mb-4">
+        <div class="card-header sneat-card-header">
+            <h5 class="card-title mb-0">
+                <i class="bx bx-filter-alt me-2" style="color: var(--primary-color);"></i>Filter
+            </h5>
+        </div>
+        <div class="card-body form py-3">
+            <form id="formSearch" role="form">
+                <div class="row g-3">
+                    <!-- Left Column -->
+                    <div class="col-md-6">
+                        <!-- Company -->
+                        <div class="row align-items-center mb-2">
+                            <label for="fsCompanyID" class="col-md-4 col-form-label">Company</label>
+                            <div class="col-md-8">
+                                <select id="fsCompanyID" class="form-select w-100"></select>
+                            </div>
+                        </div>
+                        <!-- Submit Date -->
+                        <div class="row align-items-center mb-2">
+                            <label class="col-md-4 col-form-label">Submit Date</label>
+                            <div class="col-md-8">
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text"><i class="bx bx-calendar"></i></span>
+                                    <input id="dpStartInvoice" type="text" class="form-control text-center" placeholder="Start Date" />
+                                    <span class="input-group-text">to</span>
+                                    <input id="dpEndInvoice" type="text" class="form-control text-center" placeholder="End Date" />
+                                    <span class="input-group-text"><i class="bx bx-calendar"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Request Number -->
+                        <div class="row align-items-center mb-2">
+                            <label for="tbSONumber" class="col-md-4 col-form-label">Request Number</label>
+                            <div class="col-md-8">
+                                <input type="text" id="tbSONumber" class="form-control" placeholder="Search Request Number" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="col-md-6">
+                        <!-- Operator -->
+                        <div class="row align-items-center mb-2">
+                            <label class="col-md-4 col-form-label">Operator</label>
+                            <div class="col-md-8">
+                                <select id="fsOperatorID" class="form-select w-100"></select>
+                            </div>
+                        </div>
+                        <!-- Status -->
+                        <div class="row align-items-center mb-2">
+                            <label class="col-md-4 col-form-label">Status</label>
+                            <div class="col-md-8">
+                                <select id="fsStatus" class="form-select w-100"></select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer text-center mt-3">
+                    <button type="button" id="btReset" class="btn btn-outline-secondary me-2">
+                        <i class="bx bx-reset me-1"></i>Reset
+                    </button>
+                    <button type="button" id="btSearch" class="btn btn-primary">
+                        <i class="bx bx-search me-1"></i>Search
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========== Search Result Table ========== -->
+    <div class="card shadow-sm">
+        <div class="card-header sneat-card-header d-flex justify-content-between align-items-center">
+            <h5 class="card-title mb-0">
+                <i class="bx bx-table me-2" style="color: var(--primary-color);"></i>Search Result
+            </h5>
+            <button type="button" id="btnAdd" class="btn btn-sm btn-primary" onclick="Control.Add();">
+                <i class="bx bx-plus me-1"></i>Add Request
+            </button>
+        </div>
+        <div class="card-datatable">
+            <table class="table table-bordered table-hover table-striped table-sm w-100" id="tblSummaryTest">
+                <thead>
+                    <tr>
+                        <th class="text-center">Action</th>
+                        <th class="text-center">Request Number</th>
+                        <th class="text-center">Company</th>
+                        <th class="text-center">Operator</th>
+                        <th class="text-center">Status</th>
+                        <th class="text-center">Activity Owner</th>
+                        <th class="text-center">Submit By</th>
+                        <th class="text-center">Submit Date</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+        <div class="text-center my-3">
+            <button id="loadHeader" class="btn btn-primary d-none">Loading...</button>
+        </div>
+    </div>
+</section>
+
+<!-- ========== Add / Edit Panel ========== -->
+<section id="panelSummaryAdd" style="display: none;">
+    <div class="card shadow-sm">
+        <div class="card-header sneat-card-header">
+            <h5 class="card-title mb-0">
+                <i class="bx bx-edit me-2" style="color: var(--primary-color);"></i><span id="captionTitle">Add New</span>
+            </h5>
+        </div>
+        <div class="card-body form py-3">
+            <form id="FmCreate" role="form">
+                <!-- Hidden ID -->
+                <input type="text" id="ID" class="form-control" readonly hidden />
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <!-- Company -->
+                        <div class="row mb-3">
+                            <label class="col-md-4 col-form-label">Company <span class="text-danger">*</span></label>
+                            <div class="col-md-8">
+                                <select asp-for="CompanyID" class="form-select w-100" id="CompanyID"></select>
+                                <span asp-validation-for="CompanyID" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <!-- Operator -->
+                        <div class="row mb-3">
+                            <label class="col-md-4 col-form-label">Operator <span class="text-danger">*</span></label>
+                            <div class="col-md-8">
+                                <select asp-for="OperatorID" class="form-select w-100" id="OperatorID"></select>
+                                <span asp-validation-for="OperatorID" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <!-- Penalty Amount -->
+                        <div class="row mb-3">
+                            <label class="col-md-4 col-form-label">Penalty Amount <span class="text-danger">*</span></label>
+                            <div class="col-md-8">
+                                <input asp-for="PenaltyAmount" type="text" class="form-control moneyInput" id="PenaltyAmount" oninput="Helper.ValidateNumber(this)" />
+                                <span asp-validation-for="PenaltyAmount" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <!-- Penalty Period -->
+                        <div class="row mb-3">
+                            <label class="col-md-4 col-form-label">Penalty Period <span class="text-danger">*</span></label>
+                            <div class="col-md-8">
+                                <input asp-for="PenaltyPeriod" id="PenaltyPeriod" type="text" class="form-control datepicker" placeholder="Select Month and Year" />
+                                <span asp-validation-for="PenaltyPeriod" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <!-- Remarks -->
+                        <div class="row mb-3">
+                            <label class="col-md-4 col-form-label">Remarks <span class="text-danger">*</span></label>
+                            <div class="col-md-8">
+                                <textarea asp-for="Remarks" class="form-control" id="Remarks" rows="2"></textarea>
+                                <span asp-validation-for="Remarks" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <!-- Attachment -->
+                        <div class="row mb-3">
+                            <label class="col-md-4 col-form-label">Attachment <span class="text-danger">*</span></label>
+                            <div class="col-md-8">
+                                <div class="input-group upload-section">
+                                    <input type="text" id="rfileName" class="form-control" disabled placeholder="No file selected">
+                                    <input type="file" id="iFileUpload" name="iFileUpload" accept=".xls,.xlsx,.pdf" class="d-none" />
+                                    <button class="btn btn-sm btn-outline-secondary" type="button" id="selectFileButton">
+                                        <i class="bx bx-upload me-1"></i>Browse
+                                    </button>
+                                </div>
+                                <div class="download-section d-none mt-1">
+                                    <a id="downloadAttachment" href="#" target="_blank" class="text-decoration-none me-2">
+                                        <i class="bx bx-download me-1"></i>Download Attachment
+                                    </a>
+                                    <button type="button" id="removeAttachmentBtn" class="btn btn-xs btn-danger">Remove</button>
+                                </div>
+                                <small class="text-muted d-block mt-1">Allowed: xlsx, pdf (max. 2 MB)</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer text-center mt-3">
+                    <button type="button" id="btBackAdd" class="btn btn-outline-secondary me-2">
+                        <i class="bx bx-arrow-back me-1"></i>Back
+                    </button>
+                    <button type="button" id="btnSaveAdd" class="btn btn-primary">
+                        <i class="bx bx-save me-1"></i>Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ========== Log History Modal ========== -->
+<div id="mdlLog" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable" role="document">
+        <div class="modal-content" style="border: none; border-radius: 0.75rem; overflow: hidden; box-shadow: 0 0.5rem 2rem rgba(0,0,0,0.12);">
+            <!-- Styled header -->
+            <div class="modal-header py-3 px-4" style="background: linear-gradient(135deg, var(--primary-color), #8592ff); border-bottom: none;">
+                <div class="d-flex align-items-center">
+                    <div class="me-3" style="width: 38px; height: 38px; background: rgba(255,255,255,0.2); border-radius: 0.5rem; display: flex; align-items: center; justify-content: center;">
+                        <i class="bx bx-history" style="font-size: 1.25rem; color: #fff;"></i>
+                    </div>
+                    <div>
+                        <h5 class="modal-title mb-0" style="color: #fff; font-weight: 600; font-size: 0.9375rem;">Log History</h5>
+                        <small style="color: rgba(255,255,255,0.8); font-size: 0.75rem;">Request: <span id="modalSONumber" style="font-weight: 600; color: #fff;"></span></small>
+                    </div>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <!-- Body -->
+            <div class="modal-body p-4">
+                <div class="card-datatable">
+                    <table id="tblSummaryLogGrid" class="table table-hover table-sm w-100" style="border-collapse: separate; border-spacing: 0;">
+                        <thead>
+                            <tr style="background: var(--bg-light);">
+                                <th class="text-center" style="font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-heading, #566a7f); font-weight: 600; padding: 0.625rem; border-bottom: 2px solid var(--border-color); border-top: none;">Update Date</th>
+                                <th class="text-center" style="font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-heading, #566a7f); font-weight: 600; padding: 0.625rem; border-bottom: 2px solid var(--border-color); border-top: none;">Update By</th>
+                                <th style="font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-heading, #566a7f); font-weight: 600; padding: 0.625rem; border-bottom: 2px solid var(--border-color); border-top: none;">Remarks</th>
+                                <th class="text-center" style="font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-heading, #566a7f); font-weight: 600; padding: 0.625rem; border-bottom: 2px solid var(--border-color); border-top: none;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- Footer -->
+            <div class="modal-footer px-4 py-3" style="background: var(--bg-light); border-top: 1px solid var(--border-color, #e9ecef);">
+                <button type="button" id="btBackLog" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal" style="border-radius: 0.375rem; font-size: 0.8125rem;">
+                    <i class="bx bx-x me-1"></i>Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var dezSettings = {}; // Fix for deznav-init.js error
+    </script>
+    <partial name="_ValidationScriptsPartial" />
+    <script src="@Url.Content("~/js/FIN/BADownTime/GridBADowntime.js")" asp-append-version="true"></script>
+}

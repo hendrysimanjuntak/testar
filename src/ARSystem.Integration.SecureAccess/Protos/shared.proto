@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+option csharp_namespace = "SecureAccessService";
+
+package shared;
+
+enum ErrorCode {
+  NONE = 0;
+  VALIDATION = 1;
+  ERROR = 2;
+}
+
+message Response {
+	ErrorCode code = 1;
+	string message = 2;
+}

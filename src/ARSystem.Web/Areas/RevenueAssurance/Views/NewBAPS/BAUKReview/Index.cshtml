@@ -1,0 +1,466 @@
+@{
+    ViewBag.Title = "BAUK Review";
+    Layout = "_Layout";
+}
+
+<style>
+[data-bs-theme="dark"]
+[data-bs-theme="dark"]
+/* Compact card footer */
+.card-datatable { padding: 0 0.75rem 0.75rem; }
+/* Select2 Width Fix */
+    .select2-container {
+        width: 100% !important;
+    }
+
+    .select2-container--default .select2-selection--single {
+        border: 1px solid var(--border-color, #d9dee3);
+        border-radius: 0.25rem;
+        height: calc(1.5em + 0.6rem + 2px);
+        padding: 0.3rem 0.5rem;
+        font-size: 0.75rem;
+    }
+
+    .select2-container--default .select2-selection--single .select2-selection__arrow {
+        height: calc(1.5em + 0.6rem + 2px);
+    }
+
+    .select2-container--default .select2-selection--single .select2-selection__rendered {
+        line-height: 1.5;
+        padding-left: 0;
+        color: var(--text-heading, #566a7f);
+    }
+
+    /* Preserved original styles */
+    .dataTables_empty {
+        text-align: left !important;
+        padding-left: 20% !important;
+    }
+
+    th.th-light-grey {
+        background-color: var(--bg-light);
+    }
+
+    [data-bs-theme="dark"] th.th-light-grey {
+        background-color: transparent !important;
+    }
+
+    table#tblData th,
+    table#tblDetailBAUKReview th,
+    table#tblDetailAditional th {
+        text-transform: none !important;
+    }
+.dataTables_scrollHead table {
+        margin-bottom: 0 !important;
+    }
+
+    /* Parsley Custom Styling */
+    .parsley-errors-list {
+        color: var(--danger-hover);
+        font-size: 0.75rem;
+        list-style: none;
+        padding-left: 0;
+        margin-top: 0.25rem;
+        margin-bottom: 0;
+        opacity: 0;
+        transition: all 0.3s ease-in-out;
+    }
+
+        .parsley-errors-list.filled {
+            opacity: 1;
+        }
+</style>
+
+<section id="filter-section">
+    <div class="card">
+        <div class="card-header sneat-card-header">
+            <h5 class="card-title mb-0">
+                <i class="bx bx-filter-alt me-2 text-primary"></i>
+                Filter
+            </h5>
+        </div>
+
+        <div class="card-body form">
+            <form id="formSearch" class="form-horizontal" role="form" data-parsley-validate>
+                <div class="form-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group row mb-3">
+                                <label for="fsCustomer" class="col-md-4 col-form-label text-md-start">Customer <span class="text-danger">*</span></label>
+                                <div class="col-md-8">
+                                    <select id="fsCustomer" class="form-control form-select-sm select2"
+                                            data-parsley-required="true"
+                                            data-parsley-required-message="Please select a customer"
+                                            data-parsley-errors-container="#errorCustomer">
+                                        <option value="">-- Select Customer --</option>
+                                    </select>
+                                    <div id="errorCustomer"></div> <!-- pesan Parsley akan muncul di sini -->
+                                </div>
+                            </div>
+
+                            <div class="form-group row mb-3">
+                                <label for="tbSiteIDCompany" class="col-md-4 col-form-label text-md-start">Site ID Company</label>
+                                <div class="col-md-8">
+                                    <input type="text" id="tbSiteIDCompany" class="form-control form-control-sm" />
+                                </div>
+                            </div>
+
+                            <div class="form-group row mb-3">
+                                <label for="tbSONumber" class="col-md-4 col-form-label text-md-start">SO Number</label>
+                                <div class="col-md-8">
+                                    <input type="text" id="tbSONumber" class="form-control form-control-sm" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group row mb-3">
+                                <label for="fsCompany" class="col-md-4 col-form-label text-md-start">Company <span class="text-danger">*</span></label>
+                                <div class="col-md-8">
+                                    <select id="fsCompany" class="form-control form-select-sm select2"
+                                            data-parsley-required="true"
+                                            data-parsley-required-message="Please select a company"
+                                            data-parsley-errors-container="#errorCompany">
+                                        <option value="">-- Select Company --</option>
+                                    </select>
+                                    <div id="errorCompany"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-group row mb-3">
+                                <label class="col-md-4 col-form-label text-md-start ps-3">Product Type</label>
+                                <div class="col-md-8">
+                                    <select id="fsProductType" class="form-control form-select-sm select2">
+                                        <option value="0">Select Product Type</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group row mb-3">
+                                <label class="col-md-4 col-form-label text-md-start ps-3">Status</label>
+                                <div class="col-md-8">
+                                    <select id="fsStatus" class="form-control form-select-sm select2">
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer text-center pt-1 pb-3">
+                    <button type="button" id="btReset" class="btn btn-outline-secondary me-2"><i class="bx bx-reset me-1"></i>Reset</button>
+                    <button type="button" id="btSearch" class="btn btn-primary"><i class="bx bx-search me-1"></i>Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section id="search-banner">
+    @await Html.PartialAsync("_SearchBanner", "Please click button Search to begin your search.")
+</section>
+
+<section id="result-section">
+    <div class="card">
+        <div class="card-header sneat-card-header">
+            <h5 class="card-title mb-0">
+                <i class="bx bx-table me-2 text-primary"></i>
+                Search Result
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered table-hover datatable-custom-width" id="tblData">
+                    <thead>
+                        <tr>
+                            <th class="text-center">Action</th>
+                            <th class="text-center">SONumber</th>
+                            <th class="text-center">Customer</th>
+                            <th class="text-center">Site ID</th>
+                            <th class="text-center">Site Name</th>
+                            <th class="text-center">Site ID Customer</th>
+                            <th class="text-center">Site Name Customer</th>
+                            <th class="text-center">Product Type</th>
+                            <th class="text-center">Company</th>
+                            <th class="text-center">Siro</th>
+                            <th class="text-center">STIP Number</th>
+                            <th class="text-center">STIP Category</th>
+                            <th class="text-center">MLA Number</th>
+                            <th class="text-center">MLA Date</th>
+                            <th class="text-center">BAUK Date</th>
+                            <th class="text-center">BAUK Number</th> 
+                        </tr>
+
+                    </thead>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="detail-section" class="mb-4" style="display:none;">
+    <section id="site-info-section">
+        <div class="card">
+            <div class="card-header sneat-card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bx bx-info-circle me-2 text-primary"></i>
+                    Site Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th class="th-light-grey">SO Number</th>
+                                <td id="detailSONumber"></td>
+                                <th class="th-light-grey">Site Name</th>
+                                <td id="detailSiteName"></td>
+                            </tr>
+                            <tr>
+                                <th class="th-light-grey">Customer</th>
+                                <td id="detailCustomer"></td>
+                                <th class="th-light-grey">Customer Site Name</th>
+                                <td id="detailCustomerSiteName"></td>
+                            </tr>
+                            <tr>
+                                <th class="th-light-grey">Company</th>
+                                <td id="detailCompany"></td>
+                                <th class="th-light-grey">Product</th>
+                                <td id="detailProduct"></td>
+                            </tr>
+                            <tr>
+                                <th class="th-light-grey">Site ID</th>
+                                <td id="detailSiteID"></td>
+                                <th class="th-light-grey">BAUK Date</th>
+                                <td id="detailBAUKDate"></td>
+                            </tr>
+                            <tr>
+                                <th class="th-light-grey">Customer Site ID</th>
+                                <td id="detailCustomerSiteID"></td>
+                                <th class="th-light-grey">BAUK Number</th>
+                                <td id="detailBAUKNumber"></td>
+                            </tr>
+                            <tr>
+                                <th class="th-light-grey">SIRO</th>
+                                <td id="detailSIRO"></td>
+                                <th class="th-light-grey">MLA Date</th>
+                                <td id="detailMLADate"></td>
+                            </tr>
+                            <tr>
+                                <th class="th-light-grey">STIP Number</th>
+                                <td id="detailSTIPNumber"></td>
+                                <th class="th-light-grey">MLA Number</th>
+                                <td id="detailMLANumber"></td>
+                            </tr>
+                            <tr>
+                                <th class="th-light-grey">FO Length</th>
+                                <td id="detailFOLength"></td>
+                                @* <th class="th-light-grey">Start Lease Date</th>
+                                <td id="detailStartLeaseDate"></td> *@
+                                <th class="th-light-grey">BAK Date</th>
+                                <td id="detailBAKDate"></td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <section id="document-detail-section">
+            <div class="card">
+                <div class="card-header sneat-card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bx bx-edit me-2 text-primary"></i>
+                        BAUK Review
+                    </h5>
+                </div>
+
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <form id="formChecklist">
+                            <table class="table table-striped table-bordered table-hover datatable-custom-width" id="tblDetailBAUKReview">
+                                <thead>
+                                    <tr>
+                                        <th class="datatable-col-100 text-center">Download</th>
+                                        <th class="text-center">Document Name</th>
+                                    <th class="text-center" disabled="disabled">
+                                        Check<br />Project<br />
+                                            <input type="checkbox" id="cbProject" disabled="disabled" /></th>
+                                        <th class="text-center">Improper Project</th>
+                                        <th class="text-center">Uncompleted Document</th>
+                                        <th class="text-center">Wrong Upload</th>
+                                        <th class="text-center">Other</th>
+                                        <th class="text-center">Remark</th>
+                                        <th class="text-center">Description</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="aditional-detail-section">
+            <div class="card">
+                <div class="card-header sneat-card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bx bx-file me-2 text-primary"></i>
+                        Aditional Document Suport
+                    </h5>
+                </div>
+
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered table-hover datatable-custom-width" id="tblDetailAditional">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">No</th>
+                                    <th class="text-center">Document Name</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+                <footer class="card-footer text-center">
+                        <button type="button" id="btBack" class="btn btn-outline-secondary me-2">
+                            <i class="bx bx-arrow-back me-1"></i>Back
+                        </button>
+                    <button type="button" id="btSubmit" class="btn btn-primary"
+                            data-bs-toggle="modal" data-bs-target="#mdlBAUKReviewSave">
+                        <i class="bx bx-check me-1"></i>Submit
+                    </button>
+                </footer>
+            </div>
+        </section>
+</section>
+
+<section id="transaction-modal-section">
+    <div class="modal fade" id="mdlBAUKReviewSave" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <form id="formBAUKReview" data-parsley-validate>
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="myModalLabel">Submit Confirmation</h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-hidden="true"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div>
+                            <h4 class="modal-title" >Status Review BAUK By System</h4>
+                            <div class="mb-3">
+                                <label for="ddlAction" class="form-label">Action</label>
+                                <select class="form-select" id="ddlAction" name="ddlAction" required
+                                        data-parsley-required-message="Please select an action">
+                                    <option value="">-- Select Action --</option>
+                                    <option value="2">Approve to BAPS Validation</option>
+                                    <option value="3">Reject Hold</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="txtRemark" class="form-label">Remark</label>
+                                <textarea class="form-control" id="txtRemark" name="txtRemark" rows="4" placeholder="Enter your remark..." required
+                                          data-parsley-required-message="Remark is required"></textarea>
+                            </div>
+                            <div id="statusReviewBAUKHardcopy">
+                                <h4 class="modal-title mb-3">Status Review BAUK Hardcopy</h4>
+
+                                <div class="row mb-3 align-items-center">
+                                    <label for="tanggalSerahTerima" class="col-md-4 col-form-label">Tanggal Serah Terima</label>
+                                    <div class="col-md-4">
+                                        <input type="text" id="tanggalSerahTerima" class="form-control form-control-sm" readonly />
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3 align-items-center">
+                                    <label for="picSerahTerima" class="col-md-4 col-form-label">PIC Serah Terima</label>
+                                    <div class="col-md-4">
+                                        <input type="text" id="picSerahTerima" class="form-control form-control-sm" readonly />
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3 align-items-center">
+                                    <label class="col-md-4 col-form-label">Action</label>
+                                    <div class="col-md-8">
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="actionStatus" id="actionComplete" value="1">
+                                            <label class="form-check-label" for="actionComplete">Complete</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="actionStatus" id="actionNotComplete" value="2">
+                                            <label class="form-check-label" for="actionNotComplete">Not Complete</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="actionStatus" id="actionCheckNext" value="3">
+                                            <label class="form-check-label" for="actionCheckNext">Check Next</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="txtRemarkHardCopy" class="form-label">Remark</label>
+                                    <textarea class="form-control" id="txtRemarkHardCopy" name="txtRemarkHardCopy" rows="4" placeholder="Enter your remark..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                       @*  <div id="statusReviewBAUKHardcopy">
+                            <h4 class="modal-title mb-3">Status Review BAUK Hardcopy</h4>
+
+                            <div class="row mb-3 align-items-center">
+                                <label for="tanggalSerahTerima" class="col-md-4 col-form-label">Tanggal Serah Terima</label>
+                                <div class="col-md-4">
+                                    <input type="text" id="tanggalSerahTerima" class="form-control form-control-sm" readonly />
+                                </div>
+                            </div>
+
+                            <div class="row mb-3 align-items-center">
+                                <label for="picSerahTerima" class="col-md-4 col-form-label">PIC Serah Terima</label>
+                                <div class="col-md-4">
+                                    <input type="text" id="picSerahTerima" class="form-control form-control-sm" readonly />
+                                </div>
+                            </div>
+
+                            <div class="row mb-3 align-items-center">
+                                <label class="col-md-4 col-form-label">Action</label>
+                                <div class="col-md-8">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="actionStatus" id="actionComplete" value="Complete">
+                                        <label class="form-check-label" for="actionComplete">Complete</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="actionStatus" id="actionNotComplete" value="NotComplete">
+                                        <label class="form-check-label" for="actionNotComplete">Not Complete</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="actionStatus" id="actionCheckNext" value="CheckNext">
+                                        <label class="form-check-label" for="actionCheckNext">Check Next</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="txtRemark" class="form-label">Remark</label>
+                                <textarea class="form-control" id="txtRemark" name="txtRemark" rows="4" placeholder="Enter your remark..."></textarea>
+                            </div>
+                        </div> *@
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"><i class="bx bx-arrow-back me-1"></i>Back</button>
+                        <button type="submit" form="formBAUKReview" id="btTrxSave" class="btn btn-primary"><i class="bx bx-save me-1"></i>Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="loader" class="text-center" style="display:none;">
+    <div class="spinner-border text-primary" role="status">
+        <span class="sr-only">Loading...</span>
+    </div>
+</div>
+@section Scripts {
+    <script src="@Url.Content("~/js/RevenueAssurance/NewBAPS/BAUKReview/Index.js")"></script>
+}

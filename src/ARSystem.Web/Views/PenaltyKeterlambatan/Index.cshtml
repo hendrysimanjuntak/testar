@@ -1,0 +1,382 @@
+@model ARSystem.Web.ViewModels.Finance.ARR.PenaltyKeterlambatanViewModel
+@{
+    ViewBag.Title = "Penalty Keterlambatan ";
+}
+
+<style type="text/css">
+    /* ===== Sneat Pro Card Header ===== */
+[data-bs-theme="dark"]
+[data-bs-theme="dark"]
+/* ===== Sneat Pro Font & Label Styles ===== */
+    .col-form-label,
+    .control-label {
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--text-heading, #566a7f);
+    }
+
+    [data-bs-theme="dark"] .col-form-label,
+    [data-bs-theme="dark"] .control-label {
+        color: #a3a4b9;
+    }
+
+    .form-control,
+    .form-select {
+        font-size: 0.8125rem;
+        color: var(--text-heading, #566a7f);
+    }
+
+    .input-group-text {
+        font-size: 0.8125rem;
+        color: var(--text-body, #697a8d);
+    }
+#tblSummaryLogGrid th,
+    #tblSummaryLogGrid td {
+        border: 1px solid var(--border-color);
+    }
+
+    /* ===== Compact DataTable (matching PrintInvoice) ===== */
+/* ===== Datepicker Sneat Pro overrides ===== */
+    .datepicker {
+        font-size: 0.75rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border-color, #d9dee3);
+        padding: 0.5rem;
+        z-index: 9999 !important;
+    }
+
+    .datepicker table tr td,
+    .datepicker table tr th {
+        border-radius: 0.375rem;
+        padding: 0.35rem 0.5rem;
+        font-size: 0.75rem;
+        text-align: center;
+    }
+.datepicker table tr td:hover,
+    .datepicker table tr td span:hover {
+        background: var(--bg-light);
+        border-radius: 0.375rem;
+    }
+/* ===== Switch-Swap (IsActive toggle) ===== */
+
+</style>
+
+<section id="pnlSummary">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <!-- Header -->
+                <div class="card-header sneat-card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bx bx-filter-alt me-2 text-primary"></i>
+                        Filter
+                    </h5>
+                </div>
+
+                <!-- Body -->
+                <div class="card-body">
+                    <form id="formSearch" class="form-horizontal" role="form">
+                        <div class="form-body">
+                            <div class="row">
+                                <!-- Left Column (Stacked vertically) -->
+                                <div class="col-md-6">
+                                    <!-- Customer -->
+                                    <div class="form-group row mb-3">
+                                        <label for="fsCustomerID" class="col-md-4 col-form-label text-md-start">Customer</label>
+                                        <div class="col-md-8">
+                                            <select id="fsCustomerID" class="form-control"></select>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row mb-3">
+                                        <label class="col-md-4 col-form-label text-md-start ps-3">Status</label>
+                                        <div class="col-md-8">
+                                            <select id="fsStatus" class="form-control select2">
+                                                <option value=" ">Select Status</option>
+                                                <option value="1">Active</option>
+                                                <option value="0">Hold</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right Column (Stacked vertically) -->
+                                <div class="col-md-6">
+                                    <!-- Company -->
+                                    <div class="form-group row mb-3">
+                                        <label for="fsCompanyID" class="col-md-4 col-form-label text-md-start">Company</label>
+                                        <div class="col-md-8">
+                                            <select id="fsCompanyID" class="form-control"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Footer (Buttons) -->
+                        <div class="card-footer">
+                            <div class="text-center">
+                                <button type="button" id="btReset" class="btn btn-outline-secondary me-2">
+                                    <i class="bx bx-reset me-1"></i>Reset
+                                </button>
+                                <button type="button" id="btSearch" class="btn btn-primary">
+                                    <i class="bx bx-search me-1"></i>Search
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    </br>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <!-- Card Header -->
+                <div class="card-header sneat-card-header d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">
+                        <i class="bx bx-table me-2 text-primary"></i>
+                        List Master
+                    </h5>
+                    <div>
+                        <button type="button" id="btnAdd" class="btn btn-primary btn-sm" onclick="Control.Add();">
+                            <i class="bx bx-plus me-1"></i>Add New
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="card-body">
+
+                    <!-- Table -->
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover table-striped table-sm" id="tblSummary">
+
+                            <thead>
+                                <tr>
+                                    <th class="text-center">Action</th>
+                                    <th class="text-center">Company</th>
+                                    <th class="text-center">Customer</th>
+                                    <th class="text-center">Description</th>
+                                    <th class="text-center">Created Date</th>
+                                    <th class="text-center">Created By</th>
+                                    <th class="text-center">Start Date</th>
+                                    <th class="text-center">End Date</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+
+                    <!-- Loading Button -->
+                    <div class="text-center mt-3">
+                        <button id="loadHeader" class="btn btn-primary d-none">Loading...</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<section id="panelSummaryAdd">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header sneat-card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bx bx-plus-circle me-2 text-primary"></i>
+                        <span id="captionTitle">Add Master</span>
+                    </h5>
+                </div>
+
+                <div class="card-body">
+                    <form id="FmCreate" style="padding: 5px;" role="form">
+                        <div class="form-body">
+
+                            <!-- ID -->
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <input type="text" id="ID" class="form-control" readonly hidden />
+                                </div>
+                            </div>
+
+                            <!-- Company -->
+                            <div class="row mb-3">
+                                <label class="col-md-2 col-form-label">
+                                    Company <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-4">
+                                    <select asp-for="CompanyID" class="form-select w-100" id="CompanyID"></select>
+                                    <span asp-validation-for="CompanyID" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <!-- Customer -->
+                            <div class="row mb-3">
+                                <label class="col-md-2 col-form-label">
+                                    Customer <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-4">
+                                    <select asp-for="CustomerID" class="form-select w-100" id="CustomerID"></select>
+                                    <span asp-validation-for="CustomerID" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <!-- Penalty Type -->
+                            <div class="row mb-3">
+                                <label class="col-md-2 col-form-label">
+                                    Penalty Type <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-4">
+                                    <select id="PenaltyType" name="PenaltyType" class="form-control select2">
+                                        <option value="0"> Select Penalty Type </option>
+                                        <option value="30">Monthly</option>
+                                        <option value="365">Yearly</option>
+                                    </select>
+                                    <span asp-validation-for="PenaltyType" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <!-- Max Due Date (Aging) -->
+                            <div class="row mb-3">
+                                <label class="col-md-2 col-form-label">
+                                    Max Due Date (Aging) <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-4">
+                                    <input asp-for="MaxDueDate" type="number" class="form-control w-100" id="MaxDueDate" />
+                                    <span asp-validation-for="MaxDueDate" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <!-- % Max Penalty -->
+                            <div class="row mb-3">
+                                <label class="col-md-2 col-form-label">
+                                    % Max Penalty <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-4">
+                                    <input asp-for="MaxPenalty" type="number" class="form-control w-100" id="MaxPenalty" />
+                                    <span asp-validation-for="MaxPenalty" class="text-danger"></span>
+                                </div>
+                            </div>
+
+<!-- Numerator -->
+                            <div class="row mb-3">
+                                <label class="col-md-2 col-form-label">
+                                    Numerator <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-4">
+                                    <input asp-for="Numerator" type="number" class="form-control w-100" id="Numerator" min="0" step="0.01" />
+                                    <span asp-validation-for="Numerator" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <!-- Denominator -->
+                            <div class="row mb-3">
+                                <label class="col-md-2 col-form-label">
+                                    Denominator <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-4">
+                                    <input asp-for="Denominator" type="number" class="form-control w-100" id="Denominator" min="1" step="0.01" />
+                                    <span asp-validation-for="Denominator" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <!-- Start Date -->
+                            <div class="row mb-3">
+                                <label class="col-md-2 col-form-label">
+                                    Start Date <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-4">
+                                    <input asp-for="StartDate" id="StartDate" type="text" class="form-control datepicker" placeholder="Select Start Date" />
+                                    <span asp-validation-for="StartDate" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <!-- End Date -->
+                            <div class="row mb-3">
+                                <label class="col-md-2 col-form-label">
+                                    End Date <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-4">
+                                    <input asp-for="EndDate" id="EndDate" type="text" class="form-control datepicker" placeholder="Select Start Date" />
+                                    <span asp-validation-for="EndDate" class="text-danger"></span>
+                                </div>
+                            </div>
+
+<!-- Description -->
+                            <div class="row mb-4">
+                                <label class="col-md-2 col-form-label">
+                                    Description <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-4">
+                                    <input asp-for="Description" type="text" class="form-control" id="Remarks" />
+                                    <span asp-validation-for="Description" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <!-- Status -->
+                            <div class="row mb-4 align-items-center">
+                                <label class="col-md-2 col-form-label">Is Active</label>
+                                <div class="col-md-4">
+                                    <label class="switch-swap">
+                                        <input asp-for="IsActive" type="checkbox" id="cbIsActive" checked>
+                                        <div class="swap-track">
+                                            <div class="swap-bg"></div>
+                                            <span class="swap-option no">No</span>
+                                            <span class="swap-option yes">Yes</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="card-footer">
+                                <div class="form-actions text-center">
+                                    <button type="button" id="btBackAdd" class="btn btn-outline-secondary me-2">
+                                        <i class="bx bx-arrow-back me-1"></i>Back
+                                    </button>
+                                    <button type="button" id="btnSaveAdd" class="btn btn-primary">
+                                        <i class="bx bx-save me-1"></i>Save
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="mdlLog" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bx bx-history me-2"></i> Log History (<span id="modalSONumber"></span>)</h5>
+            </div>
+            <div class="modal-body">
+                <table id="tblSummaryLogGrid" class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th>Update Date</th>
+                            <th>Update By</th>
+                            <th>Remarks</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div class="modal-footer justify-content-start">
+                <button type="button" id="btBackLog" class="btn btn-outline-secondary" data-bs-dismiss="modal"><i class="bx bx-arrow-back me-1"></i>Back</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="@Url.Content("~/js/FIN/PenaltyKeterlambatan/Index.js")" asp-append-version="true"></script>
+}

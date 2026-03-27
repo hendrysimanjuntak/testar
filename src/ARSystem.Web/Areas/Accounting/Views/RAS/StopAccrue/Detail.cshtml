@@ -1,0 +1,198 @@
+@model ARSystem.Web.Areas.Accounting.Models.RAS.StopAccrue.ApprovalModel
+@{
+	ViewBag.Title = "Detail Stop Accrue";
+}
+@section Styles {
+	<style>
+		[data-bs-theme="dark"]
+		[data-bs-theme="dark"]
+		.card-datatable {
+			padding: 0 0.75rem 0.75rem;
+		}
+
+		#tblHistoryActivity th, #tblHistoryActivity td,
+		#tblRequestDetail th, #tblRequestDetail td {
+			border: 1px solid var(--border-color, #e9ecef);
+		}
+
+		[data-bs-theme="dark"] #tblHistoryActivity th, [data-bs-theme="dark"] #tblHistoryActivity td,
+		[data-bs-theme="dark"] #tblRequestDetail th, [data-bs-theme="dark"] #tblRequestDetail td {
+			border-color: #444564;
+		}
+
+		[data-bs-theme="dark"]
+		/* Summary grid */
+		.summary-grid .row.g-0 > div {
+			font-size: 0.75rem;
+			padding: 0.4rem 0.625rem !important;
+		}
+
+		.summary-grid .row.g-0 > div:first-child {
+			font-weight: 500;
+			color: var(--text-heading, #566a7f);
+			background: var(--bg-light);
+		}
+
+		[data-bs-theme="dark"] .summary-grid .row.g-0 > div:first-child {
+			background: #2b2c40;
+			color: #a3a4b9;
+		}
+
+		[data-bs-theme="dark"] .summary-grid .row.g-0 > div {
+			border-color: #444564 !important;
+		}
+
+		.legend-dot {
+			display: inline-block;
+			width: 12px;
+			height: 12px;
+			border-radius: 50%;
+			margin-right: 6px;
+		}
+	</style>
+}
+
+<input type="hidden" id="trxStopAccrueID" name="trxStopAccrueID" value="@ViewBag.trxStopAccrueID" />
+
+<!-- ========== Request Summary ========== -->
+<div id="pnlSummary">
+	<div class="card shadow-sm">
+		<div class="card-header sneat-card-header">
+			<h5 class="card-title mb-0">
+				<i class="bx bx-info-circle me-2" style="color: var(--primary-color);"></i>Request Summary
+			</h5>
+		</div>
+		<div class="card-body summary-grid">
+			<div class="row">
+				<div class="col-md-6">
+					<div class="row g-0">
+						<div class="col-md-6 border p-2">Request Number</div>
+						<div id="sumRequestNumber" class="col-md-6 border p-2">value</div>
+					</div>
+					<div class="row g-0">
+						<div class="col-md-6 border p-2">Submission Type</div>
+						<div id="sumSubmissionType" class="col-md-6 border p-2">value</div>
+					</div>
+					<div class="row g-0">
+						<div class="col-md-6 border p-2">Total SONumber</div>
+						<div id="sumSONumbCount" class="col-md-6 border p-2">value</div>
+					</div>
+					<div class="row g-0">
+						<div class="col-md-6 border p-2">Total Accrued Amount</div>
+						<div id="sumRevenueAmount" class="col-md-6 border p-2">value</div>
+					</div>
+					<div class="row g-0">
+						<div class="col-md-6 border p-2">Total Accrued Revenue to be Adjusted</div>
+						<div id="sumAdjustmentRevenue" class="col-md-6 border p-2">value</div>
+					</div>
+					<div class="row g-0">
+						<div class="col-md-6 border p-2">Total Capex (PO Released)</div>
+						<div id="sumCapexAmount" class="col-md-6 border p-2">Value5</div>
+					</div>
+					<div class="row g-0">
+						<div class="col-md-6 border p-2">Total Compensation Amount</div>
+						<div id="sumCompensationAmount" class="col-md-6 border p-2">Value5</div>
+					</div>
+				</div>
+				<div class="col-md-6">
+					<div class="row g-0">
+						<div class="col-md-6 border p-2">Threshold</div>
+						<div id="txtThreshold" class="col-md-6 border p-2">value</div>
+					</div>
+					<div class="row g-0" id="remaining">
+						<div class="col-md-6 border p-2">Remaining</div>
+						<div id="txtRemaining" class="col-md-6 border p-2">value</div>
+					</div>
+					<div class="row g-0" id="remainingThreshold">
+						<div class="col-md-6 border p-2">Remaining Threshold</div>
+						<div id="txtRemainingThreshold" class="col-md-6 border p-2">value</div>
+					</div>
+					<div class="row g-0" id="remainingLeadTime">
+						<div class="col-md-6 border p-2">Remaining LT Request</div>
+						<div id="txtRemainingLeadTime" class="col-md-6 border p-2">value</div>
+					</div>
+					<div class="row g-0" id="remainingApproval">
+						<div class="col-md-6 border p-2">Remaining Approval</div>
+						<div id="txtRemainingApproval" class="col-md-6 border p-2">value</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- ========== Request Detail Table ========== -->
+<div id="pnlRequestDetail" class="mt-3">
+	<div class="card shadow-sm">
+		<div class="card-header sneat-card-header">
+			<h5 class="card-title mb-0">
+				<i class="bx bx-detail me-2" style="color: var(--primary-color);"></i>Request Detail
+			</h5>
+		</div>
+		<div class="card-datatable">
+			<table class="table table-striped table-bordered table-hover w-100" id="tblRequestDetail">
+				<thead>
+					<tr>
+						<th class="text-center" style="min-width:50px;">Action</th>
+						<th class="text-center" style="min-width:150px;">SONumber</th>
+						<th class="text-center" style="min-width:150px;">Site ID</th>
+						<th class="text-center" style="min-width:150px;">Site Name</th>
+						<th class="text-center" style="min-width:150px;">Company</th>
+						<th class="text-center" style="min-width:150px;">Customer</th>
+						<th class="text-center" style="min-width:150px;">Tenant Type</th>
+						<th class="text-center" style="min-width:150px;">RFI Date</th>
+						<th class="text-center" style="min-width:150px;">Category Case</th>
+						<th class="text-center" style="min-width:150px;">Detail Case</th>
+						<th class="text-center" style="min-width:200px;">Case Remarks</th>
+						<th class="text-center" style="min-width:150px;">Risk Mitigation</th>
+						<th class="text-center" style="min-width:150px;">Activity Plan</th>
+						<th class="text-center" style="min-width:150px;">PIC</th>
+						<th class="text-center" style="min-width:150px;">Activity Owner</th>
+						<th class="text-center" style="min-width:150px;">Stop Accrue Effective Date</th>
+						<th class="text-center" style="min-width:150px;">Hold Accrue Effective Date</th>
+						<th class="text-center" style="min-width:150px;">Adjustment Accrue End Effective Date</th>
+						<th class="text-center" style="min-width:150px;">End Lease Date</th>
+						<th class="text-center" style="min-width:150px;">Accrue Revenue Balance (mio)</th>
+						<th class="text-center" style="min-width:150px;">Accrue Revenue to be Adjusted (mio)</th>
+						<th class="text-center" style="min-width:150px;">Capex (PO Released)  (mio)</th>
+						<th class="text-center" style="min-width:150px;">Compensation Amount (mio)</th>
+					</tr>
+				</thead>
+			</table>
+		</div>
+		<div class="card-footer text-center">
+			<button type="button" class="btn btn-outline-secondary btnBack">
+				<i class="bx bx-arrow-back me-1"></i>Back
+			</button>
+		</div>
+	</div>
+</div>
+
+<!-- ========== History Activity Table ========== -->
+<div id="pnlHistoryActivity" class="mt-3">
+	<div class="card shadow-sm">
+		<div class="card-header sneat-card-header">
+			<h5 class="card-title mb-0">
+				<i class="bx bx-history me-2" style="color: var(--primary-color);"></i>History Activity
+			</h5>
+		</div>
+		<div class="card-datatable">
+			<table class="table table-striped table-bordered table-hover w-100" id="tblHistoryActivity">
+				<thead>
+					<tr>
+						<th class="text-center" style="min-width:50px;">Activity</th>
+						<th class="text-center" style="min-width:50px;">Status</th>
+						<th class="text-center" style="min-width:100px;">Remarks</th>
+						<th class="text-center" style="min-width:100px;">Update By</th>
+						<th class="text-center" style="min-width:100px;">Update Date</th>
+					</tr>
+				</thead>
+			</table>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+	<script src="@Url.Content("~/js/Accounting/RAS/StopAccrue/Detail.js")" asp-append-version="true"></script>
+}

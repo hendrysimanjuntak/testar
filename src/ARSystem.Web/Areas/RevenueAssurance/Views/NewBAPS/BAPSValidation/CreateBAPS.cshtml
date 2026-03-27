@@ -1,0 +1,203 @@
+@{
+    ViewBag.Title = "BAPS Validation";
+    Layout = "_Layout";
+}
+@section Styles {
+    <style>
+        #smartwizard .nav {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 0 30px;
+        }
+
+        /* ===== Sneat Pro Font & Label Styles (matching PrintInvoice) ===== */
+[data-bs-theme="dark"]
+[data-bs-theme="dark"]
+/* Labels - soft gray */
+        .col-form-label,
+        .control-label {
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--text-heading, #566a7f);
+        }
+
+        [data-bs-theme="dark"] .col-form-label,
+        [data-bs-theme="dark"] .control-label {
+            color: #a3a4b9;
+        }
+
+        /* Form controls - compact */
+        .form-control,
+        .form-select {
+            font-size: 0.8125rem;
+            color: var(--text-heading, #566a7f);
+        }
+
+        .input-group-text {
+            font-size: 0.8125rem;
+            color: var(--text-body, #697a8d);
+        }
+
+        [data-bs-theme="dark"] .input-group-text {
+            color: #a3a4b9;
+        }
+
+        /* Table header styling */
+[data-bs-theme="dark"] .table > thead > tr > th,
+        [data-bs-theme="dark"]
+/* Caption subject text */
+        .caption-subject {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-heading, #566a7f);
+        }
+
+        [data-bs-theme="dark"] .caption-subject {
+            color: #cfd3ec;
+        }
+
+        #smartwizard .nav-item {
+            flex: 1;
+            text-align: center;
+        }
+
+        #smartwizard .nav-link {
+            color: var(--text-muted);
+            font-weight: 500;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+            #smartwizard .nav-link::before {
+                content: attr(data-step);
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background-color: #e9ecef;
+                color: var(--text-muted);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 600;
+                font-size: 14px;
+                margin-bottom: 5px;
+                transition: all 0.3s;
+            }
+
+            #smartwizard .nav-link.active::before {
+                background-color: var(--primary-color);
+                color: #fff;
+            }
+
+            #smartwizard .nav-link.active {
+                color: var(--primary-color);
+            }
+
+        #smartwizard .sw-toolbar,
+        #smartwizard .sw-progress,
+        #smartwizard .sw-progressbar {
+            display: none !important;
+        }
+
+        .progress {
+            height: 5px;
+            border-radius: 3px;
+            background-color: #e9ecef;
+            margin: 10px 40px 0 40px;
+        }
+
+        .progress {
+            position: absolute;
+            top: 25px;
+            left: 0%;
+            width: 70%;
+            z-index: 0;
+        }
+
+        #smartwizard .nav {
+            position: relative;
+            z-index: 1;
+        }
+
+        .progress-bar {
+            background-color: var(--primary-color);
+            transition: width 0.4s ease-in-out;
+        }
+
+        .sw-toolbar-elm,
+        .sw-toolbar-bottom {
+            display: none !important;
+        }
+
+        /* Default (light mode) */
+        th.th-light-grey {
+            background-color: var(--bg-light);
+        }
+
+        /* Kalau theme dark, hilangkan background */
+        [data-bs-theme="dark"] th.th-light-grey {
+            background-color: transparent !important;
+        }
+
+        /* Segmented Toggle (IsTelco) - Switch Swap Style */
+
+</style>
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body form">
+                <div class="card-content">
+                    <form id="formCreateEdit" class="form-horizontal" role="form">
+                        <div id="smartwizard">
+                            <ul class="nav">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#step-1" data-step="1">
+                                        <br /> Section Criteria
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#step-2" data-step="2">
+                                        <br /> Form
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#step-3" data-step="3">
+                                        <br /> Summary
+                                    </a>
+                                </li>
+                            </ul>
+                            <div class="tab-content">
+                                <div id="step-1" class="tab-pane" role="tabpanel" aria-labelledby="step-1">
+                                    @await Html.PartialAsync("SelectSONumber.cshtml")
+                                </div>
+                                <div id="step-2" class="tab-pane" role="tabpanel" aria-labelledby="step-2">
+                                    @await Html.PartialAsync("Form.cshtml")
+                                </div>
+                                <div id="step-3" class="tab-pane" role="tabpanel" aria-labelledby="step-3">
+                                    @await Html.PartialAsync("Summary.cshtml")
+                                </div>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="@Url.Content("~/js/RevenueAssurance/NewBAPS/BAPSValidation/SelectSONumber.js")"></script>
+    <script src="@Url.Content("~/js/RevenueAssurance/NewBAPS/BAPSValidation/Form.js")"></script>
+    <script src="@Url.Content("~/js/RevenueAssurance/NewBAPS/BAPSValidation/CreateBAPS.js")"></script>
+    <script src="@Url.Content("~/js/RevenueAssurance/NewBAPS/BAPSValidation/Summary.js")"></script>
+}
+

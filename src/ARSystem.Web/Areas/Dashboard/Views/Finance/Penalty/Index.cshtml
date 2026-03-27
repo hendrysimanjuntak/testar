@@ -1,0 +1,233 @@
+@model ARSystem.Web.Areas.Dashboard.Models.Finance.Penalty.IndexViewModel
+
+@{
+    var chartModel = ViewData["PieChartModel"] as ARSystem.Web.Areas.Dashboard.Models.ChartViewModel;
+    var barChartModel = ViewData["BarChartModel"] as ARSystem.Web.Areas.Dashboard.Models.ChartViewModel;
+}
+
+@{
+    ViewBag.Title = "Dashboard Penalty";
+}
+
+@section Styles {
+    <style>
+[data-bs-theme="dark"]
+[data-bs-theme="dark"]
+[data-bs-theme="dark"]
+[data-bs-theme="dark"]
+/* Compact card footer */
+.card-datatable { padding: 0 0.75rem 0.75rem; }
+[data-bs-theme="dark"]
+</style>
+}
+
+<section id="pnlSummary">
+    <div id="filter">
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header sneat-card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fa fa-filter me-2" style="color: var(--primary-color);"></i>Filter
+                        </h5>
+                    </div>
+                    <div class="card-body py-3">
+                        <form id="formFilter" role="form">
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <div class="form-group row mb-3">
+                                        <label class="col-md-4 col-form-label text-md-start ps-3">Operator</label>
+                                        <div class="col-md-8">
+                                        <select id="OperatorId" class="form-control" style="width: 100%"></select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-3">
+                                        <label class="col-md-4 col-form-label text-md-start ps-3">Status</label>
+                                        <div class="col-md-8">
+                                            <select id="fsStatus" class="form-control select2" style="width: 100%">
+                                                <option value="0">All</option>
+                                                <option value="1">Hold</option>
+                                                <option value="2">Unhold</option>
+                                                <option value="3">Stop</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <label class="col-md-4 col-form-label">Receipt Year</label>
+                                        <div class="col-md-8">
+                                            <select id="fsPenaltyYear" class="form-control select2" style="width: 100%">
+                                               
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card-footer text-center">
+                        <button type="button" id="btnReset" class="btn btn-outline-secondary me-2"><i class="bx bx-reset me-1"></i>Reset</button>
+                        <button type="button" id="btnSearch" class="btn btn-primary">Search</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="LastUpdated"></div>
+
+    <div id="statistic" class="my-3">
+        <div class="row no-left-padding">
+            <!-- Pie Chart -->
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header sneat-card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fa fa-table me-2" style="color: var(--primary-color);"></i>Pie Chart % Penalty Keterlambatan Pembayaran
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <partial name="~/Areas/Dashboard/Views/_PieChartView.cshtml" model="chartModel" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- bar Chart -->
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header sneat-card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fa fa-chart-bar me-2" style="color: var(--primary-color);"></i>Column Chart % Penalty Keterlambatan Pembayaran
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <partial name="~/Areas/Dashboard/Views/ARD/_BarChartView.cshtml" model="barChartModel" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div id="summaryOperator" class="my-3">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header sneat-card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fa fa-table me-2" style="color: var(--primary-color);"></i>Summary Detail Per-Operator
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="tblSummary" class="table table-bordered table-striped table-hover table-sm">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">Operator</th>
+                                        <th class="text-center">DPP (Before Tax)</th>
+                                        <th class="text-center">Penalty Keterlambatan</th>
+                                        <th class="text-center">% Penalty</th>
+                                        <th class="text-center">% All Invoice</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th class="text-center">Grand Total</th>
+                                        <th class="text-center" id="totalHomepass">0</th>
+                                        <th class="text-center" id="totalRevoke">0</th>
+                                        <th class="text-center" id="totalConnect">0</th>
+                                        <th class="text-center" id="totalPercentage">0%</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="summaryMonth" class="my-3">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header sneat-card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fa fa-table me-2" style="color: var(--primary-color);"></i>Summary Detail Per-Month
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table id="tblSummaryMonth" class="table table-bordered table-striped table-hover table-sm">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">Month Group</th>
+                                        <th class="text-center">DPP (Before Tax)</th>
+                                        <th class="text-center">Amount Penalty Keterlambatan</th>
+                                        <th class="text-center">% Penalty</th>
+                                        <th class="text-center">% All Invoice</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th class="text-center">Grand Total</th>
+                                        <th class="text-center" id="totalHomepass">0</th>
+                                        <th class="text-center" id="totalRevokeMonth">0</th>
+                                        <th class="text-center" id="totalConnect">0</th>
+                                        <th class="text-center" id="totalPercentage">0%</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="mdlDetail1" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fa fa-history me-2" style="color: var(--primary-color);"></i> Invoice Detail</h5>
+            </div>
+            <div class="modal-body">
+                <table id="tblDetail1" class="table table-bordered table-striped table-sm">
+                    <thead>
+                        <tr>
+                            <th>Invoice Header</th>
+                            <th>Company</th>
+                            <th>Customer</th>
+                            <th>Receipt Date</th>
+                            <th>DueDate</th>
+                            <th>PaidDate</th>
+                            <th>Aging</th>
+                            <th>DPP Amount</th>
+                            <th>% Max Penalty</th>
+                            <th>Penalty Amount</th>
+                            <th>% Penalty to DPP</th>
+                            <th>% Penalty to All Invoice</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div class="modal-footer justify-content-start">
+                <button type="button" id="btBackLog" class="btn btn-outline-secondary" data-dismiss="modal">Back</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="@Url.Content("~/js/Dashboard/Finance/Penalty/Index.js")" asp-append-version="true"></script>
+}

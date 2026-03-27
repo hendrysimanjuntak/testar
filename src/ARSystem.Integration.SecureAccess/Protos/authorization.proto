@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+
+import "shared.proto";
+
+option csharp_namespace = "SecureAccessService";
+
+package authorization;
+
+service Authorization {
+	rpc CheckExternalTokenValidity (CheckExternalTokenValidityRequest) returns (CheckExternalTokenValidityReply);
+}
+
+message CheckExternalTokenValidityRequest {
+	string token = 1;
+}
+
+message CheckExternalTokenValidityReply {
+	bool is_valid = 1;
+	shared.Response response = 2;
+}

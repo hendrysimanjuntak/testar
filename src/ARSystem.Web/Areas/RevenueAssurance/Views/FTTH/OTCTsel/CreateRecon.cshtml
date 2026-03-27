@@ -1,0 +1,605 @@
+@model ARSystem.Web.Areas.Dashboard.Models.FTTH.OTCTsel.IndexViewModel
+@{
+    ViewBag.Title = "Reconcile OTC TSEL";
+    ViewBag.Subtitle = "Please fill all this form";
+    Layout = "_Layout";
+}
+
+<style>
+    .datepicker.dropdown-menu {
+        box-shadow: none !important;
+        border: 1px solid var(--border-color, #d9dee3);
+    }
+
+    .btn-valid-custom {
+        background-color: var(--info-color) !important;
+        border-color: var(--info-color) !important;
+        color: #fff !important;
+    }
+
+    .validation-modal {
+        border-radius: 8px;
+        padding: 6px 6px 12px;
+    }
+
+    .validation-box {
+        border-radius: 6px;
+        overflow: hidden;
+        background-color: var(--bg-light);
+    }
+
+    .validation-box-header {
+        background-color: #666666;
+        color: #fff;
+        padding: 10px 16px;
+        font-weight: 500;
+    }
+
+    .validation-box-body {
+        padding: 16px;
+        color: #555;
+    }
+
+    .modal-header + hr {
+        border-color: #ddd;
+    }
+
+    .btn-validation-status {
+        width: 10ch;
+        text-align: center;
+    }
+
+    .form-control.is-invalid {
+        border: 1px solid #dc3545 !important;
+        box-shadow: none !important;
+    }
+
+</style>
+
+<div id="formRecon">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header sneat-card-header d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">
+                        <i class="bx bx-edit me-2 text-primary"></i>
+                        Upload SONumber Reconcile
+                    </h5>
+                </div>
+
+                <div class="card-body form">
+                    <form id="formCreateRecon" class="form-horizontal ar-text-color">
+
+                        <div class="row mb-3 align-items-center">
+                            <div class="col-md-6">
+                                <div class="row align-items-center">
+                                    <label class="col-md-4 col-form-label">
+                                        Upload Data <span class="text-danger">*</span>
+                                    </label>
+                                    <div class="col-md-8">
+                                        <div class="input-group">
+                                            <input type="text"
+                                                   class="form-control"
+                                                   id="SoFileText"
+                                                   placeholder="Upload File"
+                                                   readonly>
+                                            <button class="btn btn-light" type="button" id="btnSelectSoFile">
+                                                Select File
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+
+                <div class="card-footer text-center pt-1 pb-3">
+                    <button type="button"
+                            id="btnBack"
+                            class="btn btn-outline-secondary me-2">
+                        Back
+                    </button>
+                    <button type="button"
+                            id="btnValidateRecon"
+                            class="btn btn-primary">
+                        <i class="bx bx-check me-1"></i>Validate
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="mdlUploadSONumber" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bx bx-upload me-2"></i>Upload File
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="upload-area border rounded p-4 text-center"
+                     id="uploadAreaSONumber"
+                     style="height: 200px; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+                    <span>Drag and Drop file here or</span>
+                    <label for="fileSONumberInput" class="text-primary" style="cursor:pointer;"> Choose file</label>
+                    <input type="file" id="fileSONumberInput" hidden />
+                </div>
+
+                <div class="card mt-3 p-4 position-relative" id="AfterUploadView" style="display:none;">
+                    <div class="d-flex align-items-center" style="gap: 12px;">
+
+                        <div class="card d-flex align-items-center justify-content-center"
+                             style="width: 60px; height: 60px; border: 1px solid var(--border-color); margin-bottom:0px">
+                            <i class="fa fa-file-excel text-success" style="font-size: 30px;"></i>
+                        </div>
+
+                        <div>
+                            <strong id="fileName"></strong><br />
+                            <small id="fileSize"></small>
+                        </div>
+                    </div>
+
+                    <button type="button"
+                            id="btnResetSoUpload"
+                            class="btn btn-sm position-absolute top-50 end-0 translate-middle-y me-3"
+                            style="background: transparent; border:none;">
+                        <i class="fa fa-times-circle text-danger" style="font-size:20px;"></i>
+                    </button>
+                </div>
+
+
+
+                <div class="d-flex justify-content-between mt-2">
+                    <small>Supported formats: XLS, XLSX</small>
+                    <small>Maximum size: 2 MB</small>
+                </div>
+
+                <div class="card mt-3 p-2" id="TemplateExcel" style="display:block;">
+                    <div class="d-flex justify-content-between m-2">
+                        <div class="p-3">
+                            <div class="d-flex align-items-center" style="gap: 6px;">
+                                <i class="fa fa-file-excel text-success mb-2" style="font-size: 22px;"></i>
+                                <strong>Document Template</strong>
+                            </div>
+                            <small>You can download the attached template and use</small><br />
+                            <small>them as a starting point for your own.</small>
+                        </div>
+
+                        <button class="btn btn-sm btn-primary ml-auto align-self-center me-4" id="btnDownloadTemplate">
+                            <i class="fa fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer justify-content-center">
+                <button type="button" id="btnBackfile" class="btn btn-outline-secondary me-2" data-bs-dismiss="modal">Back</button>
+                <button type="button" id="btnSubmitfile" class="btn btn-primary">
+                    <i class="bx bx-check me-1"></i><span class="btn-text">Submit</span>
+                    <span class="spinner-border spinner-border-sm ms-2 d-none"
+                          role="status"
+                          aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="mdlInvalidValidation" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content validation-modal">
+            <div class="modal-header border-0 pb-2">
+                <h5 class="modal-title fw-semibold">Validation</h5>
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <hr class="mt-0 mb-3">
+
+            <div class="modal-body pt-0">
+
+                <div class="validation-box mb-3">
+                    <div class="validation-box-header d-flex justify-content-between align-items-center">
+                        <span>Invalid Data Detected</span>
+
+                        <button type="button" id="btnCopyLogError" class="btn btn-sm text-warning">
+                            <i class="fa-regular fa-clone"></i> Copy
+                        </button>
+                    </div>
+
+                    <div class="validation-box-body d-flex align-items-start gap-3">
+                        <i class="fa fa-exclamation-triangle text-danger fs-4 mt-1"></i>
+                        <span id="validationMessageText"></span>
+                    </div>
+                </div>
+
+                <p class="text-muted mb-4">
+                    Invalid data that are corrected will need to be submitted again using a new file.
+                </p>
+
+                <div class="text-center">
+                    <button class="btn btn-light px-4"
+                            data-bs-dismiss="modal">
+                        Back
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<div id="summaryRecon" class="my-3" style="display:block">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <div class="table-responsive-custom">
+
+                            <table id="tblSummaryRecon" class="table table-bordered table-striped table-hover" width="100%">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">Action</th>
+                                        <th class="text-center">Validation</th>
+                                        <th class="text-center">SONumber</th>
+                                        <th class="text-center">Company Invoice</th>
+                                        <th class="text-center">Site ID Customer</th>
+                                        <th class="text-center">Site Name Customer</th>
+                                        <th class="text-center">Siro</th>
+                                        <th class="text-center">Term</th>
+                                        <th class="text-center">Document Number</th>
+                                        <th class="text-center">Start Invoice Date</th>
+                                        <th class="text-center">End Invoice Date</th>
+                                        <th class="text-center">Start Lease Date</th>
+                                        <th class="text-center">End Lease Date</th>
+                                        <th class="text-center">Base Lease Price</th>
+                                        <th class="text-center">Sales Fee</th>
+                                        <th class="text-center">Marketing Fee</th>
+                                        <th class="text-center">Management Fee</th>
+                                        <th class="text-center">Deduction Amount</th>
+                                        <th class="text-center">Penalty Amount</th>
+                                        <th class="text-center">Total Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <hr class="my-4">
+                    <form>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="row align-items-center">
+                                    <label class="col-md-4 col-form-label">
+                                        Attachment <span class="text-danger">*</span>
+                                    </label>
+                                    <div class="col-md-8">
+                                        <div class="input-group mt-4">
+                                            <input type="text"
+                                                   class="form-control"
+                                                   id="AttachmentFileText"
+                                                   placeholder="Upload File"
+                                                   readonly>
+                                            <button class="btn btn-light" type="button" id="btnSelectAttachment">
+                                                Select File
+                                            </button>
+                                        </div>
+                                        <small class="text-muted ms-2 mt-3">
+                                            Allowed file types : pdf (max. 4 MB)
+                                        </small>
+                                        <input type="file"
+                                               id="fileAttachmentInput"
+                                               accept=".pdf,application/pdf"
+                                               hidden />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="row align-items-start">
+                                    <label class="col-md-4 col-form-label">
+                                        Remarks <span class="text-danger">*</span>
+                                    </label>
+                                    <div class="col-md-8">
+                                        <textarea id="Remarks"
+                                                  class="form-control"
+                                                  rows="4"
+                                                  placeholder="Enter remarks"
+                                                  spellcheck="false"
+                                                  style="resize: none;"></textarea>
+                                        <small id="RemarksError" class="text-danger d-none"></small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </form>
+                </div>
+                <div class="card-footer text-center pt-1 pb-3">
+                    <button type="button" id="btnClearData" class="btn btn-outline-secondary me-2">Clear All Data</button>
+                    <button type="button" id="btnSubmitRecon" class="btn btn-primary">
+                        <i class="bx bx-check me-1"></i>Submit Valid
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="editDataSection" style="display:none">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header sneat-card-header d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">
+                        <i class="bx bx-edit me-2 text-primary"></i>
+                        Edit Data
+                    </h5>
+                </div>
+
+                <div class="card-body">
+
+                    <form id="formEditData" class="ar-text-color">
+
+                        <h6 class="fw-bold mb-3">Tenant Information</h6>
+                        <hr />
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+
+                                <div class="mb-3 row align-items-center">
+                                    <label class="col-md-5 col-form-label">SONumber</label>
+                                    <div class="col-md-7">
+                                        <input type="text" id="SONumber" class="form-control text-center" />
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 row align-items-center">
+                                    <label class="col-md-5 col-form-label">Site ID Customer</label>
+                                    <div class="col-md-7">
+                                        <input type="text" id="SiteIDCustomer" class="form-control text-center" />
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 row align-items-center">
+                                    <label class="col-md-5 col-form-label">Siro</label>
+                                    <div class="col-md-7">
+                                        <input type="text" id="Siro" class="form-control text-center" />
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 row align-items-center">
+                                    <label class="col-md-5 col-form-label">Start Lease Date</label>
+                                    <div class="col-md-7">
+                                        <div class="input-group">
+                                            <input type="text"
+                                                   id="StartLeaseDate"
+                                                   class="form-control text-center datepicker"
+                                                   placeholder="dd-mmm-YYYY"
+                                                   readonly />
+                                            <span class="input-group-text">
+                                                <i class="fa fa-calendar"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 row align-items-center">
+                                    <label class="col-md-5 col-form-label">Document Number</label>
+                                    <div class="col-md-7">
+                                        <input type="text" id="DocumentNumber" class="form-control text-center" />
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <div class="mb-3 row align-items-center">
+                                    <label class="col-md-5 col-form-label">Company Invoice</label>
+                                    <div class="col-md-7">
+                                        <input type="text" id="CompanyInvoice" class="form-control text-center" />
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 row align-items-center">
+                                    <label class="col-md-5 col-form-label">Site Name Customer</label>
+                                    <div class="col-md-7">
+                                        <input type="text" id="SiteNameCustomer" class="form-control text-center" />
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 row align-items-center">
+                                    <label class="col-md-5 col-form-label">Term</label>
+                                    <div class="col-md-7">
+                                        <input type="number" id="Term" class="form-control text-center" />
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 row align-items-center">
+                                    <label class="col-md-5 col-form-label">End Lease Date</label>
+                                    <div class="col-md-7">
+                                        <div class="input-group">
+                                            <input type="text"
+                                                   id="EndLeaseDate"
+                                                   class="form-control text-center datepicker"
+                                                   placeholder="dd-mmm-YYYY"
+                                                   readonly />
+                                            <span class="input-group-text">
+                                                <i class="fa fa-calendar"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <h6 class="fw-bold mb-2 mt-5">Invoice Information</h6>
+                        <hr class="mb-4" />
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+
+                                <div class="row mb-3 align-items-center">
+                                    <label class="col-md-5 col-form-label">
+                                        Start Invoice Date
+                                    </label>
+                                    <div class="col-md-7">
+                                        <div class="input-group">
+                                            <input type="text"
+                                                   id="StartInvoiceDate"
+                                                   class="form-control text-center datepicker"
+                                                   placeholder="dd-mmm-YYYY"
+                                                   readonly>
+                                            <span class="input-group-text">
+                                                <i class="fa fa-calendar"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3 align-items-center">
+                                    <label class="col-md-5 col-form-label">
+                                        Base Lease Price
+                                    </label>
+                                    <div class="col-md-7">
+                                        <input type="text"
+                                               id="BaseLeasePrice"
+                                               class="form-control ">
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3 align-items-center">
+                                    <label class="col-md-5 col-form-label">
+                                        Marketing Fee
+                                    </label>
+                                    <div class="col-md-7">
+                                        <input type="text"
+                                               id="MarketingFee"
+                                               class="form-control ">
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3 align-items-center">
+                                    <label class="col-md-5 col-form-label">
+                                        Deduction Amount
+                                    </label>
+                                    <div class="col-md-7">
+                                        <input type="text"
+                                               id="DeductionAmount"
+                                               class="form-control ">
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3 align-items-center">
+                                    <label class="col-md-5 col-form-label fw-bold">
+                                        Total Amount
+                                    </label>
+                                    <div class="col-md-7">
+                                        <input type="text"
+                                               id="TotalAmount"
+                                               class="form-control"
+                                               readonly>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <div class="row mb-3 align-items-center">
+                                    <label class="col-md-5 col-form-label">
+                                        End Invoice Date
+                                    </label>
+                                    <div class="col-md-7">
+                                        <div class="input-group">
+                                            <input type="text"
+                                                   id="EndInvoiceDate"
+                                                   class="form-control text-center datepicker"
+                                                   placeholder="dd-mmm-YYYY"
+                                                   readonly>
+                                            <span class="input-group-text">
+                                                <i class="fa fa-calendar"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3 align-items-center">
+                                    <label class="col-md-5 col-form-label">
+                                        Sales Fee
+                                    </label>
+                                    <div class="col-md-7">
+                                        <input type="text"
+                                               id="SalesFee"
+                                               class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3 align-items-center">
+                                    <label class="col-md-5 col-form-label">
+                                        Management Fee
+                                    </label>
+                                    <div class="col-md-7">
+                                        <input type="text"
+                                               id="ManagementFee"
+                                               class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3 align-items-center">
+                                    <label class="col-md-5 col-form-label">
+                                        Penalty Amount
+                                    </label>
+                                    <div class="col-md-7">
+                                        <input type="text"
+                                               id="PenaltyAmount"
+                                               class="form-control">
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="card-footer text-center pt-1 pb-3">
+                    <button type="button" id="btnBackEdit" class="btn btn-outline-secondary me-2">Back</button>
+                    <button type="button" id="btnSave" class="btn btn-primary px-4">
+                        <i class="bx bx-check me-1"></i>Save
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="@Url.Content("~/js/RevenueAssurance/FTTH/OTCTsel/CreateNewRecon.js")" asp-append-version="true"></script>
+}

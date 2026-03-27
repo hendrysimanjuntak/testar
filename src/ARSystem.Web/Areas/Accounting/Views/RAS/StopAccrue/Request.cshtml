@@ -1,0 +1,673 @@
+@model ARSystem.Web.Areas.Accounting.Models.RAS.StopAccrue.RequestModel
+@{
+	ViewBag.Title = "Request Stop Accrue";
+	ViewBag.SubTitle = "Please fill all these form";
+}
+@section Styles {
+	<style>
+		[data-bs-theme="dark"]
+		[data-bs-theme="dark"]
+		.card-datatable {
+			padding: 0 0.75rem 0.75rem;
+		}
+
+		[data-bs-theme="dark"]
+		#tblUploadPreview th, #tblUploadPreview td,
+		#tblMappedCategory th, #tblMappedCategory td,
+		#tblValidSONumber th, #tblValidSONumber td,
+		#tblMappedSONumberView th, #tblMappedSONumberView td {
+			border: 1px solid var(--border-color, #e9ecef);
+		}
+
+		[data-bs-theme="dark"] #tblUploadPreview th, [data-bs-theme="dark"] #tblUploadPreview td,
+		[data-bs-theme="dark"] #tblMappedCategory th, [data-bs-theme="dark"] #tblMappedCategory td,
+		[data-bs-theme="dark"] #tblValidSONumber th, [data-bs-theme="dark"] #tblValidSONumber td,
+		[data-bs-theme="dark"] #tblMappedSONumberView th, [data-bs-theme="dark"] #tblMappedSONumberView td {
+			border-color: #444564;
+		}
+
+		[data-bs-theme="dark"]
+		/* Summary grid */
+		.summary-grid .row.g-0 > div {
+			font-size: 0.75rem;
+			padding: 0.4rem 0.625rem !important;
+		}
+
+		.summary-grid .row.g-0 > div:first-child {
+			font-weight: 500;
+			color: var(--text-heading, #566a7f);
+			background: var(--bg-light);
+		}
+
+		[data-bs-theme="dark"] .summary-grid .row.g-0 > div:first-child {
+			background: #2b2c40;
+			color: #a3a4b9;
+		}
+
+		[data-bs-theme="dark"] .summary-grid .row.g-0 > div {
+			border-color: #444564 !important;
+		}
+
+		#smartwizard .nav {
+			position: sticky;
+		}
+
+		.remark-box {
+			height: auto;
+			min-height: 80px;
+			max-height: 400px;
+			overflow-y: auto;
+			text-align: left !important;
+			display: block !important;
+			padding: 15px;
+			white-space: pre-wrap;
+			word-wrap: break-word;
+			word-break: break-word;
+			line-height: 1.6;
+			background-color: #f9f9f9;
+			border-radius: 0.375rem;
+		}
+
+			.remark-box a {
+				color: var(--primary-color);
+				text-decoration: underline;
+				display: inline-block;
+				text-align: left !important;
+				max-width: 100%;
+				margin-top: -100px;
+			}
+
+				.remark-box a:hover {
+					color: var(--primary-hover);
+				}
+
+		/* Reduce top spacing for this page */
+		.content-wrapper {
+			padding-top: 10px !important;
+		}
+	</style>
+}
+<div class="row">
+	<div class="col-md-12">
+		<div class="card">
+			<div class="card-body form">
+				<div class="card-content">
+					<form id="formCreateEdit" class="form-horizontal" role="form">
+						<div id="smartwizard">
+							<ul class="nav">
+								<li class="nav-item">
+									<a class="nav-link" href="#step-1">
+										<br /> Request Type
+									</a>
+								</li>
+								<li class="nav-item">
+									<a class="nav-link" href="#step-2">
+										<br /> Upload SO Number
+									</a>
+								</li>
+								<li class="nav-item">
+									<a class="nav-link" href="#step-3">
+										<br /> Mapping Root Cause
+									</a>
+								</li>
+								<li class="nav-item">
+									<a class="nav-link " href="#step-4">
+										<br /> Summary
+									</a>
+								</li>
+							</ul>
+
+							<div class="tab-content">
+								<div id="step-1" class="tab-pane" role="tabpanel" aria-labelledby="step-1">
+									<div id="pnlRequestInformation">
+										<div class="row">
+											<div class="col-md-12">
+												<div class="card">
+													<div class="card-header sneat-card-header">
+														<h5 class="card-title mb-0">
+															<i class="bx bx-info-circle me-2" style="color: var(--primary-color);"></i>Request Information
+														</h5>
+													</div>
+													<div class="card-body form py-3">
+														<div class="card-content">
+															<div class="form-body">
+																<div class="row">
+																	<div class="col-md-8">
+																		<div class="row mb-3">
+																			<label class="col-md-4 col-form-label text-md-end ar-text-color">Submission Type</label>
+																			<div class="col-md-6">
+																				<select asp-for="SubmissionTypeID" type='text' class='form-control' data-width="100%"></select>
+																				<span asp-validation-for="SubmissionTypeID" class="text-danger"></span>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div class="row">
+																	<div class="col-md-8">
+																		<div class="row mb-3">
+																			<label class="col-md-4 col-form-label text-md-end ar-text-color">SOW Tenant Type</label>
+																			<div class="col-md-6">
+																				<select asp-for="TenantTypeCategory" type='text' class='form-control' data-width="100%"></select>
+																				<span asp-validation-for="TenantTypeCategory" class="text-danger"></span>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div class="row EffectiveDateRow">
+																	<div class="col-md-8">
+																		<div class="row mb-3">
+																			<label class="col-md-4 col-form-label text-md-end ar-text-color">Start Effective Date</label>
+																			<div class="col-md-6">
+																				<input asp-for="StartEffectiveDate" type='text' class='form-control' data-width="100%" />
+																				<span asp-validation-for="StartEffectiveDate" class="text-danger"></span>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div class="row EffectiveDateRow">
+																	<div class="col-md-8">
+																		<div class="row mb-3">
+																			<label class="col-md-4 col-form-label text-md-end ar-text-color">End Effective Date</label>
+																			<div class="col-md-6">
+																				<input asp-for="EndEffectiveDate" type='text' class='form-control w-100' data-width="100%" />
+																				<span asp-validation-for="EndEffectiveDate" class="text-danger"></span>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div class="row">
+																	<div class="col-md-8">
+																		<div class="row mb-3">
+																			<label class="col-md-4 col-form-label text-md-end ar-text-color">Remarks</label>
+																			<div class="col-md-6">
+																				<textarea asp-for="RequestRemarks" class='form-control'></textarea>
+																				<span asp-validation-for="RequestRemarks" class="text-danger"></span>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+															</div>
+														</div>
+													</div>
+													<div class="card-footer">
+														<div class="form-actions text-center">
+															<button type="button" id="btnCancel" class="btn btn-outline-secondary">
+																Cancel
+															</button>
+															<button type="button" class="btn btn-primary" id="btnNext1">
+																Next
+															</button>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div id="step-2" class="tab-pane" role="tabpanel" aria-labelledby="step-2">
+									<div id="pnlUpload" class="my-5">
+										<div class="row">
+											<div class="col-md-12">
+												<div class="card">
+													<div class="card-header sneat-card-header">
+														<h5 class="card-title mb-0">
+															<i class="bx bx-upload me-2" style="color: var(--primary-color);"></i>Upload
+														</h5>
+													</div>
+													<div class="card-body form py-3">
+														<div class="card-content">
+															<div class="form-body">
+																<div class="row">
+																	<div class="col-md-8">
+																		<div class='form-group'>
+																			<div class="row mb-3">
+																				<label class="col-md-3 col-form-label text-md-end ar-text-color">Attachment</label>
+																				<div class="col-md-6">
+																					<div class="input-group" style="width: auto;">
+																						<input type="text" id="rfileName" class="form-control" disabled>
+																						<button class="btn btn btn-primary rounded-end" type="button" id="selectFileButton">Select File</button>
+																						<input type="file" asp-for="UploadSONumberFile" accept=".xls,.xlsx" style="visibility:hidden; position:absolute;" class="col-md-12" required />
+																						<span asp-validation-for="UploadSONumberFile" class="text-danger"></span>
+																					</div>
+																				</div>
+																				<div class="col-md-3">
+																					<button type="button" id="btnDownloadTemplate" class="btn btn-primary" style=" white-space: nowrap;">
+																						Download Template
+																					</button>
+																				</div>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+															</div>
+														</div>
+													</div>
+													<div class="card-footer">
+														<div class="form-actions text-center">
+															<button type="button" class="btn btn-outline-secondary btnPrev">
+																Back
+															</button>
+															<button type="button" id="btnUpload" class="btn btn-primary">
+																Upload
+															</button>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div id="pnlUploadPreview">
+										<div class="row">
+											<div class="col-md-12">
+												<div class="card">
+													<div class="card-header sneat-card-header">
+														<h5 class="card-title mb-0">
+															<i class="bx bx-show me-2" style="color: var(--primary-color);"></i>Upload Preview
+														</h5>
+													</div>
+													<div class="card-body">
+														<div class="card-content">
+															<div class="form-group col-md-12 text-center mb-4" id="previewFilter">
+																<input id="previewAll" type="radio" name="previewFilter" value="All" checked> <label for="previewAll" style="width:100px" class="text-dark">Show All</label>
+																<input id="previewValid" type="radio" name="previewFilter" value="Valid"> <label for="previewValid" style="width:100px" class="text-dark">Show Valid</label>
+																<input id="previewInvalid" type="radio" name="previewFilter" value="Invalid"> <label for="previewInvalid" style="width:100px" class="text-dark">Show Invalid</label>
+															</div>
+														</div>
+														<div class="table-responsive">
+															<table class="table table-striped table-bordered table-hover" id="tblUploadPreview" style="width:100%;">
+																<thead>
+																	<tr>
+																		<th style="min-width:50px;">No</th>
+																		<th style="min-width:100px;">Validation</th>
+																		<th style="min-width:100px;">SONumber</th>
+																		<th style="min-width:100px;">Dismantle Date Equipment</th>
+																		<th style="min-width:100px;">Accrued Amount</th>
+																		<th style="min-width:100px;">Capex (PO Released)</th>
+																		<th style="min-width:100px;">Accrued Revenue to be Adjusted</th>
+																		<th style="min-width:100px;">Compensation Amount</th>
+																	</tr>
+																</thead>
+															</table>
+														</div>
+													</div>
+													<div class="card-footer">
+														<div class="form-actions text-center">
+															<button type="button" id="btnReset" class="btn btn-outline-secondary ">
+																Reset
+															</button>
+															<button type="button" id="btnNext2" class="btn btn-primary">
+																Next
+															</button>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div id="step-3" class="tab-pane" role="tabpanel" aria-labelledby="step-3">
+									<div class="row ">
+										<div class="col-md-12">
+											<div class="row" id="divInformation">
+												<div class="card">
+													<div class="card-header sneat-card-header">
+														<h5 class="card-title mb-0">
+															<i class="bx bx-info-circle me-2" style="color: var(--primary-color);"></i>Information
+														</h5>
+													</div>
+													<div class="card-body">
+														<div class="row g-0 w-50">
+															<div class="col-md-6 text-dark border p-2">Total Uploaded SONumber</div>
+															<div id="uploadCount" class="col-md-4 text-dark border p-2"><h6>value</h6></div>
+														</div>
+														<div class="row g-0 w-50">
+															<div class="col-md-6 text-dark border p-2">Total Mapping SONumber</div>
+															<div id="mappingCount" class="col-md-4 text-dark border p-2"><h6>Value</h6></div>
+														</div>
+														<div class="row g-0 w-50">
+															<div class="col-md-6 text-dark border p-2">Total Unmapping SONumber</div>
+															<div id="unmappingCount" class="col-md-4 text-dark border p-2"><h6>Value</h6></div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="row tblMappedSONumber" id="divTblMappedSONumber">
+												<div class="card">
+													<div class="card-header sneat-card-header">
+														<h5 class="card-title mb-0">
+															<i class="bx bx-list-ul me-2" style="color: var(--primary-color);"></i>List SONumber
+														</h5>
+													</div>
+													<div class="card-body">
+														<div class="col-md-8 mb-2">
+															<div class="col-md-2">
+																<button type="button" id="btnAddCategory" class="btn btn-primary" style=" white-space: nowrap;">
+																	Add Category
+																</button>
+															</div>
+														</div>
+														<div class="table-responsive">
+															<table class="table table-striped table-bordered table-hover" style="width: 100%;" id="tblMappedCategory">
+																<thead>
+																	<tr>
+																		<th class="text-center" style="min-width:70px;">Action</th>
+																		<th class="text-center" style="min-width:100px;">Category Case</th>
+																		<th class="text-center" style="min-width:100px;">Detail Case</th>
+																		<th class="text-center" style="min-width:100px;">Total SONumber</th>
+																		<th class="text-center" style="min-width:100px;">PIC</th>
+																		<th class="text-center" style="min-width:200px;">Remarks</th>
+																	</tr>
+																</thead>
+															</table>
+														</div>
+													</div>
+													<div class="card-footer">
+														<div class="form-actions text-center">
+															<button type="button" class="btn btn-outline-secondary btnPrev">
+																Back
+															</button>
+															<button type="button" class="btn btn-info btnSaveDraft">
+																Save to Draft
+															</button>
+															<button type="button" id="btnNext3" class="btn btn-primary">
+																Next
+															</button>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div id="pnlAddCategory" class="row">
+												<div class="card">
+													<div class="card-header sneat-card-header">
+														<h5 class="card-title mb-0">
+															<i class="bx bx-detail me-2" style="color: var(--primary-color);"></i>Request Detail
+														</h5>
+													</div>
+													<div class="card-body text-dark">
+														<div class="row">
+															<div class="col-md-6 mb-4">
+																<div class="form-group row mb-4 CategoryEffectiveDateRow">
+																	<label class="col-md-3 control-label">Effective Date <span style="color:red;">*</span></label>
+																	<div class="col-md-6">
+																		<input asp-for="EffectiveDate" type="text" class="form-control" />
+																		<span asp-validation-for="EffectiveDate" class="text-danger"></span>
+																	</div>
+																</div>
+																<div class="form-group row mb-4 AdjustEffectiveDateRow">
+																	<label class="col-md-3 control-label">Start Effective Date <span style="color:red;">*</span></label>
+																	<div class="col-md-6">
+																		<input asp-for="AdjustStartDate" type="text" class="form-control" />
+																		<span asp-validation-for="AdjustStartDate" class="text-danger"></span>
+																	</div>
+																</div>
+																<div class="form-group row mb-4 AdjustEffectiveDateRow">
+																	<label class="col-md-3 control-label">End Effective Date <span style="color:red;">*</span></label>
+																	<div class="col-md-6">
+																		<input asp-for="AdjustEndDate" type="text" class="form-control" />
+																		<span asp-validation-for="AdjustEndDate" class="text-danger"></span>
+																	</div>
+																</div>
+																<div class="form-group row mb-4">
+																	<label class="col-md-3 control-label">Category Case <span style="color:red;">*</span></label>
+																	<div class="col-md-6">
+																		<select asp-for="CategoryCase" class="form-control"></select>
+																		<span asp-validation-for="CategoryCase" class="text-danger"></span>
+																	</div>
+																</div>
+																<div class="form-group row mb-4">
+																	<label class="col-md-3 control-label">Detail Case <span style="color:red;">*</span></label>
+																	<div class="col-md-6 d-flex align-items-center">
+																		<select asp-for="DetailCase" class="form-control flex-grow-1"></select>
+																		<div class="form-check" style="margin-left: 15px;">
+																			<input class="form-check-input" type="checkbox" id="cMove" />
+																			<label class="form-check-label" for="cMove">
+																				Change
+																			</label>
+																		</div>
+																		<span asp-validation-for="DetailCase" class="text-danger ml-2"></span>
+																	</div>
+																</div>
+
+																<div class="form-group row mb-4">
+																	<label class="col-md-3 control-label">PIC <span style="color:red;">*</span></label>
+																	<div class="col-md-6">
+																		<input id="PICInfo" type="text" class="form-control" disabled />
+																	</div>
+																</div>
+															</div>
+															<div class="col-md-6 mb-4">
+																<div class="form-group row mb-4">
+																	<label class="col-md-3 control-label"> Supporting Doc <span style="color:red;">*</span></label>
+																	<div class="col-md-6">
+																		<div class="input-group" style="width: auto;">
+																			<input type="text" id="rAttachCategory" class="form-control" disabled>
+																			<button class="btn btn-primary rounded-end" type="button" id="selectAttachment">Select File</button>
+																			<span>Allowed file types: @ViewBag.AllowedExt (max. @ViewBag.MaxFileSizeMB mb)</span>
+																			<input type="file" asp-for="Attachment" accept="@ViewBag.AcceptExt" style="visibility:hidden; position:absolute;" class="col-md-12" required />
+																			<span asp-validation-for="Attachment" class="text-danger"></span>
+																		</div>
+																	</div>
+																</div>
+																<div class="form-group row mb-4">
+																	<label class="col-md-3 control-label">Remarks/History <span style="color:red;">*</span></label>
+																	<div class="col-md-6">
+																		<textarea asp-for="CriteriaRemarks" type="text" class="form-control"></textarea>
+																		<span asp-validation-for="CriteriaRemarks" class="text-danger"></span>
+																	</div>
+																</div>
+																<div class="form-group row mb-4">
+																	<label class="col-md-3 control-label">Risk Mitigation <span style="color:red;">*</span></label>
+																	<div class="col-md-6">
+																		<textarea asp-for="RiskMitigation" type="text" class="form-control"></textarea>
+																		<span asp-validation-for="RiskMitigation" class="text-danger"></span>
+																	</div>
+																</div>
+																<div class="form-group row mb-4">
+																	<label class="col-md-3 control-label">Activity Plan <span style="color:red;">*</span></label>
+																	<div class="col-md-6">
+																		<textarea asp-for="ActivityPlan" type="text" class="form-control"></textarea>
+																		<span asp-validation-for="ActivityPlan" class="text-danger"></span>
+																	</div>
+																</div>
+															</div>
+														</div>
+													</div>
+													<div class="card-footer">
+														<div class="form-actions text-center">
+															<button type="button" id="btnCancelCategory" class="btn btn-outline-secondary">
+																Cancel
+															</button>
+															<button type="button" id="btnAddSONumber" class="btn btn-primary">
+																Add
+															</button>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div id="step-4" class="tab-pane" role="tabpanel" aria-labelledby="step-4">
+									<div class="row" id="divSummary">
+										<div class="card">
+											<div class="card-header sneat-card-header">
+												<h5 class="card-title mb-0">
+													<i class="bx bx-info-circle me-2" style="color: var(--primary-color);"></i>Summary
+												</h5>
+											</div>
+											<div class="card-body">
+												<div class="row text-dark">
+													<div class="col-md-6">
+														<div class="row g-0">
+															<div class="col-md-6 border p-2">Submission Type</div>
+															<div id="sumSubmissionType" class="col-md-4 border p-2"><h6>value</h6></div>
+														</div>
+														<div class="row g-0">
+															<div class="col-md-6  border p-2">Total SONumber</div>
+															<div id="sumSONumber" class="col-md-4 border p-2"><h6>value</h6></div>
+														</div>
+														<div class="row g-0">
+															<div class="col-md-6  border p-2">Total Accrue Revenue</div>
+															<div id="sumRevenueAmount" class="col-md-4 border p-2"><h6>value</h6></div>
+														</div>
+														<div class="row g-0">
+															<div class="col-md-6  border p-2">Total Adjustment Revenue</div>
+															<div id="sumAdjustmentRevenue" class="col-md-4 border p-2"><h6>value</h6></div>
+														</div>
+														<div class="row g-0">
+															<div class="col-md-6  border p-2">Total Capex (PO Released)</div>
+															<div id="sumCapexAmount" class="col-md-4 border p-2"><h6>value</h6></div>
+														</div>
+														<div class="row g-0">
+															<div class="col-md-6  border p-2">Total Compensation Amount</div>
+															<div id="sumCompensationAmount" class="col-md-4 border p-2"><h6>value</h6></div>
+														</div>
+													</div>
+													<div class="col-md-6">
+														<div class="row g-0">
+															<div class="col-md-6  border p-2">Threshold</div>
+															<div id="sumThreshold" class="col-md-4 border p-2"><h6>value</h6></div>
+														</div>
+														<div class="row g-0">
+															<div class="col-md-6  border p-2">Estimation Remaining</div>
+															<div id="sumRemainingThreshold" class="col-md-4 border p-2"><h6>value</h6></div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="card-footer">
+												<div class="form-actions text-center">
+													<button type="button" class="btn btn-outline-secondary btnPrev">
+														Back
+													</button>
+													<button type="button" class="btn btn-info btnSaveDraft">
+														Save to Draft
+													</button>
+													<button type="button" id="btnSubmit" class="btn btn-primary">
+														Submit
+													</button>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- Include optional progressbar HTML -->
+							<div class="progress">
+								<div class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<input type="hidden" id="FPFinishedAmount" name="FPFinished" value="@ViewBag.FPFinished" />
+
+<div class="modal fade" id="mdlValidSONumber" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-xl">
+		<div class="modal-content">
+			<div class="modal-header">
+				<div class="ar-text-color">Uploaded Valid SONUmber</div>
+			</div>
+			<div class="modal-body">
+				<div class="table-responsive">
+					<table class="table table-striped table-bordered table-hover" style="width: 100%;" id="tblValidSONumber">
+						<thead>
+							<tr>
+								<th class="datatable-col-10" data-toggle="tooltip" data-placement="bottom" title="Select all data on this active page">
+									<input type="checkbox" class=" form-check-input group-checkable" id="checkParent" data-set="#tblValidSONumber .checkboxes" />
+								</th>
+								<th class="datatable-col-100  text-center">SO Number</th>
+								<th class="datatable-col-100  text-center">Dismantle Date </th>
+								<th class="datatable-col-200  text-center">Accrued Amount</th>
+								<th class="datatable-col-200  text-center">Capex (PO Released)</th>
+								<th class="datatable-col-200  text-center">Accrued Revenue to be Adjusted</th>
+								<th class="datatable-col-100  text-center">Compensation Amount</th>
+							</tr>
+						</thead>
+					</table>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<div class="form-actions text-center">
+					<button type="button" id="btnCancelMapping" class="btn btn-outline-secondary">
+						Back
+					</button>
+					<button type="button" id="btnMappingSONumb" class="btn btn-primary ">
+						Save
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="mdlRemarkMessage" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width:40%">
+		<div class="modal-content">
+			<div class="modal-header">
+				<span class="caption-subject bold font-blue uppercase">Validation Remark </span>
+			</div>
+			<div class="modal-body">
+				<div class="portlet">
+					<div id="rmrk" class="form-control remark-box"></div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<div class="form-actions text-center">
+					<button type="button" data-bs-dismiss="modal" class="btn btn-sm btn-primary">
+						OK
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div id="mdlMappedSONumber" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h6>Uploaded Valid SONUmber</h6>
+			</div>
+			<div class="modal-body">
+				<div class="table-responsive">
+					<table class="table table-striped table-bordered table-hover" style="width: 100%;" id="tblMappedSONumberView">
+						<thead>
+							<tr>
+								<th class="datatable-col-100  text-center">SO Number</th>
+								<th class="datatable-col-100  text-center">Dismantle Date</th>
+								<th class="datatable-col-100  text-center">Effective Date</th>
+								<th class="datatable-col-200  text-center">Accrued Amount</th>
+								<th class="datatable-col-200  text-center">Capex (PO Released)</th>
+								<th class="datatable-col-200  text-center">Accrued Revenue to be Adjusted</th>
+								<th class="datatable-col-100  text-center">Compensation Amount</th>
+							</tr>
+						</thead>
+					</table>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<div class="form-actions text-center">
+					<button type="button" id="btnCancelMapping" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+						Back
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<input type="hidden" id="hUserDiv" value="@ViewBag.UserDivision" />
+<input type="hidden" id="hUserDir" value="@ViewBag.UserDirectorateCode" />
+<input type="hidden" id="hMaxSize" value="@ViewBag.MaxFileSizeMB" />
+<input type="hidden" id="hFileExt" value="@ViewBag.AllowedExt" />
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+	<script src="@Url.Content("~/js/Accounting/RAS/StopAccrue/Request.js")" asp-append-version="true"></script>
+}

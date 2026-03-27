@@ -1,0 +1,90 @@
+﻿<section id="SummaryReconcileInput">
+    <div class="card shadow-sm">
+        <div class="card-header sneat-card-header">
+            <h5 class="card-title mb-0">
+                <i class="bx bx-receipt me-2 text-primary"></i>
+                Summary
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <!-- SUMMARY TABLE -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                        <table class="table table-bordered mb-3 table-fixed">
+                        <tr><th class="bg-light fw-bold">Company Invoice</th><td>Cell Data</td></tr>
+                        <tr><th class="bg-light fw-bold">Customer Invoice</th><td>Cell Data</td></tr>
+                        <tr><th class="bg-light fw-bold">Recurring Year</th><td>Cell Data</td></tr>
+                        <tr><th class="bg-light fw-bold">Product Type</th><td>Cell Data</td></tr>
+                    </table>
+                </div>
+                <div class="col-md-6">
+                    <table class="table table-bordered mb-3 table-fixed">
+                        <tr><th class="bg-light fw-bold">BAPS Type</th><td>Cell Data</td></tr>
+                        <tr><th class="bg-light fw-bold">Batch</th><td>Cell Data</td></tr>
+                        <tr>
+                            <th class="bg-light">Total SONumber</th>
+                            <td><a href="#">12</a></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- DECISION ROW -->
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Decision <span class="text-danger">*</span>
+                    </label>
+                    <select id="ddlDecision" class="form-select"></select>
+                </div>
+
+                <!-- EMPTY COLUMN (SENGAJA) -->
+                <div class="col-md-6"></div>
+            </div> 
+
+
+            <!-- CONDITIONAL AREA -->
+            <div id="holdSection" style="display:none">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Department <span class="text-danger">*</span></label>
+                            <select class="form-select">
+                                <option>Select Department</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">PIC <span class="text-danger">*</span></label>
+                            <select class="form-select">
+                                <option>Select PIC</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">PICA <span class="text-danger">*</span></label>
+                            <select class="form-select">
+                                <option>Select PICA</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Remark <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" placeholder="Free Text">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card-footer text-center">
+            <button type="button" id="btnCancel" class="btn btn-outline-secondary"><i class="bx bx-arrow-back me-1"></i>Back</button>
+            <button class="btn btn-primary"><i class="bx bx-check me-1"></i>Submit</button>
+        </div>
+    </div>
+</section>

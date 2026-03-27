@@ -1,0 +1,1124 @@
+@{
+	ViewBag.Title = "Create Invoice";
+	Layout = "_Layout";
+}
+
+@section Styles {
+	<style>
+[data-bs-theme="dark"]
+[data-bs-theme="dark"]
+[data-bs-theme="dark"]
+[data-bs-theme="dark"]
+/* Compact card footer */
+.card-datatable { padding: 0 0.75rem 0.75rem; }
+.datepicker {
+			font-size: 0.75rem;
+			border-radius: 0.5rem;
+			border: 1px solid var(--border-color, #d9dee3);
+			padding: 0.5rem;
+			z-index: 9999 !important;
+		}
+
+		.datepicker table tr td,
+		.datepicker table tr th {
+			border-radius: 0.375rem;
+			padding: 0.35rem 0.5rem;
+			font-size: 0.75rem;
+			text-align: center;
+		}
+.datepicker table tr td:hover,
+		.datepicker table tr td span:hover {
+			background: var(--bg-light);
+			border-radius: 0.375rem;
+		}
+/* Select2 Width Fix & Sneat Pro Style */
+		.select2-container {
+			width: 100% !important;
+		}
+
+		.select2-container--default .select2-selection--single {
+			border: 1px solid var(--border-color, #d9dee3);
+			border-radius: 0.25rem;
+			height: calc(1.5em + 0.6rem + 2px); /* Match form-control-sm height */
+			padding: 0.3rem 0.5rem;
+			font-size: 0.75rem;
+		}
+
+		.select2-container--default .select2-selection--single .select2-selection__arrow {
+			height: calc(1.5em + 0.6rem + 2px);
+		}
+
+		.select2-container--default .select2-selection--single .select2-selection__rendered {
+			line-height: 1.5;
+			padding-left: 0;
+			color: var(--text-heading, #566a7f);
+		}
+
+.alert-danger {
+			background-color: #f8d7da;
+			border-left: 8px solid #dc3545;
+			border-radius: 8px;
+			color: black;
+			width: 50%;
+		}
+
+		.segmented-toggle {
+			position: relative;
+			width: 120px;
+			margin-top: 8px;
+		}
+
+			.segmented-toggle input {
+				display: none;
+			}
+
+		.segmented-toggle-label {
+			display: flex;
+			border: 1px solid #cbd5e1;
+			border-radius: 8px;
+			overflow: hidden;
+			height: 35px; /* Reduced height to match compact forms */
+			background: var(--card-bg);
+			cursor: pointer;
+		}
+
+			.segmented-toggle-label .seg {
+				width: 50%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				font-size: 13px;
+				font-weight: 600;
+				color: transparent;
+				line-height: 1;
+				align-items: center;
+			}
+
+		.segmented-toggle input:checked + .segmented-toggle-label .yes {
+			background-color: var(--primary-color);
+			color: #fff;
+		}
+
+		.segmented-toggle input:checked + .segmented-toggle-label .no {
+			background-color: var(--card-bg);
+			color: transparent;
+		}
+
+		.segmented-toggle input:not(:checked) + .segmented-toggle-label .no {
+			background-color: #e5e7eb;
+			color: #334155;
+		}
+
+		.segmented-toggle input:not(:checked) + .segmented-toggle-label .yes {
+			background-color: var(--card-bg);
+			color: transparent;
+		}
+
+		#smartwizard .nav {
+			position: sticky;
+		}
+
+		#loadingOverlay {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: rgba(0,0,0,0.45);
+			z-index: 99999;
+			display: none;
+		}
+
+		.spinnerBox {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			text-align: center;
+		}
+
+		.spinnerSvg {
+			width: 65px;
+			height: 65px;
+		}
+
+		.spinnerRing {
+			stroke: var(--primary-color);
+		}
+
+		.loadingText {
+			margin-top: 12px;
+			color: white;
+			font-size: 18px;
+			font-weight: 600;
+		}
+
+		.tab-pane {
+			height: auto !important;
+		}
+
+		.swal-btn-primary {
+			background-color: var(--primary-color);
+			color: #fff;
+			border: none;
+			padding: 6px 15px;
+			border-radius: 6px;
+		}
+
+		.swal-btn-light {
+			background-color: #e5e5e5;
+			color: #333;
+			border: none;
+			padding: 6px 15px;
+			border-radius: 6px;
+		}
+
+		/* Step - 2 (Select SONumber & Detail Rounding) */
+		#tblBAPSReceive td.dataTables_empty {
+			text-align: left !important;
+			padding-left: 6% !important;
+		}
+
+		.table-wrapper {
+			position: relative;
+		}
+
+		#tblBAPSReceive, #tblHistoryPrice th,
+		#tblBAPSReceive, #tblHistoryPrice td {
+			border: 1px solid var(--border-color);
+		}
+
+		input[type="number"]::-webkit-inner-spin-button,
+		input[type="number"]::-webkit-outer-spin-button {
+			-webkit-appearance: none;
+			margin: 0;
+		}
+
+		input[type="number"] {
+			-moz-appearance: textfield;
+		}
+
+		table.table tbody th.lbl-detail {
+			color: #000;
+			font-weight: 400;
+		}
+
+		/* Step - 4 (Form) */
+		.sonumb-input-group, .discount-input-group, .penalty-input-group {
+			cursor: pointer;
+		}
+
+		.sonumb-input-group, .discount-input, .penalty-input {
+			cursor: pointer;
+			background-color: var(--card-bg);
+		}
+
+		.sonumb-addon {
+			background-color: var(--primary-color);
+			color: #fff;
+			cursor: pointer;
+			border: none;
+		}
+
+			.sonumb-addon:hover {
+				background-color: var(--primary-color);
+			}
+
+		.discount-addon, .penalty-addon {
+			background-color: #7fc9b8;
+			color: #fff;
+			cursor: pointer;
+			border: none;
+		}
+
+			.discount-addon:hover, .penalty-addon:hover {
+				background-color: #6ab8a7;
+			}
+
+		/* Step - 5 (Summary) */
+		.lbl-summary {
+			background-color: #f0f0f5;
+			color: #000 !important;
+		}
+
+		.border {
+			border: 1px solid rgba(0,0,0,0.15) !important;
+		}
+
+		/* DataTables */
+.dataTables_scrollHead table {
+			margin-bottom: 0 !important;
+		}
+	</style>
+}
+
+<div class="row">
+	<div class="col-12">
+		<div class="card shadow-sm">
+			<div class="card-header sneat-card-header">
+				<h5 class="card-title mb-0">
+					Create Invoice
+				</h5>
+			</div>
+			<div class="card-body form py-3">
+				<div class="card-content">
+					<form id="formCreateInvoice" class="form-horizontal" role="form" novalidate>
+						<div id="smartwizard">
+							<ul class="nav">
+								<li class="nav-item">
+									<a class="nav-link" href="#step-1">
+										<br />Select Criteria
+									</a>
+								</li>
+								<li class="nav-item">
+									<a class="nav-link" href="#step-2">
+										<br />Select SONumber
+									</a>
+								</li>
+								<li class="nav-item">
+									<a class="nav-link" href="#step-3">
+										<br />Form
+									</a>
+								</li>
+							</ul>
+
+							<div class="tab-content mt-4">
+								<div id="step-1" class="tab-pane" role="tabpanel" aria-labelledby="step-1">
+									<div id="pnlSelectCriteria">
+										<div class="row mb-3">
+											<div class="col-md-6">
+												<div class="row align-items-center">
+													<label class="col-md-4 col-form-label text-md-end">Company Invoice <span class="text-danger">*</span></label>
+													<div class="col-md-8">
+														<select class="form-select" id="fCompanyInvoice"></select>
+														<span class="text-danger d-none" id="companyInvoiceError">Please select company invoice!</span>
+													</div>
+												</div>
+											</div>
+											<div class="col-md-6">
+												<div class="row align-items-center">
+													<label class="col-md-4 col-form-label text-md-end">Currency</label>
+													<div class="col-md-8">
+														<select class="form-select" id="fCurrency"></select>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="row mb-3">
+											<div class="col-md-6">
+												<div class="row align-items-center">
+													<label class="col-md-4 col-form-label text-md-end">Customer Invoice <span class="text-danger">*</span></label>
+													<div class="col-md-8">
+														<select class="form-select" id="fCustomerInvoice"></select>
+														<span class="text-danger d-none" id="customerInvoiceError">Please select customer invoice!</span>
+													</div>
+												</div>
+											</div>
+											<div class="col-md-6">
+												<div class="row align-items-center">
+													<label class="col-md-4 col-form-label text-md-end">PPH Type</label>
+													<div class="col-md-8">
+														<select class="form-select" id="fPPHType"></select>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="row mb-3">
+											<div class="col-md-6">
+												<div class="row align-items-center">
+													<label class="col-md-4 col-form-label text-md-end">Product Type <span class="text-danger">*</span></label>
+													<div class="col-md-8">
+														<select class="form-select" id="fProductType"></select>
+														<span class="text-danger d-none" id="productTypeError">Please select product type!</span>
+													</div>
+												</div>
+											</div>
+											<div class="col-md-6">
+												<div class="row align-items-center">
+													<label class="col-md-4 col-form-label text-md-end">Loss PPN Status</label>
+													<div class="col-md-8">
+														<select class="form-select" id="fLossPPNStatus"></select>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="row mb-3">
+											<div class="col-md-6">
+												<div class="row align-items-center">
+													<label class="col-md-4 col-form-label text-md-end">BAPS Type <span class="text-danger">*</span></label>
+													<div class="col-md-8">
+														<select class="form-select" id="fBAPSType"></select>
+														<span class="text-danger d-none" id="bapsTypeError">Please select baps type!</span>
+													</div>
+												</div>
+											</div>
+											<div class="col-md-6">
+												<div class="row align-items-center">
+													<label class="col-md-4 col-form-label text-md-end">PO Number</label>
+													<div class="col-md-8">
+														<input type="text" class="form-control" id="fPONumber">
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="row mb-3">
+											<div class="col-md-6">
+												<div class="row align-items-center">
+													<label class="col-md-4 col-form-label text-md-end">Invoice Period</label>
+													<div class="col-md-8">
+														<div class="input-group">
+															<input type="text" id="fInvoicePeriodStartDate" class="form-control text-center" placeholder="Start">
+															<span class="input-group-text">to</span>
+															<input type="text" id="fInvoicePeriodEndDate" class="form-control text-center" placeholder="End">
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="col-md-6">
+												<div class="row align-items-center">
+													<label class="col-md-4 col-form-label text-md-end">Search Method <span class="text-danger">*</span></label>
+													<div class="col-md-8 d-flex align-items-center gap-3">
+														<div class="form-check">
+															<input class="form-check-input" type="radio" name="groupBy" id="groupByList" value="List" checked>
+															<label class="form-check-label" for="groupByList">
+																List
+															</label>
+														</div>
+														<div class="form-check">
+															<input class="form-check-input" type="radio" name="groupBy" id="groupByUpload" value="Upload">
+															<label class="form-check-label" for="groupByUpload">
+																Upload
+															</label>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="row mb-3">
+											<div class="col-md-6">
+												<div class="row align-items-center">
+													<label class="col-md-4 col-form-label text-md-end">Invoice Term Type <span class="text-danger">*</span></label>
+													<div class="col-md-8">
+														<select class="form-select" id="fInvoiceTermType"></select>
+														<span class="text-danger d-none" id="invoiceTermTypeError">Please select invoice term type!</span>
+													</div>
+												</div>
+											</div>
+											<div class="col-md-6">
+												<div class="row align-items-center">
+													<label class="col-md-4 col-form-label text-md-end">BAPS Number</label>
+													<div class="col-md-8">
+														<input type="text" class="form-control" id="fBAPSNumber">
+													</div>
+												</div>
+											</div>
+										</div>
+										
+										<div class="text-center mt-4">
+											<button type="button" id="btnReset" class="btn btn-light text-dark me-2">
+												<i class="bx bx-reset me-1"></i> Reset
+											</button>
+											<button type="button" class="btn btn-primary" id="btnNext1">
+												Next <i class="bx bx-chevron-right ms-1"></i>
+											</button>
+										</div>
+									</div>
+								</div>
+
+								<div id="step-2" class="tab-pane" role="tabpanel" aria-labelledby="step-2">
+									<div id="pnlSelectSONumber">
+										<div class="row">
+											<div class="col-md-12">
+												<div class="card shadow-sm mb-4">
+													<div class="card-header sneat-card-header">
+														<h5 class="card-title mb-0">
+															<i class="bx bx-list-ul me-2" style="color: var(--primary-color);"></i>List SONumber
+														</h5>
+													</div>
+													<div class="card-body">
+														<div class="card-datatable table-responsive">
+															<table class="table table-striped table-bordered table-hover" id="tblListSONumber" style="width:100%;">
+																<thead>
+																	<tr>
+																		<th style="min-width:50px; text-align:center;">
+																			<button type="button"
+																					class="btn btn-sm btn-primary"
+																					id="btnAddAllSO"
+																					title="Add All"
+																					style="padding:2px 6px; font-size:12px; border-radius:4px;">
+																				<i class="bx bx-plus"></i>
+																			</button>
+																		</th>
+																		<th style="min-width:200px; text-align:center;">SONumber</th>
+																		<th style="min-width:200px; text-align:center;">Site ID</th>
+																		<th style="min-width:200px; text-align:center;">Site Name</th>
+																		<th style="min-width:200px; text-align:center;">Site ID Customer</th>
+																		<th style="min-width:200px; text-align:center;">Company Invoice</th>
+																		<th style="min-width:200px; text-align:center;">Customer Invoice</th>
+																		<th style="min-width:200px; text-align:center;">Product Type</th>
+																		<th style="min-width:200px; text-align:center;">BAPS Type</th>
+																		<th style="min-width:200px; text-align:center;">Start Invoice Date</th>
+																		<th style="min-width:200px; text-align:center;">End Invoice Date</th>
+																		<th style="min-width:200px; text-align:center;">Base Lease Price</th>
+																		<th style="min-width:200px; text-align:center;">Service Price</th>
+																		<th style="min-width:200px; text-align:center;">Amount</th>
+																		<th style="min-width:200px; text-align:center;">Invoice Type</th>
+																		<th style="min-width:200px; text-align:center;">PPH Type</th>
+																		<th style="min-width:200px; text-align:center;">Is Loss PPN</th>
+																	</tr>
+																</thead>
+															</table>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+
+										<div class="row">
+											<div class="col-md-12">
+												<div class="card shadow-sm">
+													<div class="card-header sneat-card-header">
+														<h5 class="card-title mb-0">
+															<i class="bx bx-check-square me-2" style="color: var(--primary-color);"></i>SONumber Selected
+														</h5>
+													</div>
+													<div class="card-body">
+														<div class="card-datatable table-responsive">
+															<table class="table table-striped table-bordered table-hover" id="tblSONumberSelected" style="width:100%;">
+																<thead>
+																	<tr>
+																		<th style="min-width:50px; text-align:center;">
+																			<button type="button"
+																					class="btn btn-sm btn-danger"
+																					id="btnRemoveAllSO"
+																					title="Remove All"
+																					style="padding:2px 6px; font-size:12px; border-radius:4px;">
+																				<i class="bx bx-minus"></i>
+																			</button>
+																		</th>
+																		<th style="min-width:50px; text-align:center;">Detail</th>
+																		<th style="min-width:200px; text-align:center;">SONumber</th>
+																		<th style="min-width:200px; text-align:center;">Site ID</th>
+																		<th style="min-width:200px; text-align:center;">Site Name</th>
+																		<th style="min-width:200px; text-align:center;">Site ID Customer</th>
+																		<th style="min-width:200px; text-align:center;">Company Invoice</th>
+																		<th style="min-width:200px; text-align:center;">Customer Invoice</th>
+																		<th style="min-width:200px; text-align:center;">Product Type</th>
+																		<th style="min-width:200px; text-align:center;">BAPS Type</th>
+																		<th style="min-width:200px; text-align:center;">Start Invoice Date</th>
+																		<th style="min-width:200px; text-align:center;">End Invoice Date</th>
+																		<th style="min-width:200px; text-align:center;">Base Lease Price</th>
+																		<th style="min-width:200px; text-align:center;">Service Price</th>
+																		<th style="min-width:200px; text-align:center;">Amount</th>
+																		<th style="min-width:200px; text-align:center;">Invoice Type</th>
+																		<th style="min-width:200px; text-align:center;">PPH Type</th>
+																		<th style="min-width:200px; text-align:center;">Is Loss PPN</th>
+																	</tr>
+																</thead>
+															</table>
+														</div>
+
+														<div class="row mt-4">
+															<div class="col-md-12">
+																<div id="warningBox" class="alert alert-danger alert-dismissible fade show d-none mb-4 mx-auto" role="alert">
+																	<strong>Warning!</strong>
+																	<p class="mb-0 mt-1">These SONumbers have different PPN & PPH types,</p>
+																	<p class="mb-0">Please change before proceeding to the next step.</p>
+																</div>
+
+																<div class="row mb-3">
+																	<label class="col-md-2 col-form-label text-md-end">Decision <span class="text-danger">*</span></label>
+																	<div class="col-md-8 mt-2">
+																		<div class="form-check form-check-inline">
+																			<input class="form-check-input" type="radio" name="decisionBy" id="decisionByConfirm" value="Confirm" checked>
+																			<label class="form-check-label" for="decisionByConfirm">Confirm & Create Invoice</label>
+																		</div>
+																		<div class="form-check form-check-inline">
+																			<input class="form-check-input" type="radio" name="decisionBy" id="decisionByReject" value="Reject">
+																			<label class="form-check-label" for="decisionByReject">Reject</label>
+																		</div>
+																	</div>
+																</div>
+
+																<div class="row mb-3">
+																	<label class="col-md-2 col-form-label text-md-end">Change PPN/PPH</label>
+																	<div class="col-md-8">
+																		<div class="segmented-toggle">
+																			<input type="checkbox" id="cbxChangePPN">
+																			<label for="cbxChangePPN" class="segmented-toggle-label">
+																				<span class="seg yes">Yes</span>
+																				<span class="seg no">No</span>
+																			</label>
+																		</div>
+																	</div>
+																</div>
+
+																<div id="pnlPPN" class="d-none">
+																	<div class="row mb-3">
+																		<label class="col-md-2 col-form-label text-md-end">Choose PPN Type <span id="markPPN" class="text-danger">*</span></label>
+																		<div class="col-md-4">
+																			<select class="form-select" id="ddlUsePPN"></select>
+																		</div>
+																	</div>
+
+																	<div class="row mb-3">
+																		<label class="col-md-2 col-form-label text-md-end">Choose PPH Type <span id="markPPH" class="text-danger">*</span></label>
+																		<div class="col-md-4">
+																			<select class="form-select" id="ddlUsePPH"></select>
+																		</div>
+																	</div>
+																</div>
+															</div>
+														</div>
+													</div>
+													<div class="card-footer text-center">
+														<button type="button" id="btnBack2" class="btn btn-light text-dark me-2">
+															<i class="bx bx-chevron-left me-1"></i> Back
+														</button>
+														<button type="button" id="btnNext2" class="btn btn-primary">
+															Next <i class="bx bx-chevron-right ms-1"></i>
+														</button>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div id="step-3" class="tab-pane" role="tabpanel" aria-labelledby="step-3">
+									<div id="pnlForm">
+										<div class="row">
+											<div class="col-md-12">
+												<div class="card shadow-sm">
+													<div class="card-header sneat-card-header">
+														<h5 class="card-title mb-0">
+															<i class="bx bx-edit me-2" style="color: var(--primary-color);"></i>Form Confirm
+														</h5>
+													</div>
+													<div class="card-body form py-3">
+														<div class="form-body" id="pnlConfirm" style="display:none;">
+															<div class="row mb-3">
+																<div class="col-md-6">
+																	<div class="row align-items-center">
+																		<label class="col-md-4 col-form-label text-md-end">Total SONumber</label>
+																		<div class="col-md-8">
+																			<div class="input-group sonumb-input-group">
+																				<input type="text" class="form-control sonumb-input" id="txtTotalSONumber" value="0" readonly>
+																				<span class="input-group-text sonumb-addon" id="btnTotalSONumber"><i class="bx bx-show"></i></span>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div class="col-md-6">
+																	<div class="row align-items-center">
+																		<label class="col-md-4 col-form-label text-md-end">Invoice Date <span class="text-danger">*</span></label>
+																		<div class="col-md-8">
+																			<div class="input-group">
+																				<input type="text" id="txtInvoiceDate" class="form-control" required>
+																				<span class="input-group-text" id="calendarIcon" style="cursor: pointer;"><i class="bx bx-calendar"></i></span>
+																				<span class="text-danger d-none" id="invoiceDateError">Please fill invoice date!</span>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+															</div>
+
+															<div class="row mb-3">
+																<div class="col-md-6">
+																	<div class="row align-items-center">
+																		<label class="col-md-4 col-form-label text-md-end">Description <span class="text-danger">*</span></label>
+																		<div class="col-md-8">
+																			<textarea type="text" class="form-control" id="txtDescription" rows="5"></textarea>
+																			<span class="text-danger d-none" id="descriptionError">Please fill description!</span>
+																		</div>
+																	</div>
+																</div>
+																<div class="col-md-6">
+																	<div class="row align-items-center">
+																		<label class="col-md-4 col-form-label text-md-end">Regional Customer <span class="text-danger">*</span></label>
+																		<div class="col-md-8">
+																			<select type="text" class="form-select" id="ddlRegionalCustomer"></select>
+																			<span class="text-danger d-none" id="regionalCustomerError">Please select regional customer!</span>
+																		</div>
+																	</div>
+																	<div class="row align-items-center mt-3">
+																		<label class="col-md-4 col-form-label text-md-end">Additional Note</label>
+																		<div class="col-md-8">
+																			<input type="text" class="form-control" id="txtAdditionalNote" />
+																		</div>
+																	</div>
+																</div>
+															</div>
+
+<div class="row mb-3">
+																<div class="col-md-6">
+																	<div class="row align-items-center">
+																		<label class="col-md-4 col-form-label text-md-end">Total Amount</label>
+																		<div class="col-md-8">
+																			<input class="form-control text-end" type="text" id="txtTotalAmount" readonly>
+																		</div>
+																	</div>
+																</div>
+																<div class="col-md-6">
+																	<div class="row align-items-center">
+																		<label class="col-md-4 col-form-label text-md-end">Round Down</label>
+																		<div class="col-md-8">
+																			<div class="segmented-toggle">
+																				<input type="checkbox" id="cbxRoundDown">
+																				<label for="cbxRoundDown" class="segmented-toggle-label">
+																					<span class="seg yes">Yes</span>
+																					<span class="seg no">No</span>
+																				</label>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+															</div>
+
+															<div class="row mb-3">
+																<div class="col-md-6">
+																	<div class="row align-items-center">
+																		<label class="col-md-4 col-form-label text-md-end">Discount Amount</label>
+																		<div class="col-md-8">
+																			<div class="input-group discount-input-group">
+																				<input type="text" class="form-control discount-input" id="txtDiscount" value="0.00" readonly>
+																				<span class="input-group-text discount-addon" id="btnDiscount"></span>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div class="col-md-6">
+																	<div class="row align-items-center">
+																		<label class="col-md-4 col-form-label text-md-end">Use GR</label>
+																		<div class="col-md-8">
+																			<div class="segmented-toggle">
+																				<input type="checkbox" id="cbxUseGR">
+																				<label for="cbxUseGR" class="segmented-toggle-label">
+																					<span class="seg yes">Yes</span>
+																					<span class="seg no">No</span>
+																				</label>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+															</div>
+
+															<div class="row mb-3">
+																<div class="col-md-6">
+																	<div class="row align-items-center">
+																		<label class="col-md-4 col-form-label text-md-end">Penalty Amount</label>
+																		<div class="col-md-8">
+																			<div class="input-group penalty-input-group">
+																				<input type="text" class="form-control penalty-input" id="txtPenalty" value="0.00" readonly>
+																				<span class="input-group-text penalty-addon" id="btnPenalty"></span>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div class="col-md-6">
+																	<div class="row align-items-center">
+																		<label class="col-md-4 col-form-label text-md-end">Use PPN</label>
+																		<div class="col-md-8">
+																			<div class="segmented-toggle">
+																				<input type="checkbox" id="cbxUsePPN" checked>
+																				<label for="cbxUsePPN" class="segmented-toggle-label">
+																					<span class="seg yes">Yes</span>
+																					<span class="seg no">No</span>
+																				</label>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+															</div>
+
+															<div class="row mb-3">
+																<div class="col-md-6">
+																	<div class="row align-items-center">
+																		<label class="col-md-4 col-form-label text-md-end">DPP</label>
+																		<div class="col-md-8">
+																			<input class="form-control" type="text" id="txtDPP" readonly>
+																		</div>
+																	</div>
+																</div>
+																<div class="col-md-6">
+																	<div class="row align-items-center">
+																		<label class="col-md-4 col-form-label text-md-end">Use PPH</label>
+																		<div class="col-md-8">
+																			<div class="segmented-toggle">
+																				<input type="checkbox" id="cbxUsePPH" checked>
+																				<label for="cbxUsePPH" class="segmented-toggle-label">
+																					<span class="seg yes">Yes</span>
+																					<span class="seg no">No</span>
+																				</label>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+															</div>
+
+															<div class="row mb-3">
+																<div class="col-md-6">
+																	<div class="row align-items-center">
+																		<label class="col-md-4 col-form-label text-md-end fw-bold">Total Invoice</label>
+																		<div class="col-md-8">
+																			<input type="text" class="form-control" id="txtTotalInvoice" readonly>
+																		</div>
+																	</div>
+																</div>
+																<div class="col-md-6">
+																	<div class="row align-items-center">
+																		<label class="col-md-4 col-form-label text-md-end">Account Number <span class="text-danger">*</span></label>
+																		<div class="col-md-8">
+																			<select type="text" class="form-select" id="ddlAccountNumber"></select>
+																			<span class="text-danger d-none" id="accountNumberError">Please select account number!</span>
+																		</div>
+																	</div>
+																</div>
+															</div>
+
+															<div class="row mb-3">
+																<div class="col-md-6">
+																	<div class="row align-items-center">
+																		<label class="col-md-4 col-form-label text-md-end fw-bold">Amount in Words</label>
+																		<div class="col-md-8">
+																			<textarea type="text" class="form-control" id="txtAmountInWords" rows="5" readonly></textarea>
+																		</div>
+																	</div>
+																</div>
+																<div class="col-md-6">
+																	<div class="row align-items-center">
+																		<label class="col-md-4 col-form-label text-md-end">Signature <span class="text-danger">*</span></label>
+																		<div class="col-md-8">
+																			<select type="text" class="form-select" id="ddlSignature"></select>
+																			<span class="text-danger d-none" id="signatureError">Please select signature!</span>
+																		</div>
+																	</div>
+																</div>
+															</div>
+														</div>
+
+														<div class="form-body" id="pnlReject" style="display:none;">
+															<div class="row mb-3">
+																<label class="col-md-4 col-form-label text-md-end">Reject Type <span class="text-danger">*</span></label>
+																<div class="col-md-6">
+																	<select class="form-select" id="ddlRejectType" name="ddlRejectType" required></select>
+																	<span class="text-danger d-none" id="rejectTypeError">Please select reject type!</span>
+																</div>
+															</div>
+															<div class="row mb-3">
+																<label class="col-md-4 col-form-label text-md-end">Category <span class="text-danger">*</span></label>
+																<div class="col-md-6">
+																	<select class="form-select" id="ddlCategory" name="ddlCategory" required></select>
+																	<span class="text-danger d-none" id="categoryError">Please select category!</span>
+																</div>
+															</div>
+															<div class="row mb-3">
+																<label class="col-md-4 col-form-label text-md-end">Email Recipient</label>
+																<div class="col-md-6">
+																	<textarea class="form-control" id="txtEmailRecipient" rows="3" readonly style="background-color: #e9ecef;"></textarea>
+																</div>
+															</div>
+															<div class="row mb-3">
+																<label class="col-md-4 col-form-label text-md-end">Email CC</label>
+																<div class="col-md-6">
+																	<textarea class="form-control" id="txtEmailCC" rows="3" readonly style="background-color: #e9ecef;"></textarea>
+																</div>
+															</div>
+															<div class="row mb-3">
+																<label class="col-md-4 col-form-label text-md-end">Remarks <span class="text-danger">*</span></label>
+																<div class="col-md-6">
+																	<textarea class="form-control" id="txtRemarks" name="txtRemarks" rows="4" required></textarea>
+																	<span class="text-danger d-none" id="remarksError">Please fill remarks!</span>
+																</div>
+															</div>
+														</div>
+													</div>
+													<div class="card-footer text-center">
+														<button type="button" id="btnBack3" class="btn btn-light text-dark me-2">
+															<i class="bx bx-chevron-left me-1"></i> Back
+														</button>
+														<button type="button" id="btnSubmit" class="btn btn-primary">
+															Submit
+														</button>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="progress mt-3">
+								<div class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div id="loadingOverlay">
+	<div class="spinnerBox">
+		<svg class="spinnerSvg" viewBox="0 0 50 50">
+			<circle class="spinnerRing"
+					cx="25" cy="25" r="20"
+					fill="none" stroke-width="5"
+					stroke="#3498db" stroke-linecap="round"
+					stroke-dasharray="90"
+					stroke-dashoffset="30">
+				<animateTransform attributeName="transform"
+								  type="rotate"
+								  from="0 25 25"
+								  to="360 25 25"
+								  dur="0.7s"
+								  repeatCount="indefinite" />
+			</circle>
+		</svg>
+		<div class="loadingText">Loading...</div>
+	</div>
+</div>
+
+<div class="modal fade" id="modalDetailSONumber" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+		<div class="modal-content">
+
+			<div class="modal-header">
+				<h5 class="modal-title fw-semibold">
+					Detail SONumber
+				</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			</div>
+
+			<div class="modal-body">
+				<div class="row g-4">
+
+					<div class="col-md-6">
+						<table class="table table-bordered table-sm">
+							<tbody>
+								<tr><th class="lbl-detail bg-light" style="width:45%">SONumber</th><td id="dSONumber">-</td></tr>
+								<tr><th class="lbl-detail bg-light">Site ID</th><td id="dSiteID">-</td></tr>
+								<tr><th class="lbl-detail bg-light">Site Name</th><td id="dSiteName">-</td></tr>
+								<tr><th class="lbl-detail bg-light">Site ID Customer</th><td id="dSiteCustomer">-</td></tr>
+								<tr><th class="lbl-detail bg-light">Company Invoice</th><td id="dCompanyInvoice">-</td></tr>
+								<tr><th class="lbl-detail bg-light">Customer Invoice</th><td id="dCustomerInvoice">-</td></tr>
+								<tr><th class="lbl-detail bg-light">Start Lease Date</th><td id="dStartLease">-</td></tr>
+								<tr><th class="lbl-detail bg-light">End Lease Date</th><td id="dEndLease">-</td></tr>
+								<tr><th class="lbl-detail bg-light">Start Invoice Date</th><td id="dStartInvoice">-</td></tr>
+								<tr><th class="lbl-detail bg-light">End Invoice Date</th><td id="dEndInvoice">-</td></tr>
+								<tr><th class="lbl-detail bg-light">Invoice Term Type</th><td id="dInvoiceTerm">-</td></tr>
+							</tbody>
+						</table>
+					</div>
+
+					<div class="col-md-6">
+						<table class="table table-bordered table-sm">
+							<tbody>
+								<tr><th class="lbl-detail bg-light" style="width:45%">Currency</th><td id="dCurrency">-</td></tr>
+								<tr><th class="lbl-detail bg-light">Master Price</th><td id="dMasterPrice">-</td></tr>
+								<tr><th class="lbl-detail bg-light">Overdaya Amount</th><td id="dOverdaya">-</td></tr>
+								<tr><th class="lbl-detail bg-light">Overblast Amount</th><td id="dOverblast">-</td></tr>
+								<tr><th class="lbl-detail bg-light">Rental Amount</th><td id="dRental">-</td></tr>
+								<tr><th class="lbl-detail bg-light">Service Amount</th><td id="dService">-</td></tr>
+								<tr><th class="lbl-detail bg-light">Inflasi Amount</th><td id="dInflasi">-</td></tr>
+								<tr><th class="lbl-detail bg-light">Discount Amount</th><td id="dDiscount">-</td></tr>
+								<tr><th class="lbl-detail bg-light">Penalty Amount</th><td id="dPenalty">-</td></tr>
+								<tr><th class="lbl-detail bg-light" style="font-weight: 500;">Amount</th><td id="dAmount">-</td></tr>
+							</tbody>
+						</table>
+					</div>
+
+				</div>
+
+				<div class="row align-items-center mt-4">
+					<div class="col-md-6 d-flex align-items-center gap-3">
+						<label class="mb-0">Need Rounding</label>
+						<div class="btn-group" role="group">
+							<div class="segmented-toggle">
+								<input type="checkbox" id="cbxNeedRounding">
+								<label for="cbxNeedRounding" class="segmented-toggle-label">
+									<span class="seg yes">Yes</span>
+									<span class="seg no">No</span>
+								</label>
+							</div>
+						</div>
+					</div>
+
+					<div id="dAmountRounding" class="col-md-6 d-flex align-items-center gap-3" style="display:none! important;">
+						<label class="mb-0">
+							Amount Rounding <span class="text-danger">*</span>
+						</label>
+						<input type="text" class="form-control" id="txtAmountRounding" name="txtAmountRounding" style="max-width:350px;" readonly />
+					</div>
+				</div>
+			</div>
+
+			<div class="card-footer">
+				<hr>
+				<div class="form-actions text-center">
+					<button type="button" class="btn btn-light text-dark" data-bs-dismiss="modal">
+						Back
+					</button>
+					<button type="button" class="btn btn-primary" id="btnUpdateAmount" style="display:none">
+						Update Amount
+					</button>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="modalDiscount" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+
+			<div class="modal-header">
+				<h5 class="modal-title">Discount</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			</div>
+
+			<div class="modal-body">
+				<div class="mb-3">
+					<label class="form-label">
+						Amount <span class="text-danger">*</span>
+					</label>
+					<input type="text"
+						   class="form-control text-end"
+						   id="txtDiscountAmount"
+						   placeholder="0.00">
+				</div>
+
+				<div class="mb-3">
+					<label class="form-label">
+						PIC <span class="text-danger">*</span>
+					</label>
+					<select class="form-select" id="ddlDiscountPIC"></select>
+				</div>
+
+				<div class="mb-3">
+					<label class="form-label">
+						PICA <span class="text-danger">*</span>
+					</label>
+					<textarea class="form-control" id="txtDiscountPICA" rows="4"></textarea>
+				</div>
+			</div>
+
+			<div class="card-footer">
+				<hr>
+				<div class="form-actions text-center">
+					<button class="btn btn-light text-dark" data-bs-dismiss="modal">
+						Back
+					</button>
+					<button class="btn btn-primary" id="btnSaveDiscount">
+						Save
+					</button>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="modalPenalty" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+
+			<div class="modal-header">
+				<h5 class="modal-title">Penalty</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			</div>
+
+			<div class="modal-body">
+				<div class="mb-3">
+					<label class="form-label">
+						Amount <span class="text-danger">*</span>
+					</label>
+					<input type="text"
+						   class="form-control text-end"
+						   id="txtPenaltyAmount"
+						   placeholder="0.00">
+				</div>
+
+				<div class="mb-3">
+					<label class="form-label">
+						PIC <span class="text-danger">*</span>
+					</label>
+					<select class="form-select" id="ddlPenaltyPIC"></select>
+				</div>
+
+				<div class="mb-3">
+					<label class="form-label">
+						PICA <span class="text-danger">*</span>
+					</label>
+					<textarea class="form-control" id="txtPenaltyPICA" rows="4"></textarea>
+				</div>
+			</div>
+
+			<div class="card-footer">
+				<hr>
+				<div class="form-actions text-center">
+					<button class="btn btn-light text-dark" data-bs-dismiss="modal">
+						Back
+					</button>
+					<button class="btn btn-primary" id="btnSavePenalty">
+						Save
+					</button>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="modalViewSONumbers" tabindex="-1" role="dialog" aria-labelledby="modalViewSONumbersLabel" aria-hidden="true">
+	<div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title fw-semibold" id="modalViewSONumbersLabel">
+					Total SONumbers
+				</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			</div>
+			<div class="modal-body">
+				<div class="table-responsive">
+					<table id="tblViewSONumbers" class="table table-striped table-bordered table-hover" style="width:100%">
+						<thead>
+							<tr>
+								<th style="min-width:200px; text-align:center;">SONumber</th>
+								<th style="min-width:200px; text-align:center;">Site ID</th>
+								<th style="min-width:200px; text-align:center;">Site Name</th>
+								<th style="min-width:200px; text-align:center;">Site ID Customer</th>
+								<th style="min-width:200px; text-align:center;">Company Invoice</th>
+								<th style="min-width:200px; text-align:center;">Customer Invoice</th>
+								<th style="min-width:200px; text-align:center;">Product Type</th>
+								<th style="min-width:200px; text-align:center;">BAPS Type</th>
+								<th style="min-width:200px; text-align:center;">Start Invoice Date</th>
+								<th style="min-width:200px; text-align:center;">End Invoice Date</th>
+								<th style="min-width:200px; text-align:center;">Base Lease Price</th>
+								<th style="min-width:200px; text-align:center;">Service Price</th>
+								<th style="min-width:200px; text-align:center;">Amount</th>
+								<th style="min-width:200px; text-align:center;">Invoice Type</th>
+								<th style="min-width:200px; text-align:center;">PPH Type</th>
+								<th style="min-width:200px; text-align:center;">Is Loss PPN</th>
+							</tr>
+						</thead>
+					</table>
+				</div>
+			</div>
+			<div class="card-footer">
+				<hr>
+				<div class="form-actions text-center">
+					<button class="btn btn-light text-dark" data-bs-dismiss="modal">
+						Back
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script src="@Url.Content("~/js/FIN/ARD/CreateInvoice/Index.js")" asp-append-version="true"></script>
+}

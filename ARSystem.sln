@@ -1,0 +1,95 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34728.123
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ARSystem.Web", "src\ARSystem.Web\ARSystem.Web.csproj", "{385B06A2-0184-4194-9FC7-1797255E7653}"
+	ProjectSection(ProjectDependencies) = postProject
+		{E7EDB69C-6ABF-43D2-A66D-F08631253C56} = {E7EDB69C-6ABF-43D2-A66D-F08631253C56}
+		{F16EE949-F8BA-42C8-A23A-008F124BCC4E} = {F16EE949-F8BA-42C8-A23A-008F124BCC4E}
+	EndProjectSection
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ARSystem.Application", "src\ARSystem.Application\ARSystem.Application.csproj", "{C62756B4-6949-4612-A895-EF8DD8C63A00}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ARSystem.Domain", "src\ARSystem.Domain\ARSystem.Domain.csproj", "{F16EE949-F8BA-42C8-A23A-008F124BCC4E}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ARSystem.Infrastructure", "src\ARSystem.Infrastructure\ARSystem.Infrastructure.csproj", "{E7EDB69C-6ABF-43D2-A66D-F08631253C56}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "API", "API", "{2C69A320-0C70-467E-846D-19DD4DB17FB2}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ARSystem.API.Master", "src\ARSystem.API.Master\ARSystem.API.Master.csproj", "{65CDC7BA-D95C-4C00-ACD4-2E5C8066FC2C}"
+	ProjectSection(ProjectDependencies) = postProject
+		{C62756B4-6949-4612-A895-EF8DD8C63A00} = {C62756B4-6949-4612-A895-EF8DD8C63A00}
+	EndProjectSection
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ARSystem.API.RevenueAssurance", "src\ARSystem.API.RevenueAssurance\ARSystem.API.RevenueAssurance.csproj", "{E3DA03FF-ADF5-4B3B-AE36-DD2F4D7E08AA}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ARSystem.API.TaxAcct", "src\ARSystem.API.TaxAcct\ARSystem.API.TaxAcct.csproj", "{5001852F-F218-43CC-A041-C01CDEB12F27}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ARSystem.API.Finance", "src\ARSystem.API.Finance\ARSystem.API.Finance.csproj", "{7F5A8B4B-436B-45DE-9D8D-97B716E410B7}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ARSystem.API.Dashboard", "src\ARSystem.API.Dashboard\ARSystem.API.Dashboard.csproj", "{28AF2A87-BF1A-45D3-BEC7-A97707386C7E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ARSystem.Integration.SecureAccess", "src\ARSystem.Integration.SecureAccess\ARSystem.Integration.SecureAccess.csproj", "{D8D1AD97-7E36-489B-99D8-CA0199F18126}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{385B06A2-0184-4194-9FC7-1797255E7653}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{385B06A2-0184-4194-9FC7-1797255E7653}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{385B06A2-0184-4194-9FC7-1797255E7653}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{385B06A2-0184-4194-9FC7-1797255E7653}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C62756B4-6949-4612-A895-EF8DD8C63A00}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C62756B4-6949-4612-A895-EF8DD8C63A00}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C62756B4-6949-4612-A895-EF8DD8C63A00}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C62756B4-6949-4612-A895-EF8DD8C63A00}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F16EE949-F8BA-42C8-A23A-008F124BCC4E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F16EE949-F8BA-42C8-A23A-008F124BCC4E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F16EE949-F8BA-42C8-A23A-008F124BCC4E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F16EE949-F8BA-42C8-A23A-008F124BCC4E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E7EDB69C-6ABF-43D2-A66D-F08631253C56}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E7EDB69C-6ABF-43D2-A66D-F08631253C56}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E7EDB69C-6ABF-43D2-A66D-F08631253C56}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E7EDB69C-6ABF-43D2-A66D-F08631253C56}.Release|Any CPU.Build.0 = Release|Any CPU
+		{65CDC7BA-D95C-4C00-ACD4-2E5C8066FC2C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{65CDC7BA-D95C-4C00-ACD4-2E5C8066FC2C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{65CDC7BA-D95C-4C00-ACD4-2E5C8066FC2C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{65CDC7BA-D95C-4C00-ACD4-2E5C8066FC2C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E3DA03FF-ADF5-4B3B-AE36-DD2F4D7E08AA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E3DA03FF-ADF5-4B3B-AE36-DD2F4D7E08AA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E3DA03FF-ADF5-4B3B-AE36-DD2F4D7E08AA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E3DA03FF-ADF5-4B3B-AE36-DD2F4D7E08AA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5001852F-F218-43CC-A041-C01CDEB12F27}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5001852F-F218-43CC-A041-C01CDEB12F27}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5001852F-F218-43CC-A041-C01CDEB12F27}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5001852F-F218-43CC-A041-C01CDEB12F27}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7F5A8B4B-436B-45DE-9D8D-97B716E410B7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7F5A8B4B-436B-45DE-9D8D-97B716E410B7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7F5A8B4B-436B-45DE-9D8D-97B716E410B7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7F5A8B4B-436B-45DE-9D8D-97B716E410B7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{28AF2A87-BF1A-45D3-BEC7-A97707386C7E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{28AF2A87-BF1A-45D3-BEC7-A97707386C7E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{28AF2A87-BF1A-45D3-BEC7-A97707386C7E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{28AF2A87-BF1A-45D3-BEC7-A97707386C7E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D8D1AD97-7E36-489B-99D8-CA0199F18126}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D8D1AD97-7E36-489B-99D8-CA0199F18126}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D8D1AD97-7E36-489B-99D8-CA0199F18126}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D8D1AD97-7E36-489B-99D8-CA0199F18126}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{65CDC7BA-D95C-4C00-ACD4-2E5C8066FC2C} = {2C69A320-0C70-467E-846D-19DD4DB17FB2}
+		{E3DA03FF-ADF5-4B3B-AE36-DD2F4D7E08AA} = {2C69A320-0C70-467E-846D-19DD4DB17FB2}
+		{5001852F-F218-43CC-A041-C01CDEB12F27} = {2C69A320-0C70-467E-846D-19DD4DB17FB2}
+		{7F5A8B4B-436B-45DE-9D8D-97B716E410B7} = {2C69A320-0C70-467E-846D-19DD4DB17FB2}
+		{28AF2A87-BF1A-45D3-BEC7-A97707386C7E} = {2C69A320-0C70-467E-846D-19DD4DB17FB2}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {EA31CE0F-A7A1-489A-8EFA-C0CAC4CE0BD7}
+	EndGlobalSection
+EndGlobal

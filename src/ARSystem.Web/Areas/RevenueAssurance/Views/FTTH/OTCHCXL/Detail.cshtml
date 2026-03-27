@@ -1,0 +1,307 @@
+@{
+	ViewBag.Title = "Detail PO OTC XL";
+	ViewBag.Subtitle = "This menu allows you to reupload Document PO and adjust Total Amount only";
+	Layout = "_Layout";
+}
+
+<link rel="stylesheet" href="https://cdn.datatables.net/fixedcolumns/4.3.0/css/fixedColumns.dataTables.min.css">
+
+<style>
+	.swal-btn-primary {
+		background-color: var(--primary-color);
+		color: #fff;
+		border: none;
+		padding: 6px 15px;
+		border-radius: 6px;
+	}
+
+	.swal-btn-light {
+		background-color: #e5e5e5;
+		color: #333;
+		border: none;
+		padding: 6px 15px;
+		border-radius: 6px;
+	}
+
+	#tblSummary th, #tblSummary td,
+	#tblSummaryDetail th, #tblSummaryDetail th {
+		border: 1px solid var(--border-color);
+	}
+
+	.table-responsive-custom {
+		overflow-x: auto !important;
+		width: 100%;
+	}
+
+	.tooltip {
+		display: none !important;
+	}
+
+	#tblSummary th, #tblSummary td {
+		white-space: nowrap;
+		text-align: center;
+	}
+
+	table.dataTable {
+		table-layout: auto !important;
+		width: 100% !important;
+	}
+</style>
+
+<div id="filter">
+	<div class="row">
+		<div class="col-12">
+			<div class="card shadow-sm">
+				<div class="card-header bg-primary text-white">
+					<div class="caption">
+						<i class="fa fa-filter"></i>
+						<span class="caption-subject">PO Information</span>
+					</div>
+				</div>
+
+				<div class="card-body form">
+					<form id="formFilter" class="form-horizontal ar-text-color">
+
+						<div class="row mb-3">
+							<div class="col-md-6">
+								<div class="row">
+									<label class="col-md-4 col-form-label">Company</label>
+									<div class="col-md-8">
+										<select id="Company" class="form-control text-center" disabled></select>
+									</div>
+								</div>
+							</div>
+
+							<div class="col-md-6">
+								<div class="row">
+									<label class="col-md-4 col-form-label">Document PO</label>
+									<div class="col-md-8">
+										<div id="DocumentPOActions" class="d-flex gap-2">
+											<button id="btnDownloadPO" type="button" class="btn btn-primary btn-sm">Download</button>
+											<button id="btnRemovePO" type="button" class="btn btn-danger btn-sm">Remove</button>
+										</div>
+
+										<div id="DocumentPOUpload" class="mt-2" style="display:none;">
+											<input type="file"
+												   id="fileDocumentPO"
+												   class="form-control input-file-right"
+												   accept=".xls,.xlsx,.csv,.pdf" />
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="row mb-3">
+							<div class="col-md-6">
+								<div class="row">
+									<label class="col-md-4 col-form-label">Customer</label>
+									<div class="col-md-8">
+										<select id="Customer" class="form-control text-center" disabled></select>
+									</div>
+								</div>
+							</div>
+
+							<div class="col-md-6">
+								<div class="row">
+									<label class="col-md-4 col-form-label">Upload Homepass</label>
+									<div class="col-md-8 d-flex gap-2">
+										<button id="btnDownloadHomepass" type="button" class="btn btn-primary btn-sm">Download</button>
+										<button id="btnRemoveHomepass" type="button" class="btn btn-danger btn-sm">Remove</button>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="row mb-3">
+							<div class="col-md-6">
+								<div class="row">
+									<label class="col-md-4 col-form-label">Submission Type</label>
+									<div class="col-md-8">
+										<select id="Type" class="form-control text-center" disabled>
+											<option>OTC</option>
+											<option>Ticket Call</option>
+										</select>
+									</div>
+								</div>
+							</div>
+
+							<div class="col-md-6">
+								<div class="row">
+									<label class="col-md-4 col-form-label">Total Homepass</label>
+									<div class="col-md-8">
+										<input id="TotalHomepass" class="form-control" disabled />
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="row mb-3">
+							<div class="col-md-6">
+								<div class="row">
+									<label class="col-md-4 col-form-label">Invoice Period</label>
+									<div class="col-md-8 d-flex">
+										<input id="StartPeriod" class="form-control text-center" style="max-width:48%; border-radius: 0.875rem 0 0 0.875rem" disabled />
+										<span class="input-group-text" style="height: calc(3em + 0.75rem + 2px); display:flex; align-items:center;border-radius: 0">to</span>
+										<input id="EndPeriod" class="form-control text-center" style="max-width:48%; border-radius: 0 0.875rem 0.875rem 0" disabled />
+									</div>
+								</div>
+							</div>
+
+							<div class="col-md-6">
+								<div class="row">
+									<label class="col-md-4 col-form-label">Total Amount</label>
+									<div class="col-md-8 d-flex gap-2">
+										<input id="TotalAmount" class="form-control" readonly />
+										<button id="btnAdjustAmount" type="button" class="btn btn-danger btn-sm" style="width:220px">
+											Adjust Amount
+										</button>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="row mb-3">
+							<div class="col-md-6">
+								<div class="row">
+									<label class="col-md-4 col-form-label">PO Number</label>
+									<div class="col-md-8">
+										<input id="PONumber" class="form-control" disabled />
+									</div>
+								</div>
+							</div>
+
+							<div class="col-md-6">
+								<div class="row">
+									<label class="col-md-4 col-form-label">Remarks</label>
+									<div class="col-md-8">
+										<input id="Remarks" class="form-control" disabled />
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="row mb-3">
+							<div class="col-md-6">
+								<div class="row">
+									<label class="col-md-4 col-form-label">PO Date</label>
+									<div class="col-md-8">
+										<input id="PODate" class="form-control" readonly />
+									</div>
+								</div>
+							</div>
+						</div>
+
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div id="summaryDetail" class="my-3">
+	<div class="card">
+		<div class="card-body">
+			<div class="table-responsive-custom">
+				<table id="tblSummary" class="table table-bordered table-striped table-hover" width="100%">
+					<thead>
+						<tr>
+							<th class="text-center" style="min-width:150px;">Homepass ID</th>
+							<th class="text-center" style="min-width:150px;">WO ID</th>
+							<th class="text-center" style="min-width:150px;">SONumber</th>
+							<th class="text-center" style="min-width:150px;">Homepass Status</th>
+							<th class="text-center" style="min-width:150px;">Residence</th>
+							<th class="text-center" style="min-width:150px;">Province</th>
+							<th class="text-center" style="min-width:150px;">Regional</th>
+							<th class="text-center" style="min-width:150px;">Connected Date</th>
+							<th class="text-center" style="min-width:150px;">Dismantle Date</th>
+							<th class="text-center" style="min-width:150px;">Connected Price</th>
+							<th class="text-center" style="min-width:150px;">Dismantle Price</th>
+						</tr>
+					</thead>
+					<tbody>
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<div class="card-footer text-center">
+			<button id="btnBackDetail" class="btn btn-light">Back</button>
+			<button id="btnSaveDetail" class="btn btn-primary">Save</button>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="mdlAdjustAmount" tabindex="-1" role="dialog" aria-labelledby="mdlAdjustAmountLabel" aria-hidden="true">
+	<div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+		<div class="modal-content">
+
+			<div class="modal-header">
+				<h5 class="modal-title" id="mdlAdjustAmountLabel">
+					Adjust Amount
+				</h5>
+			</div>
+
+			<div class="modal-body">
+				<div class="form-group row mb-3">
+					<label class="col-md-5 col-form-label">
+						New Connected Price
+					</label>
+					<div class="col-md-7">
+						<input type="text"
+							   id="NewConnectedPrice"
+							   class="form-control text-start">
+					</div>
+				</div>
+
+				<div class="form-group row">
+					<label class="col-md-5 col-form-label">
+						New Dismantle Price
+					</label>
+					<div class="col-md-7">
+						<input type="text"
+							   id="NewDismantlePrice"
+							   class="form-control text-start">
+					</div>
+				</div>
+			</div>
+
+			<div class="modal-footer justify-content-center">
+				<button type="button"
+						class="btn btn-light me-2"
+						data-bs-dismiss="modal">
+					Cancel
+				</button>
+				<button type="button"
+						class="btn btn-primary"
+						id="btnSaveAdjustAmount">
+					Save
+				</button>
+			</div>
+
+		</div>
+	</div>
+</div>
+@section Scripts {
+	<script src="https://cdn.datatables.net/fixedcolumns/4.3.0/js/dataTables.fixedColumns.min.js"></script>
+	<script src="@Url.Content("~/js/RevenueAssurance/FTTH/OTCHCXL/Detail.js")" asp-append-version="true"></script>
+	<script>
+		(function () {
+			const html = document.documentElement;
+
+			let currentTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+			html.setAttribute('data-bs-theme', currentTheme);
+
+			document.addEventListener('click', function (e) {
+				const toggle = e.target.closest('.dz-theme-mode');
+				if (!toggle) return;
+
+				currentTheme = html.getAttribute('data-bs-theme') === 'dark'
+					? 'light'
+					: 'dark';
+
+				html.setAttribute('data-bs-theme', currentTheme);
+				localStorage.setItem('theme', currentTheme);
+			});
+		})();
+	</script>
+}

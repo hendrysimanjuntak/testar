@@ -1,0 +1,757 @@
+
+@model ARSystem.Web.ViewModels.RevenueAssurance.ReconcileInput.IndexReconcileInputViewModel
+
+@{
+    ViewBag.Title = "Reconcile Input Tsel";
+}
+
+<style type="text/css">
+#tblSummaryLogGrid th,
+    #tblSummaryLogGrid td {
+        border: 1px solid var(--border-color);
+    }
+
+    .table-fixed {
+        table-layout: fixed;
+        width: 100%;
+    }
+
+    .label-col {
+        width: 40%; /* atur sesuai kebutuhan */
+        white-space: nowrap;
+    }
+
+</style>
+
+<section id="pnlSummary">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <!-- Header -->
+                <div class="card-header bg-primary text-white">
+                    <div class="caption">
+                        <i class="fa fa-filter"></i>
+                        <span class="caption-subject">Filter</span>
+                    </div>
+                </div>
+                <!-- Body -->
+                <div class="card-body">
+                    <form id="formSearch" class="form-horizontal" role="form">
+                        <div class="form-body">
+                            <div class="row">
+                                <!-- Left Column (Stacked vertically) -->
+                                <div class="col-md-6">
+                                    <!-- Company -->
+                                    <div class="form-group row mb-3">
+                                        <label for="fsCompany" class="col-md-4 col-form-label text-md-start">
+                                            Company Invoice <span style="color:red">*</span>
+                                        </label>
+                                        <div class="col-md-8">
+                                            @* <select id="fsCompany" class="form-control"></select> *@
+                                            <select asp-for="fsCompany" class="form-select w-100" id="fsCompany"></select>
+                                            <span asp-validation-for="fsCompany" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <!-- Customer -->
+                                    <div class="form-group row mb-3">
+                                        <label for="fsCustomer" class="col-md-4 col-form-label text-md-start">
+                                            Customer Invoice <span style="color:red">*</span>
+                                        </label>
+                                        <div class="col-md-8">
+                                            @* <select id="fsCustomer" class="form-control"></select> *@
+                                            <select asp-for="fsCustomer" class="form-select w-100" id="fsCustomer"></select>
+                                            <span asp-validation-for="fsCustomer" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <!-- Year -->
+                                    <div class="form-group row mb-3">
+                                        <label for="fsYear" class="col-md-4 col-form-label text-md-start">
+                                            Recurring Year <span style="color:red">*</span>
+                                        </label>
+                                        <div class="col-md-8">
+                                            @* <select id="fsYear" class="form-control"></select> *@
+                                            <select asp-for="fsYear" class="form-select w-100" id="fsYear"></select>
+                                            <span asp-validation-for="fsYear" class="text-danger"></span>
+                                        </div>
+                                    </div>
+                                    <!-- Quartel -->
+                                    <div class="form-group row mb-3">
+                                        <label for="fsQuarter" class="col-md-4 col-form-label text-md-start">Quarter</label>
+                                        <div class="col-md-8">
+                                            <select id="fsQuarter" class="form-control"></select>
+                                        </div>
+                                    </div>
+                                    <!-- Product Type -->
+                                    <div class="form-group row mb-3">
+                                        <label for="fsProductType" class="col-md-4 col-form-label text-md-start">Product Type</label>
+                                        <div class="col-md-8">
+                                            <select id="fsProductType" class="form-control"></select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right Column (Stacked vertically) -->
+                                <div class="col-md-6">
+                                    <!-- BAPS Type -->
+                                    <div class="form-group row mb-3">
+                                        <label for="fsCompanyID" class="col-md-4 col-form-label text-md-start">BAPS Type</label>
+                                        <div class="col-md-8">
+                                            <select id="fsBAPSType" class="form-control"></select>
+                                        </div>
+                                    </div>
+                                    <!-- Invoice Period -->
+                                    <div class="form-group row mb-3">
+                                        <label class="col-md-4 col-form-label text-md-start">Invoice Period</label>
+                                        <div class="col-md-8">
+                                            <div class="input-group">
+                                                <input id="fsStartInvPeriod" type="text" class="form-control datepicker" placeholder="Start Date" />
+                                                <span class="input-group-text">to</span>
+                                                <input id="fsEndInvPeriod" type="text" class="form-control datepicker" placeholder="End Date" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Submit Reconcile Date -->
+                                    <div class="form-group row mb-3">
+                                        <label class="col-md-4 col-form-label text-md-start">Submit Reconcile Date</label>
+                                        <div class="col-md-8">
+                                            <div class="input-group">
+                                                <input id="fsStartSubmitReconcile" type="text" class="form-control datepicker" placeholder="Start Date" />
+                                                <span class="input-group-text">to</span>
+                                                <input id="fsEndSubmitReconcile" type="text" class="form-control datepicker" placeholder="End Date" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Batch -->
+                                    <div class="form-group row mb-3">
+                                        <label for="fsBatch" class="col-md-4 col-form-label text-md-start">Batch</label>
+                                        <div class="col-md-8">
+                                            <input type="text" id="fsBatch" class="form-control" />
+                                        </div>
+                                    </div>
+                                    <!-- Status -->
+                                    <div class="form-group row mb-3">
+                                        <label for="fsStatus" class="col-md-4 col-form-label text-md-start">Status</label>
+                                        <div class="col-md-8">
+                                            <select id="fsStatus" class="form-control"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Footer (Buttons) -->
+                        <div class="card-footer">
+                            <div class="text-center">
+                                <button type="button" id="btReset" class="btn btn-light text-dark me-2">
+                                    Reset
+                                </button>
+                                <button type="button" id="btSearch" class="btn btn-primary">
+                                    Search
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    </br>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <!-- Card Header -->
+                <div class="card-header bg-primary text-light">
+                    <div class="caption text-white">
+                        <i class="fa fa-table"></i>
+                        <span class="caption">Search Result</span>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="card-body">
+                    <!-- Add Button -->
+                    <div>
+                        <button type="submit" class="btn btn-primary" id="formRequest"><i class="fa-solid fa-plus"></i>&nbsp;Add Reconcile</button>
+                    </div>
+                    <br />
+                    <!-- Table -->
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover table-striped table-sm" id="tblSummaryIndexReconcileInput">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">Action</th>
+                                    <th class="text-center">SONumber</th>
+                                    <th class="text-center">Company Invoice</th>
+                                    <th class="text-center">Customer Invoice</th>
+                                    <th class="text-center">Recurring Year</th>
+                                    <th class="text-center">Quarter</th>
+                                    <th class="text-center">Product Type</th>
+                                    @* <th class="text-center">BAPS Type</th> *@
+                                    <th class="text-center">Start Invoice Date</th>
+                                    <th class="text-center">End Invoice Date</th>
+                                    <th class="text-center">Submit Reconcile Date</th>
+                                    <th class="text-center">Batch</th>
+                                    <th class="text-center">Reconcile Status</th>
+                                    <th class="text-center">Created Date</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+
+                    <!-- Loading Button -->
+                    <div class="text-center mt-3">
+                        <button id="loadHeader" class="btn btn-primary d-none">Loading...</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="panelSummaryView">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <div class="caption font-white">
+                        <i class="fa fa-table"></i>
+                        <span id="captionTitle" class="caption-subject">Detail Data</span>
+                    </div>
+                </div>
+
+                <div class="card-body" style="padding: 20px;">
+
+                    @* <h5 class="fw-bold mb-3">Detail Data</h5>
+                    <hr /> *@
+
+                    <!-- ============================ -->
+                    <!-- Tenant Information Section   -->
+                    <!-- ============================ -->
+                    <h6 class="fw-bold mt-4 mb-2">Tenant Information</h6>
+                    <hr class="mt-0" />
+
+                    <div class="row">
+
+                        <!-- TABLE 1 -->
+                        <div class="col-md-4 mb-3">
+                            <table class="table table-bordered table-fixed">
+                                <tr><td class="bg-light fw-bold">SONumber</td><td id="tdSONumber">Cell Data </td></tr>
+                                <tr><td class="bg-light fw-bold">Site ID</td><td id="tdSiteID"></td></tr>
+                                <tr><td class="bg-light fw-bold">Site Name</td><td id="tdSiteName"></td></tr>
+                                <tr><td class="bg-light fw-bold">Site ID Customer</td><td id="tdSiteIDCustomer"></td></tr>
+                                <tr><td class="bg-light fw-bold">Site Name Customer</td><td id="tdSiteNameCustomer"></td></tr>
+                                <tr><td class="bg-light fw-bold">Company Asset</td><td id="tdCompanyAsset"></td></tr>
+                            </table>
+                        </div>
+
+                        <!-- TABLE 2 -->
+                        <div class="col-md-4 mb-3">
+                            <table class="table table-bordered table-fixed">
+                                <tr><td class="bg-light fw-bold">Company Invoice</td><td id="tdCompanyInvoice"></td></tr>
+                                <tr><td class="bg-light fw-bold">BAPS Type</td><td id="tdBapsType"></td></tr>
+                                <tr><td class="bg-light fw-bold">SIRO</td><td id="tdSIRO"></td></tr>
+                                <tr><td class="bg-light fw-bold">Reconcile Date</td><td id="tdReconcileDate"></td></tr>
+                                <tr><td class="bg-light fw-bold">RFI Date</td><td id="tdRFIDate"></td></tr>
+                                <tr><td class="bg-light fw-bold">BAUK Date</td><td id="tdBAUKDate"></td></tr>
+                            </table>
+                        </div>
+
+                        <!-- TABLE 3 -->
+                        <div class="col-md-4 mb-3">
+                            <table class="table table-bordered table-fixed">
+                                <tr><td class="bg-light fw-bold">FO Length (m)</td><td id="tdFOLength"></td></tr>
+                                <tr><td class="bg-light fw-bold">Region</td><td id="tdRegion"></td></tr>
+                                <tr><td class="bg-light fw-bold">Province</td><td id="tdProvince"></td></tr>
+                                <tr><td class="bg-light fw-bold">Residence</td><td id="tdResidence"></td></tr>
+                                <tr><td class="bg-light fw-bold">Address</td><td id="tdAddress"></td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- ============================ -->
+                    <!-- Invoice Information Section  -->
+                    <!-- ============================ -->
+                    <h6 class="fw-bold mt-4 mb-2">Invoice Information</h6>
+                    <hr class="mt-0" />
+
+                    <div class="row">
+
+                        <!-- TABLE 4 -->
+                        <div class="col-md-4 mb-3">
+                            <table class="table table-bordered table-fixed">
+                                <tr><td class="bg-light fw-bold">Initial PO Number</td><td id="tdInitialPONumber"></td></tr>
+                                <tr><td class="bg-light fw-bold">PO Date</td><td id="tdPODate"></td></tr>
+                                <tr><td class="bg-light fw-bold">MLA Number</td><td id="tdMLANumber"></td></tr>
+                                <tr><td class="bg-light fw-bold">MLA Date</td><td id="tdMLADate"></td></tr>
+                            </table>
+                        </div>
+
+                        <!-- TABLE 5 -->
+                        <div class="col-md-4 mb-3">
+                            <table class="table table-bordered table-fixed">
+                                <tr><td class="bg-light fw-bold">Invoice Number</td><td id="tdInvoiceNumber"></td></tr>
+                                <tr><td class="bg-light fw-bold">Invoice Date</td><td id="tdInvoiceDate"></td></tr>
+                                <tr><td class="bg-light fw-bold">End Lease Date</td><td id="tdEndLeaseDate"></td></tr>
+                                <tr><td class="bg-light fw-bold">Customer</td><td id="tdCustomer"></td></tr>
+                            </table>
+                        </div>
+
+                        <!-- TABLE 6 -->
+                        <div class="col-md-4 mb-3">
+                            <table class="table table-bordered table-fixed">
+                                <tr><td class="bg-light fw-bold">Company</td><td id="tdCompany"></td></tr>
+                                <tr><td class="bg-light fw-bold">Penalty Amount</td><td id="tdPenaltyAmount"></td></tr>
+                                <tr><td class="bg-light fw-bold">Penalty Period</td><td id="tdPenaltyPeriod"></td></tr>
+                                <tr><td class="bg-light fw-bold">Remarks</td><td id="tdRemarks"></td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+<!-- ============================ -->
+                    <!-- Additional Information-->
+                    <!-- ============================ -->
+                    <h6 class="fw-bold mt-4 mb-2">Addtitional Information</h6>
+                    <hr class="mt-0" />
+
+                    <div class="row">
+
+                        <!-- TABLE 7 -->
+                        <div class="col-md-4 mb-3">
+                            <table class="table table-bordered table-fixed">
+                                <tr><td class="bg-light fw-bold">Line OA</td><td id="tdInitialPONumber"> </td></tr>
+                                <tr><td class="bg-light fw-bold">Line OA Reff</td><td id="tdPODate"> </td></tr>
+                                <tr><td class="bg-light fw-bold">Regional Customer</td><td id="tdMLANumber"> </td></tr>
+                            </table>
+                        </div>
+
+                        <!-- TABLE 8 -->
+                        <div class="col-md-4 mb-3">
+                            <table class="table table-bordered table-fixed">
+                                <tr><td class="bg-light fw-bold">SOW</td><td id="tdInvoiceNumber"> </td></tr>
+                                <tr><td class="bg-light fw-bold">PO Reff TSEL</td><td id="tdInvoiceDate"> </td></tr>
+                            </table>
+                        </div>
+
+                        <!-- TABLE 9 -->
+                        <div class="col-md-4 mb-3">
+                            <table class="table table-bordered table-fixed">
+                                <tr><td class="bg-light fw-bold">Keterangan PLN</td><td id="tdCompany"> </td></tr>
+                                <tr><td class="bg-light fw-bold">Keterangan MBP</td><td id="tdPenaltyAmount"> </td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+<!-- ============================ -->
+                    <!-- Comercial Information        -->
+                    <!-- ============================ -->
+                    <h6 class="fw-bold mt-4 mb-2">Commercial Information</h6>
+                    <hr class="mt-0" />
+
+                    <div class="row">
+
+                        <!-- TABLE 10 -->
+                        <div class="col-md-4 mb-3">
+                            <table class="table table-bordered table-fixed">
+                                <tr><td class="bg-light fw-bold">Invoice</td><td id="tdInitialPONumber">0.00</td></tr>
+                                <tr><td class="bg-light fw-bold">Base Lease</td><td id="tdPODate">0.00</td></tr>
+                                <tr><td class="bg-light fw-bold">Additional</td><td id="tdMLANumber">0,00</td></tr>
+                            </table>
+                        </div>
+
+                        <!-- TABLE 11 -->
+                        <div class="col-md-4 mb-3">
+                            <table class="table table-bordered table-fixed">
+                                <tr><td class="bg-light fw-bold">Inflation</td><td id="tdInvoiceNumber">0.00</td></tr>
+                                <tr><td class="bg-light fw-bold">Service</td><td id="tdInvoiceDate">0.00</td></tr>
+                                <tr><td class="bg-light fw-bold">Total Prorate</td><td id="tdInvoiceDate">0,00</td></tr>
+                            </table>
+                        </div>
+
+                        <!-- TABLE 12 -->
+                        <div class="col-md-4 mb-3">
+                            <table class="table table-bordered table-fixed">
+                                <tr><td class="bg-light fw-bold">Deduction</td><td id="tdCompany">0.00</td></tr>
+                                <tr><td class="bg-light fw-bold">Penalty</td><td id="tdPenaltyAmount">0.00</td></tr>
+                                <tr><td class="bg-light fw-bold">Customer Total Prorate</td><td id="tdPenaltyAmount">0,00</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- ============================ -->
+                    <!-- Action Buttons               -->   
+                    <!-- ============================ -->
+                    <div class="text-center mt-4 mb-2">
+                        <button type="button" id="btBackDetail" class="btn btn-light">Back</button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="panelSummaryEdit">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <div class="caption font-white">
+                        <i class="fa fa-table"></i>
+                        <span id="captionTitle" class="caption-subject">Detail Data</span>
+                    </div>
+                </div>
+
+                <div class="card-body" style="padding: 20px;">
+
+                    @* <h5 class="fw-bold mb-3">Detail Data</h5>
+                    <hr /> *@
+
+                    <!-- ============================ -->
+                    <!-- Tenant Information Section   -->
+                    <!-- ============================ -->
+                    <h6 class="fw-bold mt-4 mb-2">Tenant Information</h6>
+                    <hr class="mt-0" />
+
+                    <div class="row">
+
+                        <!-- TABLE 1 -->
+                        <div class="col-md-4 mb-3">
+                            <!-- TABLE DATA (READ ONLY) -->
+                            <table class="table table-bordered mb-3 table-fixed">
+                                <tr>
+                                    <td class="bg-light fw-bold label-col">SONumber</td>
+                                    <td id="tdSONumberEdit"></td>
+                                </tr>
+                                <tr>
+                                    <td class="bg-light fw-bold label-col">Site ID</td>
+                                    <td id="tdSiteIDEdit"></td>
+                                </tr>
+                                <tr>
+                                    <td class="bg-light fw-bold label-col">Site Name</td>
+                                    <td id="tdSiteNameEdit"></td>
+                                </tr>
+                                <tr>
+                                    <td class="bg-light fw-bold label-col">Company Asset</td>
+                                    <td id="tdCompanyAssetEdit"></td>
+                                </tr>
+                                <tr>
+                                    <td class="bg-light fw-bold">BAPS Type</td>
+                                    <td id="tdBapsTypeEdit"></td>
+                                </tr>
+                            </table>
+
+                            <!-- INPUT TANPA TABLE, TETAP 2 KOLOM -->
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold">
+                                    Site ID Customer
+                                </div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="txtSiteIDCustomerEdit" placeholder="Masukkan Site ID Customer">
+                                </div>
+                            </div>
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold">
+                                    Site Name Customer
+                                </div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="txtSiteNameCustomerEdit" placeholder="Masukkan Site Name Customer">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TABLE 2 -->
+                        <div class="col-md-4 mb-3">
+                            <table class="table table-bordered table-fixed">
+                                <tr><td class="bg-light fw-bold label-col">SIRO</td><td id="tdSIROEdit"></td></tr>
+                                <tr><td class="bg-light fw-bold label-col">FO Length (m)</td><td id="tdFOLengthEdit"></td></tr>
+                                <tr><td class="bg-light fw-bold label-col">Region</td><td id="tdRegionEdit"></td></tr>
+                                <tr><td class="bg-light fw-bold label-col">RFI Date</td><td id="tdRFIDate"></td></tr>
+                                <tr><td class="bg-light fw-bold label-col">Bauk Date</td><td id="tdBaukDate"></td></tr>
+                            </table>
+                            <!-- INPUT TANPA TABLE, TETAP 2 KOLOM -->
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold">
+                                    Company Invoice
+                                </div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="txtCompanyInvoiceEdit" placeholder="Masukkan Company Invoice">
+                                </div>
+                            </div>
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold">
+                                    Reconcile Date
+                                </div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="txtReconcileDateEdit">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TABLE 3 -->
+                        <div class="col-md-4 mb-3">
+                            <table class="table table-bordered table-fixed">
+                                <tr><td class="bg-light fw-bold label-col">Province</td><td id="tdProvinceEdit"></td></tr>
+                                <tr><td class="bg-light fw-bold label-col">Residence</td><td id="tdResidenceEdit"></td></tr>
+                                <tr><td class="bg-light fw-bold label-col">Address</td><td id="tdAddressEdit"></td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- ============================ -->
+                    <!-- Invoice Information Section  -->
+                    <!-- ============================ -->
+                    <h6 class="fw-bold mt-4 mb-2">Invoice Information</h6>
+                    <hr class="mt-0" />
+                    <div class="row">
+                        <!-- TABLE 4 -->
+                        <div class="col-md-4 mb-3">
+                            <table class="table table-bordered table-fixed">
+                                <tr><td class="bg-light fw-bold label-col">Initial PO Number</td><td id="tdInitialPONumberEdit"> - </td></tr>
+                                <tr><td class="bg-light fw-bold label-col">Customer Invoice</td><td id="tdCustomerEdit"></td></tr>
+                                <tr><td class="bg-light fw-bold label-col">Customer Asset</td><td id="tdCustomerEdit"></td></tr>
+                            </table>
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold">
+                                    MLA Number
+                                </div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="txtMLANumberEdit" placeholder="Masukkan MLA Number">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TABLE 5 -->
+                        <div class="col-md-4 mb-3">
+                            <table class="table table-bordered table-fixed">
+                                <tr><td class="bg-light fw-bold label-col">Invoice Term Type</td><td id="tdInvoiceTermTypeEdit"></td></tr>
+                                <tr><td class="bg-light fw-bold label-col">Term</td><td id="tdTermEdit"></td></tr>
+                                <tr><td class="bg-light fw-bold label-col">Start Lease Date</td><td id="tdStartLeaseDateEdit"></td></tr>
+                            </table>
+                        </div>
+
+                        <!-- TABLE 6 -->
+                        <div class="col-md-4 mb-3">
+                            <table class="table table-bordered table-fixed">
+                                <tr><td class="bg-light fw-bold label-col">End Lease Date</td><td id="tdEndLeaseDateEdit"></td></tr>
+                                <tr><td class="bg-light fw-bold label-col">Start Invoice Date</td><td id="tdStartInvoiceDateEdit"></td></tr>
+                                <tr><td class="bg-light fw-bold label-col">End Invoice Date</td><td id="tdEndInvoiceDateEdit"></td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+<!-- ============================ -->
+                    <!-- Additional Information-->
+                    <!-- ============================ -->
+                    <h6 class="fw-bold mt-4 mb-2">Addtitional Information</h6>
+                    <hr class="mt-0" />
+
+                    <div class="row">
+
+                        <!-- TABLE 7 -->
+                        <div class="col-md-4 mb-3">
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold">
+                                    Line OA
+                                </div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="txtLineOAEdit" placeholder="Masukkan Line OA">
+                                </div>
+                            </div>
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold">
+                                    Line OA Reff
+                                </div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="txtLineOAReffEdit" placeholder="Masukkan Line OA Reff">
+                                </div>
+                            </div>
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold">
+                                    Regional Customer
+                                </div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="txtRegionalCustomerEdit" placeholder="Masukkan Regional Customer">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TABLE 8 -->
+                        <div class="col-md-4 mb-3">
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold">
+                                    SOW
+                                </div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="txtSOWEdit" placeholder="Masukkan SOW">
+                                </div>
+                            </div>
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold label-col">
+                                    PO Reff TSEL
+                                </div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="txtPOReffTselEdit" placeholder="Masukkan PO Reff TSEL">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TABLE 9 -->
+                        <div class="col-md-4 mb-3">
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold label-col">
+                                    Keterangan PLN
+                                </div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="txtKeteranganPLNEdit" placeholder="Masukkan Keterangan PLN">
+                                </div>
+                            </div>
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold label-col">
+                                    Keterangan BMP
+                                </div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="txtKeteranganMBPEdit" placeholder="Masukkan Keterangan MBP">
+                                </div>
+                            </div>
+                            </table>
+                        </div>
+                    </div>
+
+<!-- ============================ -->
+                    <!-- Comercial Information        -->
+                    <!-- ============================ -->
+                    <h6 class="fw-bold mt-4 mb-2">Commercial Information</h6>
+                    <hr class="mt-0" />
+
+                    <div class="row">
+
+                        <!-- TABLE 10 -->
+                        <div class="col-md-4 mb-3">
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold label-col">
+                                    Invoice
+                                </div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="tdAmountInvoice" placeholder="0.00">
+                                </div>
+                            </div>
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold label-col">
+                                    Base Lease
+                                </div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="tdAmountBaseLease" placeholder="0.00">
+                                </div>
+                            </div>
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold label-col">
+                                    Additional
+                                </div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="tdAmountAdditional" placeholder="0.00">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TABLE 11 -->
+                        <div class="col-md-4 mb-3">
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold label-col">
+                                    Inflation
+                                </div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="tdAmountInflation" placeholder="0.00">
+                                </div>
+                            </div>
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold label-col">
+                                    Service
+                                </div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="tdAmountService" placeholder="0.00">
+                                </div>
+                            </div>
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold label-col">
+                                    Total Prorate
+                                </div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="tdAmountTotalProrate" placeholder="0.00">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TABLE 12 -->
+                        <div class="col-md-4 mb-3">
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold label-col">
+                                    Deduction
+                                </div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="tdAmountDeduction" placeholder="0.00">
+                                </div>
+                            </div>
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold label-col">
+                                    Penalty
+                                </div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="tdAmountPenalty" placeholder="0.00">
+                                </div>
+                            </div>
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold label-col">
+                                    Customer Total Prorate
+                                </div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="tdAmountCustomTotalProrate" placeholder="0.00">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============================ -->
+                    <!-- Action Buttons               -->
+                    <!-- ============================ -->
+                    <div class="text-center mt-4 mb-2">
+                        <button type="button" id="btBackEdit" class="btn btn-light">Back</button>
+                        <button type="button" id="btnSaveEdit" class="btn btn-primary">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="mdlLog" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fa fa-history"></i> Log History (<span id="modalSONumber"></span>)</h5>
+            </div>
+            <div class="modal-body">
+                <table id="tblSummaryLogGrid" class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th>Update Date</th>
+                            <th>Update By</th>
+                            <th>Remarks</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div class="modal-footer justify-content-start">
+                <button type="button" id="btBackLog" class="btn btn-light" data-dismiss="modal">Back</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="@Url.Content("~/js/RevenueAssurance/RecurringBAPS/ReconcileInputTsel/Index.js")" asp-append-version="true"></script>
+}

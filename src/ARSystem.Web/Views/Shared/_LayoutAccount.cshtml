@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - AR System</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700" />
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+	<link href="@Url.Content("~/assets/css/account.css")" rel="stylesheet" type="text/css" />
+	<link rel="shortcut icon" href="@Url.Content("~/assets/media/logos/favicon.png")">
+	<style>
+		body {
+			background-image: linear-gradient(to left, rgba(60, 100, 150, 0.6), rgba(20, 40, 80, 0.8)), url('@Url.Content("~/assets/media/auth/background.jpg")');
+			background-size: 100% 100%; 
+			background-repeat: no-repeat;
+			background-position: center center;
+			min-height: 100vh;
+			overflow-x: hidden;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			line-height: 1.6;
+		
+			position: relative;
+			width: 100%;
+			height: 100vh;
+			overflow: auto;
+		}
+
+		.zoom-wrapper {
+			/* zoom: 90%; */
+			/* transform: scale(0.8);
+			transform-origin: top left;
+			width: 125%; */
+			position: absolute;
+			top: 0;
+			left: 0;
+			transform: scale(0.9);
+			transform-origin: top left;
+			width: 111%;
+		}
+	</style>
+</head>
+<body>
+	
+	<div class="login-container zoom-wrapper">
+		<div class="left-side">
+			<div class="background-text">
+				<h1>TBIG ARSystem</h1>
+				<a>Track, manage, and collect receivables efficiently — all from a single, powerful platform.</a>
+				<div class="company-info">
+					<div class="info-column">
+						<div class="info-header">
+							<i class="fas fa-map-marker-alt"></i>
+							<strong>Our Office</strong>
+						</div>
+						<p>
+							Tower Bersama Group<br>
+							The Convergence Indonesia 11th Floor<br>
+							Kawasan Rasuna Epicentrum<br>
+							Jl. H.R Rasuna Said, Jakarta Selatan 12940
+						</p>
+					</div>
+					<div class="info-column">
+						<div class="info-header">
+							<i class="fas fa-phone-alt"></i>
+							<strong>Contact Us</strong>
+						</div>
+						<p>
+							<strong>Phone:</strong> +62 21 2924 8900<br>
+							<strong>Fax:</strong> +62 21 2157 2015<br>
+							<strong>Email:</strong> corp.secretary@tower-bersama.com
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="right-side">
+			<div class="login-wrapper">
+				<div class="login-form">
+					<img src="@Url.Content("~/assets/media/logos/logo white full.png")" alt="AR System Logo" class="logo">
+					@RenderBody()
+					<div class="footer-logo">
+						PT. Tower Bersama Infrastructure
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+	<script>
+		document.querySelectorAll('.toggle-password').forEach(function (icon) {
+			icon.addEventListener('click', function () {
+				const input = icon.closest('.password-wrapper').querySelector('input');
+				if (!input) return;
+
+				const isPassword = input.type === 'password';
+				input.type = isPassword ? 'text' : 'password';
+
+				icon.classList.toggle('fa-eye');
+				icon.classList.toggle('fa-eye-slash');
+			});
+		});
+	</script>
+	@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,42 @@
+﻿<!--begin::Header-->
+<div id="kt_header" class="header">
+    <div class="container-fluid d-flex align-items-center flex-wrap justify-content-between" id="kt_header_container">
+        <!--begin::Page title-->
+        <div class="page-title d-flex flex-column align-items-start justify-content-center flex-wrap me-2 pb-5 pb-lg-0 pt-7 pt-lg-0">
+            <h1 class="d-flex flex-column text-gray-900 fw-bold my-0 fs-1">
+                @(ViewData["PageTitle"] ?? "Dashboard")
+                <small class="text-muted fs-6 fw-semibold ms-1 pt-1">Welcome!</small>
+            </h1>
+        </div>
+        <!--end::Page title-->
+        <!--begin::Topbar-->
+        <div class="d-flex align-items-center flex-shrink-0">
+            <!-- Search (can be componentized if needed) -->
+            <div id="kt_header_search" class="header-search d-flex align-items-center w-lg-250px">
+                <form class="d-none align-items-center d-lg-flex w-100 position-relative" autocomplete="off">
+                    <i class="ki-duotone ki-magnifier fs-2 text-gray-700 position-absolute top-50 translate-middle-y ms-4">
+                        <span class="path1"></span><span class="path2"></span>
+                    </i>
+                    <input type="text" class="form-control bg-transparent ps-13 fs-7 h-40px" placeholder="Quick Search" />
+                </form>
+            </div>
+
+            <!-- Notifications -->
+            <div class="btn btn-icon btn-color-gray-700 btn-active-color-primary btn-outline w-40px h-40px ms-3 ms-lg-4" id="kt_activities_toggle">
+                <i class="ki-duotone ki-notification-bing fs-1"><span class="path1"></span><span class="path2"></span></i>
+            </div>
+
+            <!-- Theme Toggle -->
+            <div class="d-flex align-items-center ms-3 ms-lg-4">
+                <a href="#" class="btn btn-icon btn-color-gray-700 btn-active-color-primary btn-outline w-40px h-40px"
+                   data-kt-menu-trigger="{default:'click', lg: 'hover'}"
+                   data-kt-menu-placement="bottom-end">
+                    <i class="ki-duotone ki-night-day theme-light-show fs-1"></i>
+                    <i class="ki-duotone ki-moon theme-dark-show fs-1"></i>
+                </a>
+            </div>
+        </div>
+        <!--end::Topbar-->
+    </div>
+</div>
+<!--end::Header-->

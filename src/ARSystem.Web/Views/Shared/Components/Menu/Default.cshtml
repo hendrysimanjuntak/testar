@@ -1,0 +1,17 @@
+﻿@using SecureAccessServiceReference
+@model IEnumerable<vwUserMenuNew> // Menerima item level teratas
+
+@{
+    var allMenuItems = ViewBag.AllMenuItems as List<vwUserMenuNew>;
+    var currentPath = ViewBag.CurrentPath as string;
+}
+
+<div class="menu menu-column menu-rounded menu-sub-indention fw-semibold" id="#kt_aside_menu" data-kt-menu="true">
+    @* Panggil Partial View Rekursif *@
+    @await Html.PartialAsync("_RecursiveMenuItems", new
+        {
+            MenuItems = Model,
+            AllMenuItems = allMenuItems,
+            CurrentPath = currentPath
+        })
+</div>

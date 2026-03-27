@@ -1,0 +1,792 @@
+﻿@* <input type="hidden" id="hdnProductID" />
+<input type="hidden" id="hdnCustomerID" /> *@
+<section id="tenant-information-section">
+    <div class="card">
+        <div class="card-header sneat-card-header">
+            <h5 class="card-title mb-0">
+                <i class="bx bx-info-circle me-2 text-primary"></i>
+                Tenant Information
+            </h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered" style="width:100%">
+                <tbody>
+                    <tr>
+                        <th width="15%" class="th-light-grey">SO Number</th>
+                        <td width="35%" id="detailSONumber"></td>
+                        <th width="15%" class="th-light-grey">Company Name</th>
+                        <td width="35%" id="detailCompanyName"></td>
+                    </tr>
+                    <tr>
+                        @* <th width="15%" class="th-light-grey">Company ID</th>
+                        <td width="35%" id="detailCompanyID"></td> *@
+                        <th width="15%" class="th-light-grey">Customer ID</th>
+                        <td width="35%" id="detailCustomerID"></td>
+                        <th width="15%" class="th-light-grey">Product</th>
+                        <td width="35%" id="detailProduct"></td>
+                    </tr>
+                    <tr>
+                        <th width="15%" class="th-light-grey">Site ID TBG</th>
+                        <td width="35%" id="detailSiteIDTBG"></td>
+                        <th width="15%" class="th-light-grey">Site Name</th>
+                        <td width="35%" id="detailSiteName"></td>
+                    </tr>
+                    <tr>
+                        <th width="15%" class="th-light-grey">STIP Category</th>
+                        <td width="35%" id="detailSTIPCategory"></td>
+                        <th width="15%" class="th-light-grey">FO Length</th>
+                        <td width="35%" id="detailFOLength"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="col-md-3">
+                <button type="button" id="btnViewDetailTenant" class="btn btn-primary btn-sm">
+                    <i class="bx bx-show me-1"></i> View Tenant Detail
+                </button>
+
+            </div>
+            <!-- Modal View Tenant Detail -->
+            <div class="modal fade" id="modalTenantDetail" tabindex="-1" role="dialog" aria-labelledby="tenantDetailLabel" aria-hidden="true">
+                <div class="modal-dialog" role="contentinfo" style="max-width: 80%;">
+                    <div class="modal-content">
+                        <div class="card-header sneat-card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="bx bx-detail me-2 text-primary"></i>
+                                Detail Data
+                            </h5>
+                        </div>
+
+                        <div class="modal-body">
+                            <header class="card-header">
+                                <div class="caption">
+                                    <span class="caption-subject">Tenant Information</span>
+                                </div>
+                            </header>
+                            <div class="card-body">
+                                <table class="table table-bordered" style="width:100%">
+                                    <tbody>
+                                        <tr>
+                                            <th width="15%" class="th-light-grey">SO Number</th>
+                                            <td width="35%" id="detailSONumberForm"></td>
+                                            <th width="15%" class="th-light-grey">Site ID TBG</th>
+                                            <td width="35%" id="detailSiteIDTBGForm"></td>
+                                        </tr>
+                                        <tr>
+                                            <th width="15%" class="th-light-grey">Company Name</th>
+                                            <td width="35%" id="detailCompanyNameForm"></td>
+                                            <th width="15%" class="th-light-grey">Site Name</th>
+                                            <td width="35%" id="detailSiteNameForm"></td>
+                                        </tr>
+                                        <tr>
+                                            <th width="15%" class="th-light-grey">Customer ID</th>
+                                            <td width="35%" id="detailCustomerIDForm"></td>
+                                            <th width="15%" class="th-light-grey">STIP Category</th>
+                                            <td width="35%" id="detailSTIPCategoryForm"></td>
+                                        </tr>
+                                        <tr>
+                                            <th width="15%" class="th-light-grey">Product</th>
+                                            <td width="35%" id="detailProductForm"></td>
+                                            <th width="15%" class="th-light-grey">PO Number</th>
+                                            <td width="35%" id="detailPONumberForm"></td>
+                                        </tr>
+                                        <tr>
+                                            <th width="15%" class="th-light-grey">BAUK Number</th>
+                                            <td width="35%" id="detailBAUKNumberForm"></td>
+                                            <th width="15%" class="th-light-grey">BAUK Date</th>
+                                            <td width="35%" id="detailBAUKDateForm"></td>
+                                        </tr>
+                                        <tr>
+                                            <th width="15%" class="th-light-grey">MLA Number</th>
+                                            <td width="35%" id="detailMLANumberForm"></td>
+                                            <th width="15%" class="th-light-grey">MLA Date</th>
+                                            <td width="35%" id="detailMLADateForm"></td>
+                                        </tr>
+                                        <tr>
+                                            <th width="15%" class="th-light-grey">Initial PO Amount</th>
+                                            <td width="35%" id="detailInitialPOAmountForm"></td>
+                                            <th width="15%" class="th-light-grey">Total PO Amount</th>
+                                            <td width="35%" id="detailTotalPOAmountForm"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <header class="card-header">
+                                        <div class="caption">
+                                            <span class="caption-subject">BAUK Document</span>
+                                        </div>
+                                    </header>
+                                    <div class="card-body" style="overflow-x:auto; height:400px;">
+                                        <div style="min-width:0;">
+                                            <table class="table table-bordered table-sm" style="table-layout:fixed; width:100%;">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="width:30%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" class="th-light-grey">Document</th>
+                                                        <th style="width:50%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" class="th-light-grey">Document Name</th>
+                                                        <th style="width:20%;" class="text-center th-light-grey">Download</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="baukDocumentTableBody">
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <header class="card-header">
+                                        <div class="caption">
+                                            <span class="caption-subject">Aditional Support</span>
+                                        </div>
+                                    </header>
+                                    <div class="card-body" style="overflow-x:auto; overflow-y:auto; height:400px;">
+                                        <table class="table table-bordered table-sm" style="table-layout:fixed; width:100%;">
+                                            <thead>
+                                                <tr>
+                                                    <th style="width:30%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" class="th-light-grey">Document</th>
+                                                    <th style="width:50%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" class="th-light-grey">Document Name</th>
+                                                    <th style="width:20%;" class="text-center th-light-grey">Download</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="additionalSupportTableBody">
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="modal-footer d-flex justify-content-center">
+                            <button type="button" class="btn btn-outline-secondary" id="btnBackTenantDetail" data-bs-dismiss="modal">
+                                <i class="bx bx-arrow-back me-1"></i>Back
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<form id="formBAPSAndInvoice" enctype="multipart/form-data" data-parsley-validate>
+    <section id="BAPS-information-section">
+        <div class="card">
+            <div class="card-header sneat-card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bx bx-edit me-2 text-primary"></i>
+                    BAPS Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="form-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <!-- BAPS Type -->
+                            <div class="form-group row mb-3">
+                                <label for="ddlDetailBAPSTypeForm" class="col-md-4 col-form-label text-md-start">BAPS Type</label>
+                                <div class="col-md-8">
+                                    <select id="ddlDetailBAPSTypeForm" class="form-control" required
+                                            data-parsley-required-message="Please select BAPS Type">
+                                        <option value="">Select BAPS Type</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Site ID Customer -->
+                            <div class="form-group row mb-3">
+                                <label for="tbDetailSiteIDCustomerForm" class="col-md-4 col-form-label text-md-start">Site ID Customer <span class="text-danger">*</span></label>
+                                <div class="col-md-8">
+                                    <input type="text" id="tbDetailSiteIDCustomerForm" class="form-control" required
+                                           data-parsley-required-message="Site ID Customer is required" />
+                                </div>
+                            </div>
+
+                            <!-- Power Type -->
+                            <div class="form-group row mb-3 groupTypePower">
+                                <label for="ddlDetailPowerTypeForm" class="col-md-4 col-form-label text-md-start">
+                                    Power Type <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <select id="ddlDetailPowerTypeForm" class="form-control" required
+                                            data-parsley-required-message="Please select Power Type">
+                                        <option value="">Select Power Type</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Start Lease Date -->
+                            <div class="form-group row mb-3">
+                                <label for="dpDetailStartLeaseDateForm" class="col-md-4 col-form-label text-md-start">Start Lease Date <span class="text-danger">*</span></label>
+                                <div class="col-md-4">
+                                    <div class="input-group">
+                                        <input type="text" id="dpDetailStartLeaseDateForm" class="form-control datepicker" required
+                                               data-parsley-required-message="Start Lease Date is required" />
+                                        <span class="input-group-text">
+                                            <i class="bx bx-calendar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <input type="number"
+                                                   id="dpDetailTermForm"
+                                                   class="form-control"
+                                                   min="0"
+                                                   max="10"
+                                                   value="0">
+                                        </div>
+
+                                        <div class="col-md-6 d-flex align-items-center">
+                                            <label for="dpDetailStartLeaseDateForm" class="mb-0">Year</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+@* 
+                            <div class="form-group row mb-3">
+                                <div class="col-md-8">
+                                    <input type="number" id="dpDetailTermForm" class="form-control" required min="0" max="10" data-parsley-type="integer" data-parsley-range="[2000,2100]" data-parsley-required-message="Please enter a valid year">
+                                </div>
+                            </div> *@
+
+                            <!-- Start Free Rent -->
+                            <div class="form-group row mb-3">
+                                <label for="dpDetailStartFreeRentForm" class="col-md-4 col-form-label text-md-start">Start Free Rent</label>
+                                <div class="col-md-8">
+                                    <div class="input-group">
+                                        <input type="text" id="dpDetailStartFreeRentForm" class="form-control datepicker" />
+                                        <span class="input-group-text">
+                                            <i class="bx bx-calendar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- BAPS Date -->
+                            <div class="form-group row mb-3">
+                                <label for="dpDetailBAPSDateForm" class="col-md-4 col-form-label text-md-start">BAPS Date <span class="text-danger">*</span></label>
+                                <div class="col-md-8">
+                                    <div class="input-group">
+                                        <input type="text" id="dpDetailBAPSDateForm" class="form-control datepicker" required
+                                               data-parsley-required-message="BAPS Date is required" />
+                                        <span class="input-group-text">
+                                            <i class="bx bx-calendar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Document BAPS -->
+                            <div class="row mb-3">
+                                <label for="fiDetailUploadDocument" class="col-md-4 col-form-label text-md-start">
+                                    Document BAPS <span class="text-danger">*</span>
+                                </label>
+
+                                <div class="col-md-8">
+
+                                    <!-- WRAPPER INPUT FILE -->
+                                    <div id="uploadInputWrapper">
+                                        <div class="custom-file">
+                                            <input type="file" class="form-control" id="fiDetailUploadDocument"
+                                                   name="fiDetailUploadDocument" required
+                                                   data-parsley-required-message="BAPS Document must be uploaded"
+                                                   style="direction: rtl; text-align: center;">
+                                        </div>
+
+                                        <small class="form-text text-muted">
+                                            Allowed file type: <strong>PDF</strong> (max. <strong>10 MB</strong>)
+                                        </small>
+                                    </div>
+
+                                    <!-- WRAPPER BUTTONS -->
+                                    <div id="fileActionWrapper" class="d-none">
+                                        <button id="btnDownloadFile" type="button" class="btn btn-primary btn-xs me-2 custom-btn-xs">Download</button>
+                                        <button id="btnRemoveFile" type="button" class="btn btn-danger btn-xs custom-btn-xs">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Remark -->
+                            <div class="form-group row mb-3">
+                                <label for="tbDetailRemarkForm" class="col-md-4 col-form-label text-md-start">Remark</label>
+                                <div class="col-md-8">
+                                    <input type="text" id="tbDetailRemarkForm" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <!-- SIRO -->
+                            <div class="form-group row mb-3">
+                                <label for="ddlDetailSIROForm" class="col-md-4 col-form-label text-md-start">SIRO <span class="text-danger">*</span></label>
+                                <div class="col-md-8">
+                                    <select id="ddlDetailSIROForm" class="form-control" required
+                                            data-parsley-required-message="Please select SIRO">
+                                        <option value="">Select SIRO</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Site Name Customer -->
+                            <div class="form-group row mb-3">
+                                <label for="tbDetailSiteNameCustomerForm" class="col-md-4 col-form-label text-md-start">Site Name Customer <span class="text-danger">*</span></label>
+                                <div class="col-md-8">
+                                    <input type="text" id="tbDetailSiteNameCustomerForm" class="form-control" required
+                                           data-parsley-required-message="Site Name Customer is required" />
+                                </div>
+                            </div>
+
+                            <!-- End Lease Date -->
+                            <div class="form-group row mb-3">
+                                <label for="dpDetailEndLeaseDateForm" class="col-md-4 col-form-label text-md-start">End Lease Date <span class="text-danger">*</span></label>
+                                <div class="col-md-8">
+                                    <div class="input-group">
+                                        <input type="text" id="dpDetailEndLeaseDateForm" class="form-control datepicker" required
+                                               data-parsley-required-message="End Lease Date is required" />
+                                        <span class="input-group-text">
+                                            <i class="fa fa-calendar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- End Free Rent -->
+                            <div class="form-group row mb-3">
+                                <label for="dpDetailEndFreeRentForm" class="col-md-4 col-form-label text-md-start">End Free Rent</label>
+                                <div class="col-md-8">
+                                    <div class="input-group">
+                                        <input type="text" id="dpDetailEndFreeRentForm" class="form-control datepicker" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- BAPS No -->
+                            <div class="form-group row mb-3">
+                                <label for="tbDetailBAPSNoForm" class="col-md-4 col-form-label text-md-start">BAPS No <span class="text-danger">*</span></label>
+                                <div class="col-md-8">
+                                    <input type="text" id="tbDetailBAPSNoForm" class="form-control" required
+                                           data-parsley-required-message="BAPS No is required" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="firs-invoice-section">
+        <div class="card">
+            <div class="card-header sneat-card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bx bx-receipt me-2 text-primary"></i>
+                    First Invoice
+                </h5>
+            </div>
+            <div class="card-body" style="overflow:visible;">
+                <div class="form-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <!-- Invoice Term Type -->
+                            <div class="form-group row mb-3">
+                                <label for="ddlDetailInvoiceTermTypeForm" class="col-md-4 col-form-label text-md-start">
+                                    Invoice Term Type <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <select id="ddlDetailInvoiceTermTypeForm" class="form-control" required
+                                            data-parsley-required-message="Invoice Term Type is required">
+                                        <option value="">Select Invoice Term Type</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Company Invoice -->
+                            <div class="form-group row mb-3">
+                                <label for="ddlDetailCompanyInvoiceForm" class="col-md-4 col-form-label text-md-start">
+                                    Company Invoice <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <select id="ddlDetailCompanyInvoiceForm" class="form-control" required
+                                            data-parsley-required-message="Company Invoice is required">
+                                        <option value="">Select Company Invoice</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Start First Invoice -->
+                            <div class="form-group row mb-3">
+                                <label for="dpDetailStartFirstInvoiceForm" class="col-md-4 col-form-label text-md-start">
+                                    First Invoice Start Date <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <div class="input-group">
+                                        <input type="text" id="dpDetailStartFirstInvoiceForm" class="form-control datepicker" required
+                                               data-parsley-required-message="First Invoice Start Date is required" />
+                                        <span class="input-group-text"><i class="bx bx-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Request Number Basic -->
+                            <div class="form-group row mb-3">
+                                <label for="tbDetailRequestNumberBasicForm" class="col-md-4 col-form-label text-md-start">
+                                    Request Number Basic <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <input type="text" id="tbDetailRequestNumberBasicForm" class="form-control" required
+                                           data-parsley-required-message="Request Number Basic is required" />
+                                </div>
+                            </div>
+
+                            <!-- OA Sign Date -->
+                            <div class="form-group row mb-3 groupTypeTSEL">
+                                <label for="dpDetailOASignDateForm" class="col-md-4 col-form-label text-md-start">OA Sign Date<span class="text-danger">*</span></label>
+                                <div class="col-md-8">
+                                    <div class="input-group">
+                                        <input type="text" id="dpDetailOASignDateForm" class="form-control datepicker" required
+                                               data-parsley-required-message="OA Sign Date is required" />
+                                        <span class="input-group-text">
+                                            <i class="bx bx-calendar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Base Lease Currency -->
+                            <div class="form-group row mb-3">
+                                <label for="ddlDetailBaseLeaseCurrencyForm" class="col-md-4 col-form-label text-md-start">
+                                    Base Lease Currency
+                                </label>
+                                <div class="col-md-8">
+                                    <select id="ddlDetailBaseLeaseCurrencyForm" class="form-control" required
+                                            data-parsley-required-message="Base Lease Currency is required">
+                                        <option value="">Select Base Lease Currency</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Base Lease FO Currency -->
+                            <div class="form-group row mb-3 groupTypeFO">
+                                <label for="ddlDetailBaseLeaseFOCurrencyForm" class="col-md-4 col-form-label text-md-start">
+                                    Base Lease FO Currency
+                                </label>
+                                <div class="col-md-8">
+                                    <select id="ddlDetailBaseLeaseFOCurrencyForm" class="form-control" required
+                                            data-parsley-required-message="Base Lease FO Currency is required">
+                                        <option value="">Select Base Lease FO Currency</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Service Currency -->
+                            <div class="form-group row mb-3">
+                                <label for="ddlDetailServiceCurrencyForm" class="col-md-4 col-form-label text-md-start">
+                                    Service Currency
+                                </label>
+                                <div class="col-md-8">
+                                    <select id="ddlDetailServiceCurrencyForm" class="form-control" required
+                                            data-parsley-required-message="Service Currency is required">
+                                        <option value="">Select Service Currency</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Installation Fee -->
+                            <div class="form-group row mb-3 align-items-center groupTypeSTIP10">
+                                <label class="control-label col-md-4">Installation Fee</label>
+
+                                <div class="col-md-8">
+                                    <label class="switch-swap">
+                                        <input type="checkbox" id="cbDetailInstallationFeeForm">
+                                        <div class="swap-track">
+                                            <div class="swap-bg"></div>
+                                            <span class="swap-option no">No</span>
+                                            <span class="swap-option yes">Yes</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Installation Amount -->
+                            <div class="form-group row mb-3 groupTypeSTIP10 InstallationAmount">
+                                <label for="tbDetailInstallationAmountForm" class="col-md-4 col-form-label text-md-start">
+                                    Installation Amount
+                                </label>
+                                <div class="col-md-8">
+                                    <input type="text" id="tbDetailInstallationAmountForm" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <!-- Prorate Formulation -->
+                            <div class="form-group row mb-3 align-items-center groupTypeSTIP10">
+                                <label class="control-label col-md-4">Prorate Formulation</label>
+
+                                <div class="col-md-8">
+                                    <label class="switch-swap">
+                                        <input type="checkbox" id="cbDetailProrateFormulationForm">
+                                        <div class="swap-track">
+                                            <div class="swap-bg"></div>
+                                            <span class="swap-option no">No</span>
+                                            <span class="swap-option yes">Yes</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Customer Invoice -->
+                            <div class="form-group row mb-3">
+                                <label for="ddlDetailCustomerInvoiceForm" class="col-md-4 col-form-label text-md-start">
+                                    Customer Invoice <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <select id="ddlDetailCustomerInvoiceForm" class="form-control" required
+                                            data-parsley-required-message="Customer Invoice is required">
+                                        <option value="">Select Customer Invoice</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- End First Invoice -->
+                            <div class="form-group row mb-3">
+                                <label for="dpDetailEndFirstInvoiceForm" class="col-md-4 col-form-label text-md-start">
+                                    First Invoice End Date <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <div class="input-group">
+                                        <input type="text" id="dpDetailEndFirstInvoiceForm" class="form-control datepicker" required
+                                               data-parsley-required-message="First Invoice End Date is required" />
+                                        <span class="input-group-text"><i class="bx bx-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Request Number OM -->
+                            <div class="form-group row mb-3">
+                                <label for="tbDetailRequestNumberOMForm" class="col-md-4 col-form-label text-md-start">
+                                    Request Number OM <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <input type="text" id="tbDetailRequestNumberOMForm" class="form-control" required
+                                           data-parsley-required-message="Request Number OM is required" />
+                                </div>
+                            </div>
+
+                            <!-- OA Number -->
+                            <div class="form-group row mb-3 groupTypeTSEL">
+                                <label for="tbDetailOANumberForm" class="col-md-4 col-form-label text-md-start">
+                                    OA Number <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <input type="text" id="tbDetailOANumberForm" class="form-control" required
+                                           data-parsley-required-message="OA Number is required" />
+                                </div>
+                            </div>
+
+                            <!-- Base Lease Price -->
+                            <div class="form-group row mb-3">
+                                <label for="tbDetailBaseLeasePriceForm" class="col-md-4 col-form-label text-md-start">
+                                    Base Lease Price <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <input type="text" id="tbDetailBaseLeasePriceForm" class="form-control" required
+                                           data-parsley-required-message="Base Lease Price is required" />
+                                </div>
+                            </div>
+
+                            <!-- Base Lease Price FO -->
+                            <div class="form-group row mb-3 groupTypeFO">
+                                <label for="tbDetailBaseLeasePriceFOForm" class="col-md-4 col-form-label text-md-start">
+                                    Base Lease Price FO <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <input type="text" id="tbDetailBaseLeasePriceFOForm" class="form-control" required
+                                           data-parsley-required-message="Base Lease Price FO is required" />
+                                </div>
+                            </div>
+
+                            <!-- Service Price -->
+                            <div class="form-group row mb-3">
+                                <label for="tbDetailServicePriceForm" class="col-md-4 col-form-label text-md-start">
+                                    Service Price <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <input type="text" id="tbDetailServicePriceForm" class="form-control" required
+                                           data-parsley-required-message="Service Price is required" />
+                                </div>
+                            </div>
+
+                            <!-- Distance Commercial -->
+                            <div class="form-group row mb-3 groupTypeFO">
+                                <label for="tbDistanceCommercialForm" class="col-md-4 col-form-label text-md-start fw-bold">
+                                    Distance Commercial (m) <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <div class="input-group">
+                                        <input id="tbDistanceCommercialForm" class="form-control" disabled required
+                                               data-parsley-required-message="Distance Commercial is required" type="text" />
+                                        <button type="button" id="btnEditDistanceCommercial" class="btn btn-primary"
+                                                style="border-top-right-radius: 0.8rem; border-bottom-right-radius: 0.8rem;">
+                                            <i class="bx bx-edit"></i>
+                                        </button>
+                                        <button type="button" id="btnRefreshDistanceCommercial" class="btn btn-outline-secondary">
+                                            <i class="bx bx-refresh"></i>
+                                        </button>
+                                        <button type="button" id="btnSaveDistanceCommercial" class="btn btn-primary">
+                                            <i class="bx bx-save"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Total Amount -->
+                            <div class="form-group row mb-3">
+                                <label for="tbDetailTotalAmountForm" class="col-md-4 col-form-label text-md-start">
+                                    Total Amount <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <input type="text" id="tbDetailTotalAmountForm" class="form-control money" required disabled
+                                           data-parsley-required-message="Total Amount is required" />
+                                </div>
+                            </div>
+
+                            <!-- Custom Total Amount -->
+                            <div class="form-group row mb-3">
+                                <label for="tbCustomTotalAmountForm" class="col-md-4 col-form-label text-md-start fw-bold">
+                                    Custom Total Amount <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <div class="input-group">
+                                        <input id="tbCustomTotalAmountForm" class="form-control" disabled required
+                                               data-parsley-required-message="Custom Total Amount is required" type="text" />
+                                        <button type="button" id="btnEditCustomTotalAmount" class="btn btn-primary"
+                                                style="border-top-right-radius: 0.8rem; border-bottom-right-radius: 0.8rem;">
+                                            <i class="bx bx-edit"></i>
+                                        </button>
+                                        <button type="button" id="btnRefreshCustomTotalAmount" class="btn btn-outline-secondary">
+                                            <i class="bx bx-refresh"></i>
+                                        </button>
+                                        <button type="button" id="btnSaveCustomTotalAmount" class="btn btn-primary">
+                                            <i class="bx bx-save"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row mb-3 groupTypeXL">
+                            <div class="col-md-8 d-flex align-items-center">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="cbDetailSplitBillForm" />
+                                    <label class="form-check-label" for="cbDetailSplitBillForm">
+                                        Split Bill
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="detailSplitBill" style="display:none; overflow:hidden; width:100%; clear:both;">
+                            <div class="row w-100">
+                                <div class="col-md-6">
+                                    <!-- Kolom kiri -->
+                                    <div class="caption mb-4" style="border-bottom:2px solid #e0e0e0; padding-bottom:8px;">
+                                        <i class="bx bx-edit"></i>
+                                        <span class="caption-subject">First Bill</span>
+                                    </div>
+
+                                    <div class="form-group row mb-3">
+                                        <label for="dpDetailStartDateFirstSplitForm" class="col-md-4 col-form-label text-md-start">Start Date<span class="text-danger">*</span></label>
+                                        <div class="col-md-8">
+                                            <div class="input-group">
+                                                <input type="text" id="dpDetailStartDateFirstSplitForm" class="form-control datepicker"
+                                                       disabled required
+                                                       data-parsley-required-message="Start Date is required" />
+                                                <span class="input-group-text">
+                                                    <i class="bx bx-calendar"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row mb-3">
+                                        <label for="dpDetailEndDateFirstSplitForm" class="col-md-4 col-form-label text-md-start">End Date<span class="text-danger">*</span></label>
+                                        <div class="col-md-8">
+                                            <div class="input-group">
+                                                <input type="text" id="dpDetailEndDateFirstSplitForm" class="form-control datepicker" required
+                                                       data-parsley-required-message="End Date is required" />
+                                                <span class="input-group-text">
+                                                    <i class="fa fa-calendar"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row mb-3">
+                                        <label for="tbDetailInvoiceAmountFirstSplitForm" class="col-md-4 col-form-label text-md-start">Invoice Amount</label>
+                                        <div class="col-md-8">
+                                            <input type="text" id="tbDetailInvoiceAmountFirstSplitForm" class="form-control" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <!-- Kolom kanan -->
+                                    <div class="caption mb-4" style="border-bottom:2px solid #e0e0e0; padding-bottom:8px;">
+                                        <i class="bx bx-edit"></i>
+                                        <span class="caption-subject">Last Bill</span>
+                                    </div>
+                                    <div class="form-group row mb-3">
+                                        <label for="dpDetailStartDateLastSplitForm" class="col-md-4 col-form-label text-md-start">Start Date<span class="text-danger">*</span></label>
+                                        <div class="col-md-8">
+                                            <div class="input-group">
+                                                <input type="text" id="dpDetailStartDateLastSplitForm" class="form-control datepicker" disabled required
+                                                       data-parsley-required-message="Start Date is required" />
+                                                <span class="input-group-text">
+                                                    <i class="fa fa-calendar"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row mb-3">
+                                        <label for="dpDetailEndDateLastSplitForm" class="col-md-4 col-form-label text-md-start">End Date<span class="text-danger">*</span></label>
+                                        <div class="col-md-8">
+                                            <div class="input-group">
+                                                <input type="text" id="dpDetailEndDateLastSplitForm" class="form-control datepicker" disabled required
+                                                       data-parsley-required-message="End Date is required" />
+                                                <span class="input-group-text">
+                                                    <i class="fa fa-calendar"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row mb-3">
+                                        <label for="tbDetailInvoiceAmountLastSplitForm" class="col-md-4 col-form-label text-md-start">Invoice Amount</label>
+                                        <div class="col-md-8">
+                                            <input type="text" id="tbDetailInvoiceAmountLastSplitForm" class="form-control" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-footer">
+                            <div class="form-actions text-center">
+                                <button type="button" class="btn btn-outline-secondary btnPrev">
+                                    <i class="bx bx-arrow-back me-1"></i>Back
+                                </button>
+                                <button type="button" id="btnNext2" class="btn btn-primary">
+                                    <i class="bx bx-right-arrow-alt me-1"></i>Next
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</form>
+
+

@@ -1,0 +1,397 @@
+@{
+    ViewBag.Title = "Reconcile OTC TSEL";
+    ViewBag.Subtitle = "Please fill the necessary informtion to search data";
+    Layout = "_Layout";
+}
+
+<style>
+    .form-control[disabled], .form-control[readonly] {
+        background-color: var(--bg-light) !important;
+        opacity: 1;
+    }
+
+    .btnExcel {
+        background-color: #DFFDE0 !important;
+        color: #4CAF50 !important;
+        border: none !important;
+    }
+
+    .btnColumn {
+        background-color: #EBEDF2 !important;
+        color: #666666 !important;
+        border: none !important;
+    }
+
+    #tblSummary th, #tblSummary td,
+    #tblSummaryDetail th, #tblSummaryDetail th {
+        border: 1px solid #dee2e6;
+    }
+
+    .table-responsive-custom {
+        overflow-x: auto !important;
+        width: 100%;
+    }
+
+    .tooltip {
+        display: none !important;
+    }
+
+    #tblSummary th, #tblSummary td {
+        white-space: nowrap;
+        text-align: center;
+    }
+
+    table.dataTable {
+        table-layout: auto !important;
+        width: 100% !important;
+    }
+
+    .detail-table th {
+        width: 45%;
+        background: #f5f6f8;
+        font-weight: 600;
+        vertical-align: middle;
+    }
+
+    .detail-table td {
+        vertical-align: middle;
+    }
+
+    .section-title {
+        font-weight: 600;
+        font-size: 16px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+
+    .section-divider {
+        border-top: 1px solid #dcdcdc;
+        margin-bottom: 20px;
+    }
+
+    textarea.form-control {
+        overflow-y: auto;
+    }
+
+    textarea.is-invalid {
+        background-image: none !important;
+        border-right: 1px solid #dc3545;
+    }
+
+    .textarea-wrapper {
+        border-radius: .375rem;
+    }
+
+    .textarea-wrapper textarea {
+        resize: none;
+        border-radius: .375rem;
+    }
+
+    .textarea-wrapper.invalid textarea {
+        border-color: #dc3545;
+    }
+
+    .textarea-wrapper textarea:focus {
+        box-shadow: none;
+    }
+
+</style>
+
+<div id="Detail">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+
+                <div class="card-header sneat-card-header d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">
+                        <i class="bx bx-error-circle me-2 text-primary"></i>
+                        Detail Data
+                    </h5>
+                    </div>
+                </div>
+
+                <div class="card-body form mt-2" id="DetailView">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <table class="table table-bordered">
+                                <tr>
+                                    <th style="width:45%">Request Number</th>
+                                    <td id="RequestNumberDetail"></td>
+                                </tr>
+                                <tr>
+                                    <th>Remarks</th>
+                                    <td id="RemarksDetail"></td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <table class="table table-bordered">
+                                <tr>
+                                    <th style="width:45%">Submitted Date</th>
+                                    <td id="SubmittedDateDetail"></td>
+                                </tr>
+                                <tr>
+                                    <th>Submitted By</th>
+                                    <td id="SubmittedByDetail"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body form" id="DetailReject" style="display: block">
+
+                    <div class="section-title">Request Information</div>
+                    <div class="section-divider"></div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <table class="table table-bordered mb-0">
+                                <tr>
+                                    <th style="width:45%">Request Number</th>
+                                    <td id="RequestNumberDetail"></td>
+                                </tr>
+                                <tr>
+                                    <th>Remarks</th>
+                                    <td id="RemarksDetail"></td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <table class="table table-bordered mb-0">
+                                <tr>
+                                    <th style="width:45%">Submitted Date</th>
+                                    <td id="SubmittedDateDetail"></td>
+                                </tr>
+                                <tr>
+                                    <th>Submitted By</th>
+                                    <td id="SubmittedByDetail"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="section-title">Reject Reason</div>
+                    <div class="section-divider"></div>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <table class="table table-bordered mb-0">
+                                <tr>
+                                    <th style="width:45%">Reject Type</th>
+                                    <td id="RejectType"></td>
+                                </tr>
+                                <tr>
+                                    <th>Category</th>
+                                    <td id="RejectCategoryValue"></td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="col-md-6 d-flex">
+                            <table class="table table-bordered mb-0 w-100 h-100">
+                                <tbody>
+                                    <tr>
+                                        <th style="width:40%">Remarks</th>
+                                        <td id="RejectRemarks"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="DetailUploadFile">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+
+                <div class="card-header sneat-card-header d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">
+                        <i class="bx bx-edit me-2 text-primary"></i>
+                        Upload SONumber Reconcile
+                    </h5>
+                </div>
+
+                <div class="card-body form mt-3">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="row mb-3 align-items-center">
+                                <label class="col-md-5 col-form-label">
+                                    Upload Data <span class="text-danger"> *</span>
+                                </label>
+                                <div class="col-md-7">
+                                    <div id="InputRekonsiliasi" class="input-group">
+                                        <input type="text" class="form-control" placeholder="Upload File" readonly>
+                                        <button class="btn btn-light" type="button">Select File</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer text-center pt-1 pb-3">
+                    <button type="button" id="btnValidatefile" class="btn btn-primary">
+                        <i class="bx bx-check me-1"></i>Validate
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="summaryDetail" class="my-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <div class="table-responsive-custom">
+                            <table id="tblSummaryDetail" class="table table-bordered table-striped table-hover" width="100%">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">Action</th>
+                                        <th class="text-center">SONumber</th>
+                                        <th class="text-center">Company Invoice</th>
+                                        <th class="text-center">Site ID Customer</th>
+                                        <th class="text-center">Site Name Customer</th>
+                                        <th class="text-center">Siro</th>
+                                        <th class="text-center">Term</th>
+                                        <th class="text-center">Document Number</th>
+                                        <th class="text-center">Start Invoice Date</th>
+                                        <th class="text-center">End Invoice Date</th>
+                                        <th class="text-center">Start Lease Date</th>
+                                        <th class="text-center">End Lease Date</th>
+                                        <th class="text-center">Base Lease Price</th>
+                                        <th class="text-center">Sales Fee</th>
+                                        <th class="text-center">Marketing Fee</th>
+                                        <th class="text-center">Management Fee</th>
+                                        <th class="text-center">Deduction Amount</th>
+                                        <th class="text-center">Penalty Amount</th>
+                                        <th class="text-center">Total Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                        <hr class="my-4">
+                        <form>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <div class="row align-items-start">
+                                        <label class="col-md-4 col-form-label">
+                                            Remarks <span class="text-danger"> *</span>
+                                        </label>
+                                        <div class="col-md-8">
+                                            <div class="textarea-wrapper">
+                                                <textarea id="Remarks"
+                                                          class="form-control"
+                                                          rows="4"
+                                                          placeholder="Enter remarks"
+                                                          style="resize: none;"></textarea>
+                                            </div>
+                                            <small id="RemarksError" class="text-danger d-none"></small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card-footer text-center pt-1 pb-3">
+                        <button id="btnBackDetail" class="btn btn-outline-secondary me-2">Back</button>
+                        <button id="btnsClearDetail" class="btn btn-info me-2" style="display: none">Clear All Data</button>
+                        <button id="btnsDeleteDetail" class="btn btn-danger me-2" style="display: none">Delete</button>
+                        <button id="btnsSubmitDetail" class="btn btn-primary">
+                            <i class="bx bx-check me-1"></i>Submit Valid
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="mdlUploadFile" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bx bx-upload me-2"></i>Upload File
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="upload-area border rounded p-4 text-center"
+                     id="uploadArea"
+                     style="height: 200px; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+                    <span>Drag and Drop file here or</span>
+                    <label for="fileInput" class="text-primary" style="cursor:pointer;"> Choose file</label>
+                    <input type="file" id="fileInput" hidden />
+                </div>
+
+
+                <div class="d-flex justify-content-between mt-2">
+                    <small>Supported formats: XLS, XLSX</small>
+                    <small>Maximum size: 2 MB</small>
+                </div>
+
+                <div class="card mt-3 p-2" id="TemplateExcel" style="display:block;">
+                    <div class="d-flex justify-content-between m-2">
+                        <div class="p-3">
+                            <div class="d-flex align-items-center" style="gap: 6px;">
+                                <i class="fa fa-file-excel text-success mb-2" style="font-size: 22px;"></i>
+                                <strong>Document Template</strong>
+                            </div>
+                            <small>You can download the attached template and use</small><br />
+                            <small>them as a starting point for your own.</small>
+                        </div>
+
+                        <button class="btn btn-sm btn-primary ml-auto align-self-center me-4" id="btnDownloadTemplate">
+                            <i class="fa fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card mt-3 p-4" id="AfterUploadView" style="display:none;">
+                    <div class="d-flex align-items-center" style="gap: 12px;">
+
+                        <div class="card d-flex align-items-center justify-content-center"
+                             style="width: 60px; height: 60px; border: 1px solid var(--border-color); margin-bottom:0px">
+                            <i class="fa fa-file-excel text-success" style="font-size: 30px;"></i>
+                        </div>
+
+                        <div>
+                            <strong id="fileName"></strong><br />
+                            <small id="fileSize"></small>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="modal-footer justify-content-center">
+                <button type="button" id="btnBackfile" class="btn btn-outline-secondary me-2" data-bs-dismiss="modal">Back</button>
+                <button type="button" id="btnSubmitfile" class="btn btn-primary">
+                    <i class="bx bx-check me-1"></i><span class="btn-text">Submit</span>
+                    <span class="spinner-border spinner-border-sm ms-2 d-none"
+                          role="status"
+                          aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="@Url.Content("~/js/RevenueAssurance/FTTH/OTCTsel/Detail.js")" asp-append-version="true"></script>
+}

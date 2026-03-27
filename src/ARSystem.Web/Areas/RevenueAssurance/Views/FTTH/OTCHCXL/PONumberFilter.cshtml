@@ -1,0 +1,211 @@
+@model ARSystem.Web.Areas.Dashboard.Models.FTTH.OTCHCXL.IndexViewModel
+@{
+    ViewBag.Title = "OTC Home Connect";
+    ViewBag.Subtitle = "Please fill all this form";
+    Layout = "_Layout";
+}
+<style>
+#tblSummary th, #tblSummary td,
+    #tblSummaryDetail th, #tblSummaryDetail th {
+        border: 1px solid var(--border-color);
+    }
+
+    .table-responsive-custom {
+        overflow-x: auto !important;
+        width: 100%;
+    }
+
+    .tooltip {
+        display: none !important;
+    }
+
+    #tblSummary th,
+    #tblSummary td {
+        white-space: nowrap;
+        text-align: center;
+    }
+
+    table.dataTable {
+        table-layout: auto !important;
+        width: 100% !important;
+    }
+
+</style>
+<div id="filter">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <div class="caption">
+                        <i class="fa fa-filter"></i>
+                        <span class="caption-subject">PO Information</span>
+                    </div>
+                </div>
+                <div class="card-body form">
+                    <form id="formFilter" class="form-horizontal ar-text-color" role="form">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <label class="col-md-4 col-form-label">PO Number</label>
+                                    <div class="col-md-8">
+                                        <select asp-for="Company" class="form-control text-center" disabled>
+                                            <option value="Installation Completed">PT. TOWER BERSAMA</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-md-1"></div>
+                                    <label class="col-md-3 col-form-label text-md-end">Type</label>
+                                    <div class="col-md-8">
+                                        <select asp-for="Type" class="form-control text-center"></select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <label class="col-md-4 col-form-label">Customer</label>
+                                    <div class="col-md-8">
+                                        <select asp-for="Customer" class="form-control text-center"></select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-md-1"></div>
+                                    <label class="col-md-3 col-form-label text-md-end">Homepass</label>
+                                    <div class="col-md-8">
+                                        <select asp-for="Type" class="form-control text-center"></select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="summaryDetail" class="my-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <div class="table-responsive-custom">
+                            <table id="tblSummary" class="table table-bordered table-striped table-hover" width="100%">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">HomepassID</th>
+                                        <th class="text-center">WO ID</th>
+                                        <th class="text-center">SONumber</th>
+                                        <th class="text-center">Status</th>
+                                        <th class="text-center">Residence</th>
+                                        <th class="text-center">Province</th>
+                                        <th class="text-center">Regional</th>
+                                        <th class="text-center">Connected Date</th>
+                                        <th class="text-center">Dismantle Price</th>
+                                        <th class="text-center">Connected Price</th>
+                                        <th class="text-center">Dismantle Price</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <form id="formFilter" class="form-horizontal ar-text-color" role="form">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <label class="col-md-4 col-form-label">Total Homepass</label>
+                                    <div class="col-md-8">
+                                        <select asp-for="Company" class="form-control text-center" disabled>
+                                            <option value="Installation Completed">PT. TOWER BERSAMA</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-md-1"></div>
+                                    <label class="col-md-3 col-form-label text-md-end">Total Amount</label>
+                                    <div class="col-md-8">
+                                        <select asp-for="Type" class="form-control text-center"></select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <label class="col-md-4 col-form-label">PO Number</label>
+                                    <div class="col-md-8">
+                                        <select asp-for="Company" class="form-control text-center" disabled>
+                                            <option value="Installation Completed">PT. TOWER BERSAMA</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-md-1"></div>
+                                    <label class="col-md-3 col-form-label text-md-end">Invoice Periode</label>
+                                    <div class="col-md-8 d-flex gap-1">
+                                        <input type="text" id="StartPeriod" class="form-control text-center" placeholder="Month-Year" style="max-width: 48%;">
+                                        <span class="input-group-text">to</span>
+                                        <input type="text" id="EndPeriod" class="form-control text-center" placeholder="Month-Year" style="max-width: 48%;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <label class="col-md-4 col-form-label">PO Date</label>
+                                    <div class="col-md-8">
+                                        <input asp-for="PODate" type="date" class="form-control text-center">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-md-1"></div>
+                                    <label class="col-md-3 col-form-label text-md-end">remarks</label>
+                                    <div class="col-md-8">
+                                        <select asp-for="Type" class="form-control text-center"></select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <label class="col-md-4 col-form-label">Document PO</label>
+                                    <div class="col-md-8">
+                                        <select asp-for="Company" class="form-control text-center"></select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center">
+                    <button type="button" id="btnBackDetail" class="btn btn-light text-dark">Back</button>
+                    <button type="button" id="btnsaveDetail" class="btn btn-primary">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="@Url.Content("~/js/RevenueAssurance/FTTH/OTCHCXL/Index.js")" asp-append-version="true"></script>
+}

@@ -1,0 +1,166 @@
+stages:
+  - build
+  - publish
+  - cleanup
+
+variables:
+  GIT_DEPTH: 0
+  SRC_FOLDER: src
+  PROJECTS: "ARSystem.API.Dashboard:ARSystem.API.Dashboard.csproj:10005 ARSystem.API.Finance:ARSystem.API.Finance.csproj:10003 ARSystem.API.Master:ARSystem.API.Master.csproj:10001 ARSystem.API.RevenueAssurance:ARSystem.API.RevenueAssurance.csproj:10002 ARSystem.API.TaxAcct:ARSystem.API.TaxAcct.csproj:10004 ARSystem.Web:ARSystem.Web.csproj:10000"
+  WATCHTOWER_LABEL_ENABLE: "true"
+
+.build_script_template: &build_logic
+  - |
+    echo "Branch: $CI_COMMIT_REF_NAME"
+    echo "CI_PIPELINE_ID: $CI_PIPELINE_ID"
+
+    # Tentukan Tag Image berdasarkan Branch
+    case "$CI_COMMIT_REF_NAME" in
+      master)  TAG="latest"; ENV="Production" ;;
+      staging) TAG="staging"; ENV="Development" ;;
+      uat)     TAG="uat";     ENV="UAT" ;;
+      sit)     TAG="sit";     ENV="SIT" ;;
+      *)       echo "Unknown branch"; exit 1 ;;
+    esac
+
+    for entry in $PROJECTS; do
+      NAME=$(echo $entry | cut -d':' -f1)
+      CSPROJ=$(echo $entry | cut -d':' -f2)
+      PORT=$(echo $entry | cut -d':' -f3)
+
+      LOWER_NAME=$(echo "$NAME" | sed 's/^ARSystem\.//' | tr '[:upper:]' '[:lower:]')
+      IMAGE="registry.tower-bersama.com/production/arsystem:${LOWER_NAME}.${TAG}"
+
+      echo ">>> Building $IMAGE..."
+      
+      docker build \
+        --no-cache --pull \
+        --provenance=false \
+        --build-arg PROJECT_PATH="$SRC_FOLDER/$NAME/$CSPROJ" \
+        --build-arg PROJECT_DLL="$NAME.dll" \
+        --build-arg ASPNETCORE_ENVIRONMENT="$ENV" \
+        --build-arg PORT="$PORT" \
+        --label build_id=$CI_PIPELINE_ID \
+        --label "com.centurylinklabs.watchtower.enable=$WATCHTOWER_LABEL_ENABLE" \
+        -t "$IMAGE" \
+        -f Dockerfile .
+      
+      touch "built-$LOWER_NAME"
+    done
+
+.publish_script_template: &publish_logic
+  - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
+  - |
+    # Tentukan Tag lagi untuk push
+    case "$CI_COMMIT_REF_NAME" in
+      master)  TAG="latest" ;;
+      staging) TAG="staging" ;;
+      uat)     TAG="uat" ;;
+      sit)     TAG="sit" ;;
+    esac
+
+    for entry in $PROJECTS; do
+      NAME=$(echo $entry | cut -d':' -f1)
+      LOWER_NAME=$(echo "$NAME" | sed 's/^ARSystem\.//' | tr '[:upper:]' '[:lower:]')
+      IMAGE="registry.tower-bersama.com/production/arsystem:${LOWER_NAME}.${TAG}"
+
+      if [ -f "built-$LOWER_NAME" ]; then
+        echo ">>> Pushing $IMAGE ..."
+        docker push "$IMAGE"
+      else
+        echo ">>> File marker tidak ditemukan, skip push $IMAGE"
+      fi
+    done
+
+# Script cleanup (Anchor)
+.cleanup_script_template: &cleanup_logic
+  - |
+    case "$CI_COMMIT_REF_NAME" in
+      master)  TAG="latest" ;;
+      staging) TAG="staging" ;;
+      uat)     TAG="uat" ;;
+      sit)     TAG="sit" ;;
+    esac
+
+    for entry in $PROJECTS; do
+      NAME=$(echo $entry | cut -d':' -f1)
+      LOWER_NAME=$(echo "$NAME" | sed 's/^ARSystem\.//' | tr '[:upper:]' '[:lower:]')
+      IMAGE="registry.tower-bersama.com/production/arsystem:${LOWER_NAME}.${TAG}"
+      
+      docker rmi "$IMAGE" || true
+      rm -f "built-$LOWER_NAME"
+    done
+
+before_script:
+  - git fetch origin
+  - docker info
+
+# Non Production =========================================================
+
+build_dev:
+  stage: build
+  tags: 
+    - dev
+  script: *build_logic
+  artifacts:
+    paths: [ "built-*" ]
+    expire_in: 1 hour
+  only:
+    - staging
+    - uat
+    - sit
+
+publish_dev:
+  stage: publish
+  tags: 
+    - dev
+  dependencies: [ build_dev ]
+  script: *publish_logic
+  only:
+    - staging
+    - uat
+    - sit
+
+cleanup_dev:
+  stage: cleanup
+  tags: 
+    - dev
+  dependencies: [ build_dev ]
+  script: *cleanup_logic
+  when: always
+  only:
+    - staging
+    - uat
+    - sit
+
+# Production =========================================================
+
+build_prod:
+  stage: build
+  tags: 
+    - prod
+  script: *build_logic
+  artifacts:
+    paths: [ "built-*" ]
+    expire_in: 1 hour
+  only:
+    - master
+
+publish_prod:
+  stage: publish
+  tags: 
+    - prod
+  dependencies: [ build_prod ]
+  script: *publish_logic
+  only:
+    - master
+
+cleanup_prod:
+  stage: cleanup
+  tags: 
+    - prod 
+  dependencies: [ build_prod ]
+  script: *cleanup_logic
+  when: always
+  only:
+    - master

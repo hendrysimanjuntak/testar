@@ -1,0 +1,177 @@
+@model ARSystem.Web.ViewModels.RAS.StopAccrue.ThresholdViewModel
+@{
+    ViewBag.Title = "Master Threshold";
+}
+@section Styles {
+    <style>
+[data-bs-theme="dark"]
+[data-bs-theme="dark"]
+
+.card-datatable { padding: 0 0.75rem 0.75rem; }
+[data-bs-theme="dark"]
+/* Form panel styles */
+        .form-panel .col-form-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-heading, #566a7f);
+        }
+
+        .form-panel .form-control,
+        .form-panel .form-select {
+            font-size: 0.75rem;
+            padding: 0.3rem 0.5rem;
+            border-radius: 0.25rem;
+            border-color: var(--border-color);
+        }
+
+        [data-bs-theme="dark"] .form-panel .col-form-label { color: #a3a4b9; }
+    </style>
+}
+
+<!-- ========== Filter Section ========== -->
+<div id="pnlFilter">
+    <div class="card shadow-sm">
+        <div class="card-header sneat-card-header">
+            <h5 class="card-title mb-0">
+                <i class="bx bx-filter-alt me-2" style="color: var(--primary-color);"></i>Filter
+            </h5>
+        </div>
+        <div class="card-body form py-3">
+            <form id="formFilter" class="form-horizontal" role="form">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="row align-items-center">
+                            <label class="col-md-3 col-form-label">Directorate</label>
+                            <div class="col-md-6">
+                                <select id="fDirectorate" type="text" class="form-control"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-center">
+                            <label class="col-md-3 col-form-label">Status</label>
+                            <div class="col-md-6">
+                                <select id="fStatus" type="text" class="form-control">
+                                    <option value="">All</option>
+                                    <option value="active">Active</option>
+                                    <option value="inactive">InActive</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="row align-items-center">
+                            <label class="col-md-3 col-form-label">Period Year</label>
+                            <div class="col-md-6">
+                                <select id="fPeriodYear" type="text" class="form-control"></select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="card-footer text-center">
+            <button type="button" id="btnResetFilter" class="btn btn-outline-secondary me-2">
+                <i class="bx bx-reset me-1"></i>Reset
+            </button>
+            <button type="button" id="btnSearch" class="btn btn-primary">
+                <i class="bx bx-search me-1"></i>Search
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ========== List Threshold Table ========== -->
+<div id="pnlList">
+    <div class="card shadow-sm">
+        <div class="card-header sneat-card-header d-flex justify-content-between align-items-center">
+            <h5 class="card-title mb-0">
+                <i class="bx bx-table me-2" style="color: var(--primary-color);"></i>List Threshold
+            </h5>
+            <button type="button" id="btnAdd" class="btn btn-sm btn-primary">
+                <i class="bx bx-plus me-1"></i>Add
+            </button>
+        </div>
+        <div class="card-datatable">
+            <table class="table table-bordered table-hover table-striped w-100" id="tblGridThreshold">
+                <thead>
+                    <tr>
+                        <th class="text-center" style="min-width: 80px;">Action</th>
+                        <th class="text-center" style="min-width: 150px;">Directorate Name</th>
+                        <th class="text-center" style="min-width: 100px;">Period Year</th>
+                        <th class="text-center" style="min-width: 120px;">Amount</th>
+                        <th class="text-center" style="min-width: 100px;">Status</th>
+                        <th class="text-center" style="min-width: 120px;">Created By</th>
+                        <th class="text-center" style="min-width: 130px;">Created Date</th>
+                        <th class="text-center" style="min-width: 120px;">Updated By</th>
+                        <th class="text-center" style="min-width: 200px;">Updated Date</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ========== Add/Edit Form Panel ========== -->
+<div id="pnlAdd">
+    <div class="col-md-12">
+        <div class="card shadow-sm">
+            <div class="card-header sneat-card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bx bx-edit me-2" style="color: var(--primary-color);"></i>Add New Master Threshold
+                </h5>
+            </div>
+            <div class="card-body form-panel">
+                <form id="formAddThreshold" class="form-horizontal" role="form">
+                    <div class="row justify-content-center">
+                        <div class="col-md-7">
+                            <input asp-for="ID" type="hidden" class="form-control" disabled />
+                            <div class="row mb-3">
+                                <label class="col-md-3 col-form-label text-md-end">Directorate Name</label>
+                                <div class="col-md-7">
+                                    <select asp-for="Directorate" class="form-select"></select>
+                                    <span asp-validation-for="Directorate" class="text-danger" style="font-size: 0.6875rem;"></span>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <label class="col-md-3 col-form-label text-md-end">Amount</label>
+                                <div class="col-md-7">
+                                    <input asp-for="Amount" type="text" class="form-control moneyInput" oninput="Helper.ValidateNumber(this)" />
+                                    <span asp-validation-for="Amount" class="text-danger" style="font-size: 0.6875rem;"></span>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <label class="col-md-3 col-form-label text-md-end">Period Year</label>
+                                <div class="col-md-7">
+                                    <select asp-for="PeriodYear" class="form-select"></select>
+                                    <span asp-validation-for="PeriodYear" class="text-danger" style="font-size: 0.6875rem;"></span>
+                                </div>
+                            </div>
+                            <div class="row mb-3 align-items-center" style="display: none;">
+                                <label class="col-md-3 col-form-label text-md-end">Is Active</label>
+                                <div class="col-md-7">
+                                    <input asp-for="IsActive" type="checkbox" checked data-toggle="toggle" data-on="Yes" data-off="No" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <button type="button" id="btnBack" class="btn btn-outline-secondary me-2">
+                            <i class="bx bx-arrow-back me-1"></i>Back
+                        </button>
+                        <button type="button" id="btnSave" class="btn btn-primary">
+                            <i class="bx bx-save me-1"></i>Save
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="@Url.Content("~/js/Accounting/RAS/StopAccrue/MasterThreshold.js")" asp-append-version="true"></script>
+}

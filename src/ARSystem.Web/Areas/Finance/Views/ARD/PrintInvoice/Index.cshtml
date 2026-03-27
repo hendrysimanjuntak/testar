@@ -1,0 +1,396 @@
+@{
+	ViewBag.Title = "Print Invoice";
+	Layout = "_Layout";
+}
+
+@section Styles {
+	<style>
+[data-bs-theme="dark"]
+[data-bs-theme="dark"]
+[data-bs-theme="dark"]
+[data-bs-theme="dark"]
+/* Compact card footer */
+.card-datatable { padding: 0 0.75rem 0.75rem; }
+.datepicker {
+			font-size: 0.75rem;
+			border-radius: 0.5rem;
+			border: 1px solid var(--border-color, #d9dee3);
+			padding: 0.5rem;
+			z-index: 9999 !important;
+		}
+
+		.datepicker table tr td,
+		.datepicker table tr th {
+			border-radius: 0.375rem;
+			padding: 0.35rem 0.5rem;
+			font-size: 0.75rem;
+			text-align: center;
+		}
+.datepicker table tr td:hover,
+		.datepicker table tr td span:hover {
+			background: var(--bg-light);
+			border-radius: 0.375rem;
+		}
+/* Select2 Width Fix & Sneat Pro Style */
+		.select2-container {
+			width: 100% !important;
+		}
+
+		.select2-container--default .select2-selection--single {
+			border: 1px solid var(--border-color, #d9dee3);
+			border-radius: 0.25rem;
+			height: calc(1.5em + 0.6rem + 2px); /* Match form-control-sm height */
+			padding: 0.3rem 0.5rem;
+			font-size: 0.75rem;
+		}
+
+		.select2-container--default .select2-selection--single .select2-selection__arrow {
+			height: calc(1.5em + 0.6rem + 2px);
+		}
+
+		.select2-container--default .select2-selection--single .select2-selection__rendered {
+			line-height: 1.5;
+			padding-left: 0;
+			color: var(--text-heading, #566a7f);
+		}
+
+		/* Tag Input Styles */
+		#invoiceTagsContainer {
+			position: relative;
+			user-select: none;
+		}
+
+		.selection-tooltip {
+			position: absolute;
+			top: -28px;
+			right: 0;
+			background: #333;
+			color: #fff;
+			padding: 4px 10px;
+			font-size: 12px;
+			border-radius: 6px;
+			opacity: 0;
+			transform: translateY(5px);
+			transition: all .2s ease;
+			pointer-events: none;
+		}
+
+			.selection-tooltip.show {
+				opacity: 1;
+				transform: translateY(0);
+			}
+
+.tag-item {
+			background-color: var(--primary-color);
+			color: #fff;
+			transition: all 0.25s ease;
+			cursor: pointer;
+		}
+
+			.tag-item.selected {
+				background-color: var(--primary-color);
+				opacity: 0.75;
+				transform: scale(1.03);
+			}
+
+			.tag-item:hover {
+				transform: scale(1.05);
+				box-shadow: 0 4px 10px rgba(0,0,0,.15);
+			}
+
+			.tag-item.dragging {
+				outline: 2px dashed #1976d2;
+			}
+
+	/* Segmented Toggle (IsTelco) - Switch Swap Style */
+
+/* Text Color Active State */
+
+#loadingOverlay {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: rgba(0,0,0,0.45);
+			z-index: 99999;
+			display: none;
+		}
+
+		.spinnerBox {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			text-align: center;
+		}
+
+		.spinnerSvg {
+			width: 65px;
+			height: 65px;
+		}
+
+		.spinnerRing {
+			stroke: var(--primary-color);
+		}
+
+		.loadingText {
+			margin-top: 12px;
+			color: white;
+			font-size: 18px;
+			font-weight: 600;
+		}
+
+		.swal-btn-primary {
+			background-color: var(--primary-color);
+			color: #fff;
+			border: none;
+			padding: 6px 15px;
+			border-radius: 6px;
+		}
+
+		.swal-btn-light {
+			background-color: #e5e5e5;
+			color: #333;
+			border: none;
+			padding: 6px 15px;
+			border-radius: 6px;
+		}
+	</style>
+}
+
+<div class="row">
+	<div class="col-md-12">
+		<div class="card shadow-sm mb-4">
+			<div class="card-header sneat-card-header">
+				<h5 class="card-title mb-0">
+					<i class="bx bx-filter-alt me-2" style="color: var(--primary-color);"></i>Filter
+				</h5>
+			</div>
+			<div class="card-body form py-3">
+				<form id="formFilter" class="form-horizontal">
+					<div class="row mb-3">
+						<div class="col-md-6">
+							<div class="row align-items-center">
+								<label class="col-md-4 col-form-label">Invoice Category <span class="text-danger">*</span></label>
+								<div class="col-md-8">
+									<div class="d-flex align-items-center gap-3">
+										<div class="form-check form-check-inline">
+											<input class="form-check-input" type="radio" name="groupBy" id="groupByTower" value="Tower" checked>
+											<label class="form-check-label" for="groupByTower">Tower</label>
+										</div>
+										<div class="form-check form-check-inline">
+											<input class="form-check-input" type="radio" name="groupBy" id="groupByBuilding" value="Building">
+											<label class="form-check-label" for="groupByBuilding">Building</label>
+										</div>
+										<div class="form-check form-check-inline">
+											<input class="form-check-input" type="radio" name="groupBy" id="groupByNonRevenue" value="NonRevenue">
+											<label class="form-check-label" for="groupByNonRevenue">Non Revenue</label>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="row align-items-center">
+								<label class="col-md-4 col-form-label">Invoice Status <span class="text-danger">*</span></label>
+								<div class="col-md-8">
+									<select class="form-select" id="fInvoiceStatus"></select>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="row mb-3">
+						<div class="col-md-6">
+							<div class="row align-items-center">
+								<label class="col-md-4 col-form-label">Company Invoice</label>
+								<div class="col-md-8">
+									<select class="form-select" id="fCompanyInvoice"></select>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="row align-items-center">
+								<label class="col-md-4 col-form-label">Create Invoice Date <span class="text-danger">*</span></label>
+								<div class="col-md-8">
+                                    <div class="input-group">
+										<span class="input-group-text"><i class="bx bx-calendar"></i></span>
+										<input type="text" id="fStartCreateInvoiceDate" class="form-control text-center">
+										<span class="input-group-text">to</span>
+										<input type="text" id="fEndCreateInvoiceDate" class="form-control text-center">
+                                    </div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="row mb-3">
+						<div class="col-md-6">
+							<div class="row align-items-center">
+								<label class="col-md-4 col-form-label">Is Telco</label>
+								<div class="col-md-8">
+									<label class="switch-swap mt-1">
+										<input type="checkbox" id="cbxIsTelco" checked>
+										<div class="swap-track">
+											<div class="swap-bg"></div>
+											<span class="swap-option no">No</span>
+											<span class="swap-option yes">Yes</span>
+										</div>
+									</label>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="row align-items-center">
+								<label class="col-md-4 col-form-label">Invoice Term Type</label>
+								<div class="col-md-8">
+									<select class="form-select" id="fInvoiceTermType"></select>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="row mb-3">
+						<div class="col-md-6">
+							<div class="row align-items-center">
+								<label class="col-md-4 col-form-label">Customer Invoice <span class="text-danger">*</span></label>
+								<div class="col-md-8">
+									<select class="form-select" id="fCustomerInvoice"></select>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="row">
+								<label class="col-md-4 col-form-label" style="align-self: flex-start; padding-top: 10px;">Invoice Number</label>
+								<div class="col-md-8">
+									<div class="invoice-tag-wrapper" style="border: 1px solid var(--border-color, #d9dee3); border-radius: 0.375rem; padding: 0.4375rem 0.875rem; min-height: 40px; max-height: 100px; overflow-y: auto; display: flex; flex-wrap: wrap; align-items: center; background-color: var(--card-bg); width: 100%; box-sizing: border-box;">
+										<div id="invoiceTagsContainer" style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center; width: 100%;"></div>
+										<div class="selection-tooltip" id="selectionTooltip"></div>
+										<input type="text"
+											   id="fInvoiceNumber"
+											   placeholder="Enter invoice numbers..."
+											   class="form-control shadow-none border-0 p-0"
+											   style="flex: 1 1 auto; min-width: 150px; max-width: 100%; font-size: 0.8125rem;" />
+									</div>
+									<small class="text-muted d-block mt-2">Press Enter, comma, or semicolon to add multiple invoice numbers (max. 10)</small>
+								</div>
+							</div>
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="card-footer text-center">
+				<button type="button" id="btnReset" class="btn btn-outline-secondary me-2">
+					<i class="bx bx-reset me-1"></i>Reset
+				</button>
+				<button type="button" id="btnSearch" class="btn btn-primary">
+					<i class="bx bx-search me-1"></i>Search
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="row">
+	<div class="col-md-12">
+		<div class="card shadow-sm">
+			<div class="card-header sneat-card-header d-flex justify-content-between align-items-center">
+				<h5 class="card-title mb-0">
+					<i class="bx bx-table me-2" style="color: var(--primary-color);"></i>Invoices List
+				</h5>
+			</div>
+			<div class="card-datatable">
+				<table class="table table-striped table-bordered table-hover w-100" id="tblPrintInvoice">
+					<thead>
+						<tr>
+							<th class="datatable-col-10 text-center" data-toggle="tooltip" data-placement="bottom" title="Select all data on this active page">
+								<input type="checkbox" class="form-check-input group-checkable" id="checkParent" data-set="#tblPrintInvoice .checkboxes" />
+							</th>
+							<th class="text-center" style="min-width:150px;">Invoice Number</th>
+							<th class="text-center" style="min-width:150px;">Invoice Status</th>
+							<th class="text-center" style="min-width:150px;">Print Status</th>
+							<th class="text-center" style="min-width:150px;">Print User</th>
+							<th class="text-center" style="min-width:150px;">Company Invoice</th>
+							<th class="text-center" style="min-width:150px;">Customer Invoice</th>
+							<th class="text-center" style="min-width:150px;">Invoice Term Type</th>
+							<th class="text-center" style="min-width:100px;">Invoice Date</th>
+							<th class="text-center" style="min-width:80px;">Currency</th>
+							<th class="text-center" style="min-width:120px;">PPN Amount</th>
+							<th class="text-center" style="min-width:120px;">Discount Amount</th>
+							<th class="text-center" style="min-width:120px;">Penalty Amount</th>
+							<th class="text-center" style="min-width:120px;">Total Invoice</th>
+							<th class="text-center" style="min-width:100px;">PPH Type</th>
+						</tr>
+					</thead>
+				</table>
+			</div>
+			<div class="card-footer text-center">
+				<button type="button" id="btnCNInvoice" class="btn btn-danger me-2">
+					<i class="bx bx-x-circle me-1"></i>CN Invoice
+				</button>
+				<button type="button" id="btnPrint" class="btn btn-primary">
+					<i class="bx bx-printer me-1"></i>Print Invoice
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="modalCNInvoice" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered" role="document" style="max-width:600px;">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">CN Invoice</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<form id="formReject">
+					<div class="row mb-3 align-items-center">
+						<label class="col-md-4 col-form-label">PICA Type <span class="text-danger">*</span></label>
+						<div class="col-md-8">
+							<select class="form-select" id="ddlPICAType" required></select>
+							<span class="text-danger d-none" id="picaTypeError">Please select PICA Type!</span>
+						</div>
+					</div>
+					<div class="row mb-3 align-items-center">
+						<label class="col-md-4 col-form-label">PICA Detail <span class="text-danger">*</span></label>
+						<div class="col-md-8">
+							<select class="form-select" id="ddlPICADetail" required></select>
+							<span class="text-danger d-none" id="picaDetailError">Please select PICA Detail!</span>
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer d-flex justify-content-center">
+				<button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Back</button>
+				<button type="button" class="btn btn-primary" id="btnSubmitCNInvoice">Submit</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div id="loadingOverlay">
+	<div class="spinnerBox">
+		<svg class="spinnerSvg" viewBox="0 0 50 50">
+			<circle class="spinnerRing"
+					cx="25" cy="25" r="20"
+					fill="none" stroke-width="5"
+					stroke="#3498db" stroke-linecap="round"
+					stroke-dasharray="90"
+					stroke-dashoffset="30">
+				<animateTransform attributeName="transform"
+									  type="rotate"
+									  from="0 25 25"
+									  to="360 25 25"
+									  dur="0.7s"
+									  repeatCount="indefinite" />
+			</circle>
+		</svg>
+		<div class="loadingText">Loading...</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script src="@Url.Content("~/js/FIN/ARD/PrintInvoice/Index.js")" asp-append-version="true"></script>
+}

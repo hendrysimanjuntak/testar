@@ -1,0 +1,6 @@
+@ARSystem.API.Recurring_HostAddress = http://localhost:5039
+
+GET {{ARSystem.API.Recurring_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

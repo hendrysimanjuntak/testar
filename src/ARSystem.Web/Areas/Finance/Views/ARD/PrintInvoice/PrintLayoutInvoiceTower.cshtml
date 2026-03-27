@@ -1,0 +1,408 @@
+﻿@model List<ARSystem.Domain.Models.ViewModels.FIN.PrintInvoice.vmPrintInvoiceTowerHTMLData>
+
+@{
+	Layout = null;
+}
+<style type="text/css">
+	.padding-tl-10 {
+		padding-top: 10px;
+		padding-left: 10px;
+	}
+
+	.padding-tr-15 {
+		padding-top: 15px;
+		padding-right: 15px;
+	}
+
+	.padding-tl-15 {
+		padding-top: 15px;
+		padding-left: 15px;
+	}
+
+	.table-destination {
+		width: 100%;
+	}
+
+	#Judul {
+		width: 100px;
+		text-align: center;
+		vertical-align: middle;
+		height: 30px;
+		box-shadow: 10px 10px 5px #888888;
+		border: double;
+	}
+
+	body {
+		font-size: 12pt;
+		margin: 20px;
+		font-family: "Arial MT", Arial, sans-serif;
+	}
+
+	.invoice-container {
+		border: 2px solid #000;
+		padding: 20px;
+		max-width: 900px;
+		margin: 0 auto;
+	}
+
+		.invoice-container:not(:last-child) {
+			page-break-after: always;
+		}
+
+		.invoice-container:last-child {
+			page-break-after: avoid;
+		}
+
+	.invoice-title {
+		text-align: center;
+		margin: 10px 0 40px 0;
+	}
+
+	.invoice-info {
+		float: right;
+	}
+
+		.invoice-info table {
+			border-collapse: collapse;
+		}
+
+		.invoice-info td {
+			padding: 2px 8px;
+			font-size: 12pt;
+		}
+
+			.invoice-info td:first-child {
+				font-weight: bold;
+				border-right: 1px solid #000;
+			}
+
+	.double-line {
+		border-top: 4px solid #000;
+		border-bottom: 2px solid #000;
+		height: 8px;
+		margin: 20px 0;
+	}
+
+	.recipient-box {
+		border: 1px solid #000;
+		border-radius: 15px;
+		padding: 0px 20px;
+		margin: 20px 0;
+	}
+
+		.recipient-box table {
+			width: 100%;
+			border-collapse: collapse;
+		}
+
+		.recipient-box td {
+			padding: 3px 0;
+			font-size: 12pt;
+		}
+
+			.recipient-box td:first-child {
+				width: 80px;
+			}
+
+			.recipient-box td:nth-child(2) {
+				width: 20px;
+			}
+
+	.subtotal-label {
+		text-align: left;
+	}
+
+	.currency {
+		border-right: none !important;
+		text-align: left;
+	}
+
+	.amount {
+		border-left: none !important;
+		border-right: none !important;
+		text-align: right;
+	}
+
+	.bank-info-box {
+		border: 1px solid #000;
+		border-radius: 15px;
+		padding: 10px 15px;
+		margin-top: 10px;
+		font-size: 12pt;
+	}
+
+		.bank-info-box table {
+			width: 100%;
+		}
+
+		.bank-info-box td {
+			padding: 2px 0;
+		}
+
+			.bank-info-box td:first-child {
+				width: 70px;
+			}
+
+			.bank-info-box td:nth-child(2) {
+				width: 15px;
+			}
+</style>
+<body>
+	@foreach (var data in Model)
+	{
+		<table style="width: 100%; border: none; border-collapse: collapse; margin-bottom:10px;">
+			<tr>
+				<td style="font-size: 12pt; text-align: left; padding: 0; vertical-align: top;">
+					@data.CompanyInvoice
+				</td>
+				@if (!string.IsNullOrEmpty(data.ReprintString))
+				{
+					<td style="font-size: 12pt; text-align: right; padding: 0; vertical-align: top;">
+						@data.ReprintString
+					</td>
+				}
+			</tr>
+		</table>
+
+		<div class="invoice-container">
+			<div class="invoice-title">
+				<strong><input id="Judul" type="text" style="border: 2px solid;font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif" value="INVOICE" /></strong>
+			</div>
+
+			<div class="invoice-info">
+				<table>
+					<tr>
+						<td style="border-right: solid">Inv No.</td>
+						<td>&nbsp;@data.InvNo</td>
+					</tr>
+					<tr>
+						<td style="border-right: solid">Tanggal</td>
+						<td>&nbsp;@data.InvPrintDate</td>
+					</tr>
+					<tr>
+						<td style="border-right: solid">&nbsp;</td>
+						<td>&nbsp;</td>
+					</tr>
+					<tr>
+						<td style="border-right: solid">&nbsp;</td>
+						<td>&nbsp;</td>
+					</tr>
+				</table>
+			</div>
+
+			<div style="clear: both;"></div>
+
+			<div class="double-line"></div>
+
+			<div class="recipient-box">
+				<table>
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+					<tr>
+						<td>Kepada</td>
+						<td></td>
+						<td></td>
+					</tr>
+					<tr>
+						<td style="width:16%">Nama</td>
+						<td>:</td>
+						<td>@data.OperatorDesc</td>
+					</tr>
+					<tr style="vertical-align:top;">
+						<td style="width:16%">Alamat</td>
+						<td>:</td>
+						<td>@data.Address</td>
+					</tr>
+					@if (!string.IsNullOrEmpty(data.Address3))
+					{
+						<tr>
+							<td style="width:16%"></td>
+							<td></td>
+							<td>@data.Address3</td>
+						</tr>
+					}
+					<tr>
+						<td style="width:16%">Up.</td>
+						<td>:</td>
+						<td>@data.Section</td>
+					</tr>
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+				</table>
+			</div>
+
+			<div class="row">
+				<div id="InvoiceDetail" style="width:100%;">
+					<table class="table-destination" style="border: 1px solid #000; border-collapse:collapse;" border="1">
+						<colgroup>
+							<col style="width:70px;">
+							<col style="width:600px;">
+							<col style="width:50px;">
+							<col style="width:184px;">
+						</colgroup>
+						<tr style="height:35px; text-align:center;">
+							<th>No.</th>
+							<th>Uraian</th>
+							<th colspan="2">Jumlah</th>
+						</tr>
+
+						<tr style="height:250px; vertical-align:top;">
+							<td style="padding-top:20px; text-align:center;">1</td>
+
+							<td class="padding-tl-15">
+								<textarea style="width:100%;height:100%;border:none;overflow:hidden;">@data.InvSubject</textarea>
+							</td>
+
+							<td style="border-right:none; text-align:left;" class="padding-tl-15">
+								@(data.Currency == "IDR" ? "Rp." : "$")
+							</td>
+
+							<td style="border-left:none; text-align:right;" class="padding-tr-15">
+								@string.Format("{0:n}", data.rawTotalInvoice)
+							</td>
+						</tr>
+						<tr></tr>
+					</table>
+				</div>
+			</div>
+
+			<div id="AmountDetail" class="row">
+				<div style="width: 100%;">
+					<div style="float: left !important; width: 450px;">
+						<div class="row">
+							Terbilang :
+						</div>
+						<div class="row">
+							<div class="lblTerbilang padding-tl-10" style="border: 1px solid; width: 98%; height: 90px;">@data.Terbilang</div>
+						</div>
+					</div>
+
+					<div style="float: right; width: 330px;">
+						<table border="1" style="border-collapse:collapse; table-layout:fixed; width:330px;">
+							<colgroup>
+								<col style="width:92px;">
+								<col style="width:50px;">
+								<col style="width:152px;">
+							</colgroup>
+							<tr>
+								<td class="subtotal-label" style="padding-left: 15px !important;">Sub Total</td>
+								<td class="currency" style="padding-left: 15px !important;">@(data.Currency == "IDR" ? "Rp." : "$")</td>
+								<td class="amount" style="padding-right: 15px !important;">@string.Format("{0:n}", data.rawTotalInvoice)</td>
+							</tr>
+							<tr>
+								<td class="subtotal-label" style="padding-left: 15px !important;">Discount</td>
+								<td class="currency" style="padding-left: 15px !important;" id="">@(data.Currency == "IDR" ? "Rp." : "$")</td>
+								<td class="amount" style="padding-right: 15px !important;">@string.Format("{0:n}", data.InvTotalDiscount)</td>
+							</tr>
+							<tr>
+								<td class="subtotal-label" style="padding-left: 15px !important;">DPP</td>
+								<td class="currency" id="" style="padding-left: 15px !important;">@(data.Currency == "IDR" ? "Rp." : "$")</td>
+								<td class="amount" style="padding-right: 15px !important;">@string.Format("{0:n}", data.InvSumADPP)</td>
+							</tr>
+							<tr>
+								<td class="subtotal-label" style="padding-left: 15px !important;">@data.PPNText</td>
+								<td class="currency" style="padding-left: 15px !important;" id="">@(data.Currency == "IDR" ? "Rp." : "$")</td>
+								<td class="amount" style="padding-right: 15px !important;">@string.Format("{0:n}", data.InvTotalAPPN)</td>
+							</tr>
+							@if (data.InvTotalPenalty > 0)
+							{
+								<tr>
+									<td class="subtotal-label" style="padding-left: 15px !important;">Penalty</td>
+									<td class="currency" style="padding-left: 15px !important;" id="">@(data.Currency == "IDR" ? "Rp." : "$")</td>
+									<td class="amount" style="padding-right: 15px !important;">@string.Format("({0:n})", data.InvTotalPenalty)</td>
+								</tr>
+							}
+							<tr>
+								<td class="subtotal-label" style="padding-left: 15px !important;">Total</td>
+								<td class="currency" style="padding-left: 15px !important;" id="">@(data.Currency == "IDR" ? "Rp." : "$")</td>
+								<td class="amount" style="padding-right: 15px !important;">@string.Format("{0:n}", data.InvTotalAmount)</td>
+							</tr>
+						</table>
+					</div>
+				</div>
+			</div>
+
+			<div class="row" style="margin-top: 20px; page-break-inside: avoid;">
+				<table style="width: 100%; border-collapse: collapse; vertical-align: bottom;">
+					<tr>
+						<td style="width: 58%; vertical-align: bottom; padding-right: 10px;">
+							<div style="font-weight: bold; margin-bottom: 5px;">Catatan :</div>
+							@if (!string.IsNullOrEmpty(data.InvAdditionalNote))
+							{
+								<div style="margin-bottom: 10px;">@data.InvAdditionalNote</div>
+							}
+							<div style="font-weight: bold; text-decoration: underline; margin-bottom: 10px;">
+								@if (data.IsPPH.Value == false)
+								{
+									<span>Atas Invoice Ini Tidak Dikenakan PPH</span>
+								}
+								else
+								{
+									<span>Atas Invoice Ini Dikenakan PPH : @(data.IsPPHFinal == true ? 10 : 2)%</span>
+								}
+							</div>
+							<div class="bank-info-box">
+								<table>
+									<tr>
+										<td colspan="3" style="padding-bottom: 5px;">Pembayaran dapat dilakukan melalui transfer ke Rekening sebagai berikut :</td>
+									</tr>
+									<tr>
+										<td>a/n</td>
+										<td>:</td>
+										<td>@data.CompanyInvoice</td>
+									</tr>
+									<tr>
+										<td>Bank</td>
+										<td>:</td>
+										<td>@data.BankNameCompanyInvoice</td>
+									</tr>
+									<tr>
+										<td>Acc. No</td>
+										<td>:</td>
+										<td>@data.AccNoCompanyInvoice</td>
+									</tr>
+								</table>
+							</div>
+						</td>
+
+						<td style="width: 38%; vertical-align: bottom; text-align: center;">
+							<div style="border: 1px solid #000; border-radius: 15px; padding: 15px; text-align: center;">
+								<table style="width: 100%; border-collapse: collapse;">
+									<tr>
+										<td style="text-align: center; padding-bottom: 5px;">
+											@data.CompanyInvoice
+										</td>
+									</tr>
+									<tr>
+										<td style="height: 150px; padding: 0;"></td>
+									</tr>
+									<tr>
+										<td style="text-align: center;">
+											@data.FullName
+										</td>
+									</tr>
+									<tr>
+										<td>
+											<div style="border-top: 2px solid #000;"></div>
+										</td>
+									</tr>
+									<tr>
+										<td style="text-align: center; padding-top: 3px;">
+											@data.Position
+										</td>
+									</tr>
+								</table>
+							</div>
+						</td>
+					</tr>
+				</table>
+			</div>
+
+			<div style="clear: both; margin-top: 20px;">
+				<div class="double-line"></div>
+			</div>
+		</div>
+	}
+</body>

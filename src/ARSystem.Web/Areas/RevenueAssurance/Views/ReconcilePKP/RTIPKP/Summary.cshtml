@@ -1,0 +1,198 @@
+﻿
+
+<div id="pnlSummary">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <div class="caption">
+                <i class="fa-solid fa-circle-info"></i>
+                <span class="caption-subject">Summary</span>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <div class="row">
+
+                <!-- LEFT -->
+                <div class="col-md-6 ar-text-color">
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">
+                            Total Home Connected
+                        </div>
+                        <div id="txtTotalHomeConnected" class="col-md-6 border p-2">
+                            <!-- Cell Data -->
+                        </div>
+                    </div>
+
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">
+                            Total Isolir
+                        </div>
+                        <div id="txtTotalIsolir" class="col-md-6 border p-2">
+                        </div>
+                    </div>
+
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">
+                            Document RTI
+                        </div>
+                        <div id="txtDocumentRTI" class="col-md-6 border p-2">
+                        </div>
+                    </div>
+
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">
+                            Remarks
+                        </div>
+                        <div id="txtRemarks" class="col-md-6 border p-2">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT -->
+                <div class="col-md-6 ar-text-color">
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">
+                            Deployment Group
+                        </div>
+                        <div id="txtDeploymentGroup" class="col-md-6 border p-2">
+                        </div>
+                    </div>
+
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">
+                            Invoice Periode
+                        </div>
+                        <div id="txtInvoicePeriode" class="col-md-6 border p-2">
+                            <!-- ex: 01 Jan 2025 - 31 Jan 2025 -->
+                        </div>
+                    </div>
+
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">
+                            Total Invoice Amount
+                        </div>
+                        <div id="txtTotalInvoiceAmount" class="col-md-6 border p-2">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@* 
+<div id="pnlSummary" class="my-5">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <div class="caption font-blue-steel">
+                <i class="fa-solid fa-circle-info"></i>
+                <span class="caption-subject">Summary</span>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 ar-text-color">
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">SO Number</div>
+                        <div id="txtsoNumber" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Site ID</div>
+                        <div id="txtsiteID" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Site Name</div>
+                        <div id="txtsiteName" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Site ID Customer</div>
+                        <div id="txtcustomerSiteID" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Site Name Customer</div>
+                        <div id="txtcustomerSiteName" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Company</div>
+                        <div id="txtcompanyName" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Region Name</div>
+                        <div id="txtregionName" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Province</div>
+                        <div id="txtprovinceName" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Residence</div>
+                        <div id="txtresidenceName" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Address</div>
+                        <div id="txtaddress" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Longitude</div>
+                        <div id="txtlongitude" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Latitude</div>
+                        <div id="txtlatitude" class="col-md-6 border p-2"></div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 ar-text-color">
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Product Type</div>
+                        <div id="txtproductType" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">SOW Customer</div>
+                        <div id="txtsowCustomer" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">STIP Type</div>
+                        <div id="txtstipType" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Field Type</div>
+                        <div id="txtfieldType" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Shelter Type</div>
+                        <div id="txtshelterType" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">No IMB</div>
+                        <div id="txtnoIMB" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Rental Fee BAPS</div>
+                        <div id="txtrentalFeeBAPS" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Maintenance Fee BAPS</div>
+                        <div id="txtmaintenanceFeeBAPS" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Site Status</div>
+                        <div id="txtsiteStatus" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Revenue Status</div>
+                        <div id="txtrevenueStatus" class="col-md-6 border p-2"></div>
+                    </div>
+                    <div class="row g-0">
+                        <div class="col-md-6 border p-2 bg-light">Tenant Status</div>
+                        <div id="txttenantStatus" class="col-md-6 border p-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> *@
+
+<script src="~/js/RevenueAssurance/ReconcilePKP/RTIPKP/Summary.js" asp-append-version="true"></script>

@@ -1,0 +1,174 @@
+﻿@model ARSystem.Web.ViewModels.LoginViewModel
+@{
+    Layout = "_LayoutAccount";
+    ViewData["Title"] = "Log in";
+    // Ambil SiteKey dari ViewData
+    var activeVersion = ViewData["RecaptchaActiveVersion"] as string ?? "v3"; // Default v3 jika null
+    var siteKey = ViewData["RecaptchaSiteKey"] as string;
+}
+
+<hr style="margin:25px" />
+
+<form id="loginForm" method="post" asp-route-returnUrl="@ViewData["ReturnUrl"]" class="form w-100">
+    @if (TempData["Expired"] != null && (bool)TempData["Expired"] == true)
+    {
+        <div class="text-danger" role="alert">Sesi login Anda telah berakhir. Silakan login kembali.</div>
+    }
+    @* Input untuk User ID *@
+    <div class="input-group">
+        <label asp-for="UserId" class="form-label"></label>
+        <input asp-for="UserId" class="form-control" autocomplete="username" aria-required="true" placeholder="Masukkan User ID Anda" />
+        <span asp-validation-for="UserId" class="text-danger"></span>
+    </div>
+
+    <div class="input-group password-wrapper">
+        <label asp-for="Password" class="form-label">Password</label>
+        <input asp-for="Password" type="password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="password" />
+        <i class="fas fa-eye-slash toggle-password"></i>
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+
+    @* TAMBAHKAN: Hidden input untuk token reCAPTCHA *@
+    <input type="hidden" id="recaptchaToken" asp-for="RecaptchaToken" />
+    <span asp-validation-for="RecaptchaToken" class="text-danger"></span> @* Tampilkan error jika token tidak terkirim *@
+
+    @if (activeVersion == "v2_checkbox" && !string.IsNullOrEmpty(siteKey))
+    {
+        <div class="input-group captcha-group center">
+            <div class="g-recaptcha" data-sitekey="@siteKey"></div>
+            @* div ini akan dirender oleh Google menjadi iframe checkbox *@
+        </div>
+    }
+
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+    <button id="login-submit" type="submit" class="btn-signin">Log in</button>
+</form>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    @if (!string.IsNullOrEmpty(siteKey))
+    {
+        // --- Logika Script reCAPTCHA Dinamis ---
+        if (activeVersion == "v3")
+        {
+            <script src="https://www.google.com/recaptcha/api.js?render=@siteKey"></script>
+            <script>
+                // Ambil ID form yang sesuai (loginForm atau mfaForm)
+                const formId = '@(ViewContext.RouteData.Values["action"].ToString().Equals("Login", StringComparison.OrdinalIgnoreCase) ? "loginForm" : "mfaForm")';
+                const formElement = document.getElementById(formId);
+                // Tentukan action reCAPTCHA
+                const recaptchaAction = '@(ViewContext.RouteData.Values["action"].ToString().Equals("Login", StringComparison.OrdinalIgnoreCase) ? "login" : "mfa_verify")';
+
+                if (formElement) {
+                    formElement.addEventListener('submit', function (e) {
+                        e.preventDefault();
+                        grecaptcha.ready(function () {
+                            grecaptcha.execute('@siteKey', { action: recaptchaAction }).then(function (token) {
+                                document.getElementById('recaptchaToken').value = token;
+                                formElement.submit(); // Submit form asli
+                            });
+                        });
+                    });
+                } else {
+                    console.error(`Form with ID "${formId}" not found for reCAPTCHA v3 binding.`);
+                }
+            </script>
+        }
+        else if (activeVersion == "v2_checkbox")
+        {
+            <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+            <script>
+                // Salin nilai dari g-recaptcha-response ke hidden input kita saat form submit
+                const formId = '@(ViewContext.RouteData.Values["action"].ToString().Equals("Login", StringComparison.OrdinalIgnoreCase) ? "loginForm" : "mfaForm")';
+                const formElement = document.getElementById(formId);
+
+                if (formElement) {
+                    formElement.addEventListener('submit', function (event) {
+                        const recaptchaResponse = document.getElementById('g-recaptcha-response'); // ID default dari Google
+                        const ourHiddenInput = document.getElementById('recaptchaToken');
+                        if (recaptchaResponse && ourHiddenInput) {
+                            // Salin nilainya sebelum form benar-benar disubmit
+                            ourHiddenInput.value = recaptchaResponse.value;
+                        } else if (!recaptchaResponse) {
+                            console.warn("Google reCAPTCHA v2 checkbox element 'g-recaptcha-response' not found.");
+                            // Anda mungkin ingin mencegah submit di sini jika response tidak ada
+                            // event.preventDefault();
+                        }
+                    });
+                }
+            </script>
+        }
+        else if (activeVersion == "v2_invisible")
+        {
+            <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+            <script>
+                // Ambil ID form dan tombol submit
+                const formId = '@(ViewContext.RouteData.Values["action"].ToString().Equals("Login", StringComparison.OrdinalIgnoreCase) ? "loginForm" : "mfaForm")';
+                const formElement = document.getElementById(formId);
+                // Asumsi tombol submit punya ID 'login-submit' atau 'mfa-submit'
+                const submitButtonId = '@(ViewContext.RouteData.Values["action"].ToString().Equals("Login", StringComparison.OrdinalIgnoreCase) ? "login-submit" : "mfa-submit")';
+                const submitButton = document.getElementById(submitButtonId);
+
+                function onRecaptchaSuccess(token) {
+                    // Callback setelah reCAPTCHA invisible berhasil
+                    console.log("reCAPTCHA v2 Invisible token received.");
+                    const ourHiddenInput = document.getElementById('recaptchaToken');
+                    if (ourHiddenInput) {
+                        ourHiddenInput.value = token;
+                    }
+                    // Sekarang submit formnya
+                    if (formElement) {
+                        formElement.submit();
+                    }
+                }
+
+                function onRecaptchaError() {
+                    // Handle error jika reCAPTCHA gagal (misal: network issue)
+                    console.error("reCAPTCHA v2 Invisible error occurred.");
+                    // Mungkin aktifkan lagi tombol submit atau tampilkan pesan?
+                    if (submitButton) submitButton.disabled = false;
+                }
+
+                function onRecaptchaExpired() {
+                    // Handle jika token expired sebelum form disubmit
+                    console.warn("reCAPTCHA v2 Invisible token expired.");
+                    if (submitButton) submitButton.disabled = false;
+                    // Mungkin perlu reset? grecaptcha.reset();
+                }
+
+
+                if (formElement && submitButton) {
+                    // Tambahkan atribut yang diperlukan ke tombol submit
+                    submitButton.classList.add('g-recaptcha');
+                    submitButton.setAttribute('data-sitekey', '@siteKey');
+                    submitButton.setAttribute('data-callback', 'onRecaptchaSuccess');
+                    submitButton.setAttribute('data-error-callback', 'onRecaptchaError');
+                    submitButton.setAttribute('data-expired-callback', 'onRecaptchaExpired');
+
+                    // Cegah submit default, biarkan reCAPTCHA yang handle via callback
+                    formElement.addEventListener('submit', function (event) {
+                        event.preventDefault(); // Stop form submission standar
+                        console.log("Form submission prevented, executing reCAPTCHA v2 Invisible...");
+                        submitButton.disabled = true; // Disable tombol saat verifikasi
+                        grecaptcha.execute(); // Jalankan reCAPTCHA invisible
+                    });
+                } else {
+                    console.error("Form or Submit Button not found for reCAPTCHA v2 Invisible binding.");
+                }
+
+            </script>
+        }
+    }
+    else
+    {
+        <script>
+            console.error("reCAPTCHA Site Key tidak ditemukan. Mohon periksa konfigurasi.");
+            // Disable tombol submit jika key tidak ada
+            const submitButtonId = '@(ViewContext.RouteData.Values["action"].ToString().Equals("Login", StringComparison.OrdinalIgnoreCase) ? "login-submit" : "mfa-submit")';
+            const submitButton = document.getElementById(submitButtonId);
+            if (submitButton) submitButton.disabled = true;
+        </script>
+    }
+}

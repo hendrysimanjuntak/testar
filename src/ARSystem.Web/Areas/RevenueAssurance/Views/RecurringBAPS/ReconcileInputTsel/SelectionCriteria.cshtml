@@ -1,0 +1,91 @@
+﻿<div id="pnlSelectCriteria">
+    <div class="row">
+        <div class="col-md-12">
+            <form id="formSelectSONumber" data-parsley-validate>
+                <div class="card">
+                    <div class="card-header sneat-card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="bx bx-filter-alt me-2 text-primary"></i>
+                            Select Criteria
+                        </h5>
+                    </div>
+                    <div class="card-body form" style="overflow: visible;">
+                        <!-- pastikan overflow visible -->
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group row mb-3">
+                                        <label for="ddlCompanySelectSONumber" class="col-md-4 col-form-label text-md-start">Company Invoice <span class="text-danger">*</span></label>
+                                        <div class="col-md-8">
+                                            <select id="ddlCompanySelectSONumber" class="form-control" required data-parsley-required-message="Please select a company"></select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-3">
+                                        <label for="ddlCustomerSelectSONumber" class="col-md-4 col-form-label text-md-start">Customer Invoice <span class="text-danger">*</span></label>
+                                        <div class="col-md-8">
+                                            <select id="ddlCustomerSelectSONumber" class="form-control" required data-parsley-required-message="Please select a customer"></select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-3">
+                                        <label for="ddlRecuringYear" class="col-md-4 col-form-label text-md-start ps-3">Recurring Year<span class="text-danger">*</span></label>
+                                        <div class="col-md-8">
+                                            <select id="ddlRecuringYear" class="form-control select2" required data-parsley-required-message="Please select a product"></select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-3">
+                                        <label for="ddlProductType" class="col-md-4 col-form-label text-md-start ps-3">Product Type <span class="text-danger">*</span></label>
+                                        <div class="col-md-8">
+                                            <select id="ddlProductType" class="form-control select2" required data-parsley-required-message="Please select a BAPS type"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group row mb-3">
+                                        <label for="ddlBAPSType" class="col-md-4 col-form-label text-md-start ps-3">BAPS Type <span class="text-danger">*</span></label>
+                                        <div class="col-md-8">
+                                            @* <select id="ddlBAPSType" class="form-control select2" ></select> *@
+                                            <select id="ddlBAPSType" class="form-control select2" required data-parsley-required-message="Please BAPS Type"></select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-3">
+                                        <label for="ddlSIROSelectBatch" class="col-md-4 col-form-label text-md-start ps-3">Batch <span class="text-danger">*</span></label>
+                                        <div class="col-md-8">
+                                            <select id="ddlSIROSelectBatch" class="form-control select2"></select>
+                                            @* <select id="ddlSIROSelectBatch" class="form-control select2" required data-parsley-required-message="Batch"></select> *@
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-3">
+                                        <label class="col-md-4 col-form-label text-md-start ps-3">
+                                            Search Method
+                                        </label>
+
+                                        <div class="col-md-8 d-flex align-items-center">
+                                            <div class="form-check me-4">
+                                                <input class="form-check-input" type="radio" name="searchMethod" id="searchList" value="list" checked>
+                                                <label class="form-check-label" for="searchList">
+                                                    List
+                                                </label>
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="searchMethod" id="searchUpload" value="upload">
+                                                <label class="form-check-label" for="searchUpload">
+                                                    Upload
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer text-center">
+                        <button type="button" id="btnCancel" class="btn btn-outline-secondary"><i class="bx bx-arrow-back me-1"></i>Back</button>
+                        <button type="button" class="btn btn-primary" id="btnNext1"><i class="bx bx-right-arrow-alt me-1"></i>Next</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<link rel="stylesheet" href="https://parsleyjs.org/src/parsley.css">

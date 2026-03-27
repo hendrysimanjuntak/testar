@@ -1,0 +1,283 @@
+@using System.Security.Claims
+@using ARSystem.Application.Security
+@using Microsoft.Extensions.Options
+@inject IOptions<ARSystem.Web.Models.ApiModulesSettings> ApiSettings
+@{
+    ViewBag.Title = "Upload Receipt Date From Customer";
+    Layout = "_Layout";
+}
+<style>
+    #uploadArea {
+        transition: background-color 0.5s ease, border-color 0.5s ease;
+    }
+
+    .custom-error-header {
+        background-color: #555555;
+        border-top-left-radius: 4px;
+        border-top-right-radius: 4px;
+    }
+
+    /* Kotak pesan abu-abu */
+    .custom-error-body {
+        background-color: #d1d4d7;
+        border-bottom-left-radius: 4px;
+        border-bottom-right-radius: 4px;
+    }
+
+    /* Warna kuning emas untuk tombol Copy */
+    #btnCopyError {
+        color: var(--warning-color) !important;
+        font-weight: 500;
+    }
+
+        /* Hilangkan outline saat tombol diklik */
+        #btnCopyError:focus {
+            box-shadow: none;
+        }
+
+    .swal2-actions {
+        display: flex !important;
+    }
+
+    .swal2-cancel {
+        order: 1; /* Cancel di kiri */
+        margin-right: 10px;
+    }
+
+    .swal2-confirm {
+        order: 2; /* Yes di kanan */
+    }
+</style>
+
+<section id="filter-section">
+    <div class="card">
+        <header class="card-header bg-primary text-white">
+            <div class="caption">
+                <i class="fa fa-upload"></i>
+                <span class="caption-subject">Upload Receipt Date from Customer</span>
+            </div>
+        </header>
+
+        <div class="card-body">
+            <form id="formUpload" class="form-horizontal" role="form">
+                <div class="form-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="row mb-3">
+                                <label for="fiUploadReceiptDate" class="col-md-4 col-form-label text-md-start">
+                                    Receipt Date from Customer <span class="text-danger">*</span>
+                                </label>
+
+                                <div class="col-md-8">
+                                    <div id="uploadInputWrapper">
+                                        <div class="custom-file">
+                                            <input type="text"
+                                                   id="fiUploadReceiptDate"
+                                                   class="form-control"
+                                                   placeholder="Click to upload Excel file"
+                                                   readonly
+                                                   required
+                                                   data-parsley-required="true"
+                                                   data-parsley-required-message="Upload Receipt is required!"
+                                                   style="cursor: pointer; background-color: var(--card-bg);">
+                                        </div>
+
+                                        <small class="form-text text-muted">
+                                            Allowed file type: <strong>XLS/XLSX</strong> (max. <strong>2 MB</strong>)
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="text-center">
+                        <button type="button" id="btnBack" class="btn btn-light text-dark me-2">Back</button>
+                        <button type="button" id="btnValidate" class="btn btn-primary">Validate</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+
+<div class="modal fade" id="modalUploadReceipt" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Upload File</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="upload-area" id="uploadArea" style="border: 2px dashed #dee2e6; padding: 2rem; border-radius: 0.375rem; cursor: pointer; transition: all 0.3s ease;">
+                    <div class="upload-content text-center">
+                        <i class="fa fa-cloud-upload fa-3x text-muted mb-3"></i>
+                        <p class="mb-0">
+                            Drag and Drop file here or
+                            <button type="button" id="chooseFileLink" class="btn btn-link text-primary p-0 text-decoration-underline">
+                                Choose file
+                            </button>
+                        </p>
+                        <input type="file"
+                               id="fiUploadReceipt"
+                               accept=".xls,.xlsx"
+                               style="display: none;">
+                    </div>
+                </div>
+
+                <div id="fileInfo" style="display: none;" class="mt-3">
+                    <div class="d-flex align-items-center justify-content-between p-2 bg-light rounded">
+                        <div class="d-flex align-items-center">
+                            <i class="fa fa-file-excel text-success me-2"></i>
+                            <span id="fileName"></span>
+                            <span id="fileSize" class="text-muted ms-2"></span>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-link text-danger" id="removeFile">
+                            <i class="fa fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mt-3 text-muted small">
+                    <span>Supported formats: XLS, XLSX</span>
+                    <span>Maximum size: 2 MB</span>
+                </div>
+
+                <div class="mt-3 p-3 bg-light rounded">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="d-flex align-items-center">
+                                <i class="fa fa-file-excel text-success me-2"></i>
+                                <strong>Document Template</strong>
+                            </div>
+                            <small class="text-muted">
+                                You can download the attached template and use<br>
+                                them as a starting point for your own file.
+                            </small>
+                        </div>
+                        <button type="button"
+                                class="btn btn-primary btn-sm p-2"
+                                id="btnDownloadTemplate"
+                                title="Download Template">
+                            <i class="fa fa-download me-1"></i> Download
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer d-flex justify-content-center">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="btnSubmitUpload">Submit</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section id="loading-section" class="d-none">
+    <div class="card">
+        <div class="card-body">
+
+            <h5 id="loadingTitle">Validating...</h5>
+
+            <div class="progress mb-2">
+                <div id="loadingProgressBar" class="progress-bar" role="progressbar" style="width:0%"></div>
+            </div>
+
+            <p id="loadingMessage">Initializing</p>
+            <p>Elapsed time: <span id="loadingTimer">00:00</span></p>
+
+            <div class="text-center mt-3">
+                <button type="button" id="btnCancelLoading" class="btn btn-danger">Cancel</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="validation-result-section" class="d-none">
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <div class="mb-2">
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="receiptStatus" id="rbAll" value="All" checked>
+                        <label class="form-check-label" for="rbAll">ALL</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="receiptStatus" id="rbValid" value="Valid">
+                        <label class="form-check-label" for="rbValid">Valid</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="receiptStatus" id="rbInvalid" value="Invalid">
+                        <label class="form-check-label" for="rbInvalid">Invalid</label>
+                    </div>
+                </div>
+
+                <table class="table table-striped table-bordered table-hover datatable-custom-width" id="tblValidationData">
+                    <thead>
+                        <tr>
+                            <th class="text-center">Validation</th>
+                            <th class="text-center">Invoice Number</th>
+                            <th class="text-center">Receipt Date From Customer</th>
+                        </tr>
+                    </thead>
+                </table>
+                <div class="card-footer">
+                    <div class="text-center">
+                        <button type="button" id="btnReset" class="btn btn-light text-dark me-2">Reset</button>
+                        <button type="button" id="btnSubmitValid" class="btn btn-primary">Submit Valid</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal untuk Error Message -->
+<div class="modal fade" id="errorModal" tabindex="-1" role="dialog" aria-labelledby="errorModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content border-0">
+            <div class="modal-header border-bottom-0 pb-0">
+                <h5 class="modal-title" id="errorModalLabel" style="font-weight: 600; color: #333;">
+                    Validation
+                </h5>
+            </div>
+            <hr class="mx-3 my-2"> <div class="modal-body pt-0">
+                <div class="custom-error-header py-2 px-3 d-flex justify-content-between align-items-center">
+                    <h6 class="text-white mb-0" style="font-size: 0.9rem;">Invalid Data Detected</h6>
+                    <button type="button" class="btn btn-link text-warning p-0 text-decoration-none" id="btnCopyError" style="font-size: 0.9rem;">
+                        <i class="fa fa-copy"></i> <span id="copyStatusText">Copy</span>
+                    </button>
+                </div>
+
+                <div class="custom-error-body p-4">
+                    <div class="d-flex align-items-start">
+                        <i class="fa fa-exclamation-triangle text-danger me-3 mt-1" style="font-size: 1.1rem;"></i>
+                        <div id="errorMessageContent" class="text-muted" style="font-size: 0.95rem;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <p class="small text-muted mb-0">
+                        Invalid data that are corrected will need to be submitted again using a new file.
+                        This will prevent any duplicate valid data from being created again.
+                    </p>
+                    <div class="text-center mt-4 mb-2">
+                        <button type="button" class="btn btn-light border px-4 shadow-sm" data-bs-dismiss="modal" style="background-color: var(--bg-light);">Back</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        const CURRENT_USER_ID = @Html.Raw(Json.Serialize((User as ClaimsPrincipal)?.FindFirst(CustomClaimTypes.UserId)?.Value ?? ""));
+        const hubUrls = @Html.Raw(Json.Serialize((ApiSettings.Value.SignalRUrls ?? new List<string>()).ToArray()));
+    </script>
+    <script src="@Url.Content("~/js/FIN/ARR/ReceiptDateFromCustomer/UploadReceiptDate.js")"></script>
+}

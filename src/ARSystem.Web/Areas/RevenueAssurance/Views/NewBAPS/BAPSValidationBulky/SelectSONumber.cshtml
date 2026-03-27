@@ -1,0 +1,88 @@
+﻿<style>
+    #tblSONumber thead th:first-child,
+    #tblSONumber thead th:first-child.sorting,
+    #tblSONumber thead th:first-child.sorting_asc,
+    #tblSONumber thead th:first-child.sorting_desc {
+        background-image: none !important;
+        background-position: 0.5rem center !important; 
+        cursor: default !important; 
+        user-select: none;
+    }
+</style>
+<div id="pnlSelectSONumber">
+    <div class="row">
+        <div class="col-md-12">
+            <form id="formSelectSONumber" data-parsley-validate>
+                <div class="card">
+                    <div class="card-header sneat-card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="bx bx-filter-alt me-2 text-primary"></i>
+                            Select Criteria
+                        </h5>
+                    </div>
+                    <div class="card-body form" style="overflow: visible;">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group row mb-3">
+                                        <label for="ddlCompanySelectSONumber" class="col-md-4 col-form-label text-md-start">Company <span class="text-danger">*</span></label>
+                                        <div class="col-md-8">
+                                            <select id="ddlCompanySelectSONumber" class="form-control" required data-parsley-required-message="Please select a company"></select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-3">
+                                        <label for="ddlCustomerSelectSONumber" class="col-md-4 col-form-label text-md-start">Customer <span class="text-danger">*</span></label>
+                                        <div class="col-md-8">
+                                            <select id="ddlCustomerSelectSONumber" class="form-control" required data-parsley-required-message="Please select a customer"></select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-3">
+                                        <label for="ddlProductSelectSONumber" class="col-md-4 col-form-label text-md-start ps-3">Product Type <span class="text-danger">*</span></label>
+                                        <div class="col-md-8">
+                                            <select id="ddlProductSelectSONumber" class="form-control select2" required data-parsley-required-message="Please select a product"></select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-3">
+                                        <label for="ddlBAPSTypeSelectSONumber" class="col-md-4 col-form-label text-md-start ps-3">BAPS Type <span class="text-danger">*</span></label>
+                                        <div class="col-md-8">
+                                            <select id="ddlBAPSTypeSelectSONumber" class="form-control select2" required data-parsley-required-message="Please select a BAPS type"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group row mb-3">
+                                        <label for="ddlSIROSelectSONumber" class="col-md-4 col-form-label text-md-start ps-3">SIRO <span class="text-danger">*</span></label>
+                                        <div class="col-md-8">
+                                            <select id="ddlSIROSelectSONumber" class="form-control select2" required data-parsley-required-message="Please select a SIRO"></select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row mb-3">
+                                        <label for="tbSONumberSelectSONumber" class="col-md-4 col-form-label text-md-start ps-3">SO Number <span class="text-danger">*</span></label>
+                                        <div class="col-md-8">
+                                            <div class="input-group">
+                                                <input type="text" id="tbSONumberSelectSONumber" class="form-control" placeholder="Select SO Number" readonly required data-parsley-required-message="Please select a SO Number">
+                                                <span id="btnSearchSONumber" class="input-group-text" style="cursor:pointer;">
+                                                    <i class="bx bx-search"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @* <div class="form-group row mb-3">
+                                        <label for="dpBAUKDateYearSelectSONumber" class="col-md-4 col-form-label text-md-start ps-3">BAUK Date Year <span class="text-danger">*</span></label>
+                                        <div class="col-md-8">
+                                            <input type="number" id="dpBAUKDateYearSelectSONumber" class="form-control" required min="2000" max="2100" data-parsley-type="integer" data-parsley-range="[2000,2100]" data-parsley-required-message="Please enter a valid year">
+                                        </div>
+                                    </div> *@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer text-center">
+                        <button type="button" id="btnCancel" class="btn btn-outline-secondary"><i class="bx bx-x me-1"></i>Cancel</button>
+                        <button type="button" class="btn btn-primary" id="btnNext1"><i class="bx bx-right-arrow-alt me-1"></i>Next</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,568 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    string userDepartement = ViewBag.Department;
+}
+@section Styles{
+    <style>
+        /* Welcome section */
+        .welcome-section {
+            padding: 1.5rem 1.75rem;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, var(--primary-soft), rgba(255,255,255,0.4));
+            border: 1px solid rgba(105,108,255,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #welcome-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        [data-bs-theme="dark"] .welcome-section {
+            background: linear-gradient(135deg, rgba(105,108,255,0.15), rgba(0,0,0,0.2));
+            border-color: rgba(105,108,255,0.3);
+        }
+
+        .welcome-title {
+            font-weight: 600;
+            font-size: 1.8rem;
+            letter-spacing: -0.3px;
+        }
+
+        .welcome-name {
+            color: var(--primary-color);
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 4px 15px rgba(255, 255, 255, 0.7);
+            position: relative;
+            z-index: 2; /* Ensure it floats above particles */
+        }
+
+        [data-bs-theme="dark"] .welcome-name {
+            background: linear-gradient(135deg, var(--primary-color), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 4px 15px rgba(0, 0, 0, 0.8), 0 0 10px rgba(var(--primary-accent-rgb), 0.5);
+        }
+
+        .welcome-subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        [data-bs-theme="dark"] .welcome-subtitle {
+            color: #a3a4b9;
+        }
+
+        .welcome-date {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        [data-bs-theme="dark"] .welcome-date {
+            color: #a3a4b9;
+        }
+
+        /* Quick access */
+        .quick-access-btn {
+            padding-top: 1.2rem;
+            padding-bottom: 1.2rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border-radius: 0.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            width: 14.28%; /* 100% / 7 hari */
+            height: 60px;
+            text-align: center;
+            vertical-align: middle;
+            border: 1px solid #ddd;
+        }
+
+        .other-month {
+            color: #aaa;
+        }
+
+        .current-day {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+            .calendar-header a {
+                color: var(--primary-color);
+                text-decoration: none;
+                padding: 0 10px;
+            }
+
+            .calendar-header span {
+                flex: 1;
+                text-align: center;
+            }
+
+        .quick-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.9rem 0.75rem;
+            border-radius: 0.75rem;
+            background: var(--card-bg);
+            border: 1px solid #ebeef5;
+            transition: all 0.25s ease;
+            text-align: center;
+            height: 100%;
+            min-height: 110px;
+        }
+
+            .quick-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.06);
+                border-color: var(--bs-primary);
+            }
+
+        [data-bs-theme="dark"] .quick-card {
+            background: #2b2c40;
+            border-color: #444564;
+        }
+
+        .icon-wrapper {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            margin-bottom: 0.6rem;
+            transition: 0.25s ease;
+        }
+
+        .quick-card:hover .icon-wrapper {
+            transform: scale(1.1);
+        }
+
+        .quick-title {
+            font-size: 0.82rem;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .quick-subtitle {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        [data-bs-theme="dark"] .quick-subtitle {
+            color: #a3a4b9;
+        }
+    </style>
+}
+<div class="welcome-section mb-4">
+    <div id="welcome-particles"></div>
+    <div class="welcome-content d-flex justify-content-between align-items-center flex-wrap">
+        <div>
+            <h2 class="welcome-title mb-1">
+                Welcome back, <span class="welcome-name">@ViewBag.UserName</span>
+            </h2>
+            <p class="welcome-subtitle mb-0">
+                Here’s what’s happening in your dashboard today.
+            </p>
+        </div>
+        <div class="welcome-date">
+            @DateTime.Now.ToString("dddd, dd MMMM yyyy")
+        </div>
+    </div>
+</div>
+<div id="userDashboard" class="row">
+    @switch (userDepartement)
+    {
+        case "DE000419":
+            @await Html.PartialAsync("_DashboardRAS")
+            break;
+
+    }
+</div>
+<div class="row">
+    <div class="col-lg-12">
+       @*  <div class="row mt-3">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="card-title">Total Income <i class="fas fa-ellipsis-v"></i></h6>
+                        <div class="income-value">Rp 100.000.000</div>
+                        <div class="income-subtitle">
+                            From Last Week <span class="text-success"><i class="fas fa-arrow-up"></i> 7.21 %</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="card-title">Total Expenses <i class="fas fa-ellipsis-v"></i></h6>
+                        <div class="income-value">Rp 90.000.000</div>
+                        <div class="income-subtitle">
+                            From Last Week <span class="text-danger"><i class="fas fa-arrow-down"></i> 4.35 %</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> *@
+        <div class="row mt-3">
+            <div class="col-12">
+                <div class="card shadow-sm border-0 mt-4" id="favoritesQuickAccess">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-semibold mb-0"><i class="bx bx-star me-2 text-warning"></i>Favorite Menu</h5>
+                        </div>
+
+                        <!-- Dynamic favorites grid -->
+                        <div class="row g-3" id="favoritesGrid"></div>
+
+                        <!-- Empty state -->
+                        <div id="favoritesEmpty" class="text-center py-4" style="display: none;">
+                            <i class="bx bx-star" style="font-size: 2.5rem; color: #d9dee3;"></i>
+                            <p class="text-muted mt-2 mb-0">No favorites yet.<br>Click the <i class="bx bxs-star text-warning"></i> on any page to add it here.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* === Old Hardcoded Quick Access (Commented Out) ===
+        <div class="row mt-3">
+            <div class="col-12">
+                <div class="card shadow-sm border-0 mt-4">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-semibold mb-0">Quick Access</h5>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                                <a href="/Accounting/RAS/StopAccrue" class="quick-card text-decoration-none">
+                                    <div class="icon-wrapper bg-label-primary">
+                                        <i class="fas fa-credit-card"></i>
+                                    </div>
+                                    <div>
+                                        <div class="quick-title">Request Stop Accrue</div>
+                                        <div class="quick-subtitle">Create new request</div>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                                <a href="/Accounting/RAS/StopAccrue/Approval" class="quick-card text-decoration-none">
+                                    <div class="icon-wrapper bg-label-success">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <div>
+                                        <div class="quick-title">Approval Stop Accrue</div>
+                                        <div class="quick-subtitle">Review pending approvals</div>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                                <a href="/Finance/ARR/PenaltyKeterlambatan/HoldUnHold" class="quick-card text-decoration-none">
+                                    <div class="icon-wrapper bg-label-warning">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div>
+                                        <div class="quick-title">Hold / Unhold</div>
+                                        <div class="quick-subtitle">Manage penalty process</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        *@
+
+        @* <div class="row mt-3">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="card-title">Cash Flow</h6>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>75% Completed</span>
+                            <span>Rp 750.000.000 / Rp 1.000.000.000</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="card-title">Revenue Analytics</h6>
+                        <div class="chart-container">
+                            <canvas id="analyticsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> *@
+    </div>
+    <div class="col-lg-4">
+        @* <div class="row mt-3">
+            <div class="col-12">
+                <div class="card billing-card">
+                    <div class="card-body">
+                        <h6 class="card-title">Billing for Partners</h6>
+                        <div class="xl-logo text-center my-3">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/XL_axiata_logo.svg/1280px-XL_axiata_logo.svg.png" alt="XL Axiata Logo" class="img-fluid">
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <span>Due Date:</span>
+                            <strong>15 March 2024</strong>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span>Amount:</span>
+                            <strong class="text-primary">Rp 45.000.000</strong>
+                        </div>
+                        <button class="btn btn-primary w-100 mt-3">Pay Now</button>
+                    </div>
+                </div>
+            </div>
+        </div> *@
+        @* <div class="row mt-3">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="calendar-header">
+                            <i class="fas fa-chevron-left"></i>
+                            @{
+                                var monthParam = Context.Request.Query["month"];
+                                var yearParam = Context.Request.Query["year"];
+
+                                var currentMonth = string.IsNullOrEmpty(monthParam) ? DateTime.Now.Month : int.Parse(monthParam);
+                                var currentYear = string.IsNullOrEmpty(yearParam) ? DateTime.Now.Year : int.Parse(yearParam);
+
+                                var currentDate = new DateTime(currentYear, currentMonth, 1);
+                                var prevDate = currentDate.AddMonths(-1);
+                                var nextDate = currentDate.AddMonths(1);
+                            }
+
+                            <div class="calendar-header">
+                                <a href="?month=@prevDate.Month&year=@prevDate.Year"><i class="fas fa-chevron-left"></i></a>
+                                <span>@currentDate.ToString("MMMM yyyy")</span>
+                                <a href="?month=@nextDate.Month&year=@nextDate.Year"><i class="fas fa-chevron-right"></i></a>
+                            </div>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                        <div class="calendar">
+                            @await Html.PartialAsync("_CalendarPartial", new { month = currentMonth, year = currentYear })
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> *@
+        @* <div class="row mt-3">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h6 class="card-title justify-content-center">Activity Distribution</h6>
+                        <div class="activity-chart-container mx-auto mb-2">
+                            <canvas id="activityChart"></canvas>
+                            <div class="activity-total">
+                                <div class="value">20,000</div>
+                                <div class="label">Total Activities</div>
+                            </div>
+                        </div>
+                        <ul class="activity-legend" id="activityLegend">
+                            <li style="--color: var(--primary-color);">Completed <span class="text-muted">(14,000)</span></li>
+                            <li style="--color: #adb5bd;">In Progress <span class="text-muted">(4,000)</span></li>
+                            <li style="--color: var(--text-heading);">Pending <span class="text-muted">(2,000)</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div> *@
+    </div>
+</div>
+
+@{
+    string jsPath = null;
+    switch (userDepartement)
+    {
+        case "DE000419":
+            jsPath = Url.Content("~/js/Home/DashboardRAS.js");
+            break;
+    }
+}
+
+@section Scripts {
+    @if (!string.IsNullOrEmpty(jsPath))
+    {
+        <script src="@jsPath"></script>
+    }
+
+    <!-- tsParticles (full engine required for image shapes) - Deferred for performance -->
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js" defer></script>
+    <script>
+        // Global function to update particles dynamically (called by theme-customizer.js)
+        window.updateWelcomeParticles = function() {
+            // Check if tsParticles is loaded yet (since it's deferred)
+            if (typeof tsParticles === 'undefined') return;
+
+            var rootStyles = getComputedStyle(document.documentElement);
+            var isDark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+            var season = document.documentElement.getAttribute('data-theme-season');
+            var isRamadan = (season === 'ramadan-green' || season === 'ramadan-blue');
+
+            // Default values fetching from CSS variables where possible
+            var particleColor = rootStyles.getPropertyValue('--primary-color').trim() || (isDark ? '#8b8dff' : '#0d6efd');
+            var lineColor = isDark ? 'rgba(139, 141, 255, 0.25)' : 'rgba(13, 110, 253, 0.2)';
+            var particleShape = 'circle';
+            var pCount = 150;
+            var pdistance = 110;
+            var pspeed = 1;
+            var pSizeMin = 1;
+            var pSizeMax = 4;
+
+            var customShapeOptions = {};
+
+            if (isRamadan) {
+                // For ramadan, we use the gold color variable we set, or fallback to raw #D4A017
+                particleColor = (season === 'ramadan-blue') ? '#D4A017' : '#D4A017'; 
+                // Alternatively, we could read --ramadan-gold if we had defined it at root, but we use the fixed gold for now based on theme.
+                lineColor = isDark ? 'rgba(212, 160, 23, 0.15)' : 'rgba(212, 160, 23, 0.25)';
+                particleShape = ['image'];
+                pCount = 40; 
+                pdistance = 150;
+                pspeed = 0.5;
+                pSizeMin = 14; 
+                pSizeMax = 28;
+
+                // SVG Data URIs for Moon, Star, and Lantern (URL encoded for color injection)
+                var encodedColor = encodeURIComponent(particleColor);
+                var moonSvg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z' fill='" + encodedColor + "'/></svg>";
+                var starSvg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' fill='" + encodedColor + "'/></svg>";
+                var lanternSvg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-size='24'>🏮</text></svg>";
+
+                customShapeOptions = {
+                    image: [
+                        { src: lanternSvg, width: 32, height: 32 },
+                        { src: moonSvg, width: 24, height: 24 },
+                        { src: starSvg, width: 24, height: 24 }
+                    ]
+                };
+            }
+
+            // Destroy existing instance if any
+            var existingContainer = tsParticles.domItem(0);
+            if (existingContainer) {
+                existingContainer.destroy();
+            }
+
+            tsParticles.load('welcome-particles', {
+                fullScreen: { enable: false },
+                fpsLimit: 60,
+                particles: {
+                    number: {
+                        value: pCount,
+                        density: { enable: true, area: 500 }
+                    },
+                    color: { value: particleColor },
+                    shape: { 
+                        type: particleShape,
+                        options: customShapeOptions
+                    },
+                    opacity: {
+                        value: { min: 0.3, max: 0.7 },
+                        animation: { enable: true, speed: 0.8, minimumValue: 0.2, sync: false }
+                    },
+                    size: {
+                        value: { min: pSizeMin, max: pSizeMax },
+                        animation: { enable: true, speed: 1.5, minimumValue: pSizeMin, sync: false }
+                    },
+                    links: {
+                        enable: true,
+                        distance: pdistance,
+                        color: lineColor,
+                        opacity: 0.5,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: pspeed,
+                        direction: 'none',
+                        random: true,
+                        straight: false,
+                        outModes: { default: 'bounce' }
+                    }
+                },
+                interactivity: {
+                    detectsOn: 'window',
+                    events: {
+                        onHover: {
+                            enable: true,
+                            mode: 'grab'
+                        },
+                        onClick: {
+                            enable: false,
+                            mode: 'push'
+                        },
+                        resize: true
+                    },
+                    modes: {
+                        grab: {
+                            distance: 140,
+                            links: {
+                                opacity: 0.8,
+                                color: particleColor
+                            }
+                        },
+                        push: {
+                            quantity: 4
+                        }
+                    }
+                },
+                detectRetina: true
+            });
+        };
+
+        // Initialize on page load (wait for full load so UI rendering priority is high)
+        window.addEventListener('load', function () {
+            // setTimeout ensures CSS variables from Layout are fully applied before reading
+            // and pushes particle init out of the main thread blocking path
+            setTimeout(window.updateWelcomeParticles, 100);
+        });
+    </script>
+}

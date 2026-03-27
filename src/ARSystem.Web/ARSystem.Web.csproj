@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Areas\RevenueAssurance\Models\**" />
+    <Compile Remove="Controllers\RAS\**" />
+    <Compile Remove="Models\Account\**" />
+    <Compile Remove="Services\SecureAccessService\**" />
+    <Compile Remove="Services\User\**" />
+    <Compile Remove="Views\FIN\**" />
+    <Compile Remove="Views\RAS\**" />
+    <Compile Remove="wwwroot\assets\plugins\global\SmartWizard\src\**" />
+    <Content Remove="Areas\RevenueAssurance\Models\**" />
+    <Content Remove="Controllers\RAS\**" />
+    <Content Remove="Models\Account\**" />
+    <Content Remove="Services\SecureAccessService\**" />
+    <Content Remove="Services\User\**" />
+    <Content Remove="Views\FIN\**" />
+    <Content Remove="Views\RAS\**" />
+    <Content Remove="wwwroot\assets\plugins\global\SmartWizard\src\**" />
+    <EmbeddedResource Remove="Areas\RevenueAssurance\Models\**" />
+    <EmbeddedResource Remove="Controllers\RAS\**" />
+    <EmbeddedResource Remove="Models\Account\**" />
+    <EmbeddedResource Remove="Services\SecureAccessService\**" />
+    <EmbeddedResource Remove="Services\User\**" />
+    <EmbeddedResource Remove="Views\FIN\**" />
+    <EmbeddedResource Remove="Views\RAS\**" />
+    <EmbeddedResource Remove="wwwroot\assets\plugins\global\SmartWizard\src\**" />
+    <None Remove="Areas\RevenueAssurance\Models\**" />
+    <None Remove="Controllers\RAS\**" />
+    <None Remove="Models\Account\**" />
+    <None Remove="Services\SecureAccessService\**" />
+    <None Remove="Services\User\**" />
+    <None Remove="Views\FIN\**" />
+    <None Remove="Views\RAS\**" />
+    <None Remove="wwwroot\assets\plugins\global\SmartWizard\src\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Remove="wwwroot\js\common.js" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="libwkhtmltox\linux\libwkhtmltox.so" />
+  </ItemGroup>
+  <ItemGroup>
+    <_ContentIncludedByDefault Remove="wwwroot\js\common.js" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="libwkhtmltox\linux\libwkhtmltox.so">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="DinkToPdf" Version="1.0.8" />
+    <PackageReference Include="EPPlus" Version="8.4.1" />
+    <PackageReference Include="Grpc.Net.ClientFactory" Version="2.71.0" />
+    <PackageReference Include="Haukcode.WkHtmlToPdfDotNet" Version="1.5.95" />
+    <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="8.0.16" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="8.0.18" />
+    <PackageReference Include="Microsoft.AspNetCore.ResponseCompression" Version="2.3.0" />
+    <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="8.0.16" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.7" />
+    <PackageReference Include="Razor.Templating.Core" Version="2.1.0" />
+    <PackageReference Include="RazorLight" Version="2.3.1" />
+    <PackageReference Include="Rotativa.AspNetCore" Version="1.4.0" />
+    <PackageReference Include="System.ServiceModel.Http" Version="8.*" />
+    <PackageReference Include="System.ServiceModel.NetTcp" Version="8.*" />
+    <PackageReference Include="System.ServiceModel.Primitives" Version="8.*" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ARSystem.Application\ARSystem.Application.csproj" />
+    <ProjectReference Include="..\ARSystem.Integration.SecureAccess\ARSystem.Integration.SecureAccess.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Areas\Accounting\Data\" />
+    <Folder Include="Areas\Dashboard\Data\" />
+    <Folder Include="Areas\Master\Controllers\" />
+    <Folder Include="Areas\Master\Data\" />
+    <Folder Include="Areas\Master\Models\" />
+    <Folder Include="Areas\Master\Views\" />
+    <Folder Include="Areas\RevenueAssurance\Models\NewBAPS\CheckingDocument\" />
+    <Folder Include="Services\RedisCacheService\" />
+    <Folder Include="Views\FIN\BADownTime\" />
+    <Folder Include="wwwroot\assets\media\icon\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Areas\Dashboard\Views\FTTH\Homepass\Index.cshtml" />
+    <None Include="wwwroot\js\common.js" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Update="Areas\Accounting\Views\RAS\StopAccrue\Update.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Areas\Dashboard\Views\ARD\_BarChartView.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Areas\Dashboard\Views\Recurring\BillingMonitoring\Detail.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Areas\Dashboard\Views\Recurring\BillingMonitoring\Index.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Areas\RevenueAssurance\Views\RecurringBAPS\ReconcileInputTsel\Form.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Areas\RevenueAssurance\Views\RecurringBAPS\ReconcileInputTsel\RequestReconcile.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Areas\RevenueAssurance\Views\RecurringBAPS\ReconcileInputTsel\SelectionCriteria.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="Areas\RevenueAssurance\Views\RecurringBAPS\ReconcileInputTsel\Summary.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="wwwroot\js\Accounting\RAS\StopAccrue\Detail.js">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="wwwroot\js\FIN\BADownTime\ComingSoon.js">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Update="wwwroot\js\RevenueAssurance\RecurringBAPS\ReconcileInput\Form.js">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="libwkhtmltox\windows\libwkhtmltox.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+	  <Compile Remove="Interfaces\Entities\TBIGSYSDB01\TBiGSys\ImstProductService.cs" />
+    <Compile Remove="Services\Entities\TBIGSYSDB01\TBGARSystem\vwApprovalExceptionSONumbExceptionDetail.cs" />
+	<Compile Remove="Services\Modules\Master\UserCompany2Service.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="Dapper" Version="2.1.66" />
+    <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.8" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="9.0.8" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="RabbitMQ.Client" Version="7.1.2" />
+    <PackageReference Include="RestSharp" Version="112.1.0" />
+    <PackageReference Include="Rotativa.AspNetCore" Version="1.4.0" />
+    <PackageReference Include="Scriban" Version="6.2.1" />
+    <PackageReference Include="Scrutor" Version="6.0.1" />
+    <PackageReference Include="StackExchange.Redis" Version="2.10.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ARSystem.Domain\ARSystem.Domain.csproj" />
+    <ProjectReference Include="..\ARSystem.Infrastructure\ARSystem.Infrastructure.csproj" />
+    <ProjectReference Include="..\ARSystem.Integration.SecureAccess\ARSystem.Integration.SecureAccess.csproj" />
+  </ItemGroup>
+	
+	<ItemGroup>
+		<Folder Include="Services\Modules\RAS\Dashboard\" />
+	</ItemGroup>
+
+</Project>

@@ -1,0 +1,569 @@
+@using System.Security.Claims
+@using ARSystem.Application.Security
+@using Microsoft.Extensions.Options
+@inject IOptions<ARSystem.Web.Models.ApiModulesSettings> ApiSettings﻿
+@{
+	ViewBag.Title = "BAPS Receive FTTH";
+	Layout = "_Layout";
+}
+
+@section Styles {
+	<style>
+		[data-bs-theme="dark"]
+		[data-bs-theme="dark"]
+		[data-bs-theme="dark"]
+
+		.card-datatable {
+			padding: 0 0.75rem 0.75rem;
+		}
+
+		[data-bs-theme="dark"]
+		.datepicker {
+			font-size: 0.75rem;
+			border-radius: 0.5rem;
+			border: 1px solid var(--border-color, #d9dee3);
+			padding: 0.5rem;
+			z-index: 9999 !important;
+		}
+
+		.datepicker table tr td,
+		.datepicker table tr th {
+			border-radius: 0.375rem;
+			padding: 0.35rem 0.5rem;
+			font-size: 0.75rem;
+			text-align: center;
+		}
+
+			.datepicker table tr td:hover,
+			.datepicker table tr td span:hover {
+				background: var(--bg-light);
+				border-radius: 0.375rem;
+			}
+
+		#modalExport .modal-content {
+			border-radius: 12px;
+			box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+		}
+
+		#modalExport .modal-header {
+			padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+			border-bottom: 1px solid #dbdade;
+		}
+
+		#modalExport .modal-title {
+			font-size: 1.25rem;
+			color: #333;
+		}
+
+		#modalExport .modal-body {
+			margin-top: 20px;
+		}
+
+		#modalExport .modal-footer {
+			padding: 0.5rem 1.5rem 1.5rem 1.5rem;
+			justify-content: center;
+			border-top: 1px solid #dbdade;
+		}
+
+		#modalExport .export-option {
+			background-color: var(--bg-light);
+			border: 1px solid var(--border-color, #e9ecef);
+			transition: all 0.2s ease;
+		}
+
+		.dt-buttons {
+			display: inline-flex;
+			gap: 0.5rem;
+			margin-bottom: 1rem;
+		}
+
+		[data-bs-theme="light"] table.dataTable thead th.dtfc-fixed-left {
+			background-color: var(--card-bg) !important;
+			z-index: 3;
+		}
+
+		[data-bs-theme="light"] table.dataTable tbody td.dtfc-fixed-left {
+			background-color: var(--card-bg) !important;
+			z-index: 2;
+		}
+
+		[data-bs-theme="light"] table.dataTable tbody tr:hover td.dtfc-fixed-left {
+			background-color: var(--bg-light) !important;
+		}
+
+		[data-bs-theme="dark"] table.dataTable thead th.dtfc-fixed-left {
+			background-color: var(--text-heading) !important;
+			color: #ffffff !important;
+			z-index: 3;
+		}
+
+		[data-bs-theme="dark"] table.dataTable tbody td.dtfc-fixed-left {
+			background-color: var(--text-heading) !important;
+			color: #ffffff !important;
+			z-index: 2;
+		}
+
+		[data-bs-theme="dark"] table.dataTable tbody tr:hover td.dtfc-fixed-left {
+			background-color: var(--text-heading) !important;
+		}
+
+		/* Readonly input style */
+		.form-control[readonly] {
+			background-color: #e9ecef;
+			opacity: 1;
+		}
+
+		#loadingOverlay {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: rgba(0,0,0,0.45);
+			z-index: 99999;
+			display: none;
+		}
+
+		.spinnerBox {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			text-align: center;
+		}
+
+		.spinnerSvg {
+			width: 65px;
+			height: 65px;
+		}
+
+		.spinnerRing {
+			stroke: var(--primary-color);
+		}
+
+		.loadingText {
+			margin-top: 12px;
+			color: white;
+			font-size: 18px;
+			font-weight: 600;
+		}
+
+		#tblBAPSReceiveFTTH td.dataTables_empty {
+			text-align: left !important;
+			padding-left: 19% !important;
+		}
+
+		.info-icon {
+			position: relative;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 16px;
+			height: 16px;
+			background-color: var(--text-body, #697a8d);
+			color: white;
+			border-radius: 50%;
+			font-size: 10px;
+			font-weight: bold;
+			cursor: help;
+			transition: background-color 0.2s;
+			margin-left: 5px;
+		}
+
+			.info-icon:hover {
+				background-color: var(--text-heading, #566a7f);
+			}
+
+		.tooltip-custom {
+			position: absolute;
+			bottom: calc(100% + 8px);
+			left: 50%;
+			transform: translateX(-50%);
+			background-color: var(--text-heading);
+			color: white;
+			padding: 8px 12px;
+			border-radius: 6px;
+			font-size: 12px;
+			white-space: nowrap;
+			opacity: 0;
+			visibility: hidden;
+			transition: opacity 0.2s, visibility 0.2s;
+			pointer-events: none;
+			z-index: 1000;
+			box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+			font-weight: normal;
+		}
+
+			.tooltip-custom::after {
+				content: '';
+				position: absolute;
+				top: 100%;
+				left: 50%;
+				transform: translateX(-50%);
+				border: 6px solid transparent;
+				border-top-color: var(--text-heading);
+			}
+
+		.info-icon:hover .tooltip-custom {
+			opacity: 1;
+			visibility: visible;
+		}
+	</style>
+}
+
+<div id="pnlHeader">
+	<div class="row">
+		<div class="col-md-12">
+			<div class="card shadow-sm mb-4">
+				<div class="card-header sneat-card-header">
+					<h5 class="card-title mb-0">
+						<i class="bx bx-filter-alt me-2" style="color: var(--primary-color);"></i>Filter
+					</h5>
+				</div>
+				<div class="card-body form py-3">
+					<form id="formFilter" class="form-horizontal" role="form">
+						<div class="form-body">
+							<div class="row mb-3">
+								<div class="col-md-6 d-flex align-items-center gap-3">
+									<label class="col-md-4 col-form-label text-md-end">Company ID <span class="text-danger">*</span></label>
+									<div class="col-md-8">
+										<input class="form-control" id="fCompanyID" placeholder="Company ID">
+									</div>
+								</div>
+								<div class="col-md-6 d-flex align-items-center gap-3">
+									<label class="col-md-4 col-form-label text-md-end">Document Number</label>
+									<div class="col-md-8">
+										<input class="form-control" id="fDocumentNumber" placeholder="Document Number">
+									</div>
+								</div>
+							</div>
+							<div class="row mb-3">
+								<div class="col-md-6 d-flex align-items-center gap-3">
+									<label class="col-md-4 col-form-label text-md-end">Customer ID <span class="text-danger">*</span></label>
+									<div class="col-md-8">
+										<input class="form-control" id="fCustomerID" placeholder="Customer ID">
+									</div>
+								</div>
+								<div class="col-md-6 d-flex align-items-center gap-3">
+									<label class="col-md-4 col-form-label text-md-end">BAPS Type</label>
+									<div class="col-md-8">
+										<input class="form-control" id="fBAPSType" style="background-color: #e9ecef; pointer-events: none;" value="FTTH" readonly>
+									</div>
+								</div>
+							</div>
+							<div class="row mb-3">
+								<div class="col-md-6 d-flex align-items-center gap-3">
+									<label class="col-md-4 col-form-label text-md-end">Source Data <span class="text-danger">*</span></label>
+									<div class="col-md-8">
+										<select class="form-select" id="fSourceData" style="width:100%"></select>
+									</div>
+								</div>
+								<div class="col-md-6 d-flex align-items-center gap-3">
+									<label class="col-md-4 col-form-label text-md-end">Invoice Period</label>
+									<div class="col-md-8">
+										<div class="input-group">
+											<span class="input-group-text"><i class="bx bx-calendar"></i></span>
+											<input type="text" id="fStartInvoicePeriod" class="form-control text-center" placeholder="Start Date">
+											<span class="input-group-text">to</span>
+											<input type="text" id="fEndInvoicePeriod" class="form-control text-center" placeholder="End Date">
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row mb-3">
+								<div class="col-md-6 d-flex align-items-center gap-3">
+									<label class="col-md-4 col-form-label text-md-end">
+										RA Submit Date <span class="text-danger">*</span>
+										<div class="info-icon">
+											i
+											<div class="tooltip-custom">You can choose periode with range 30 days</div>
+										</div>
+									</label>
+									<div class="col-md-8">
+										<div class="input-group">
+											<span class="input-group-text"><i class="bx bx-calendar"></i></span>
+											<input type="text" id="fStartRASubmitDate" class="form-control text-center" placeholder="Start Date">
+											<span class="input-group-text">to</span>
+											<input type="text" id="fEndRASubmitDate" class="form-control text-center" placeholder="End Date">
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+				<div class="card-footer text-center">
+					<button type="button" id="btnReset" class="btn btn-outline-secondary me-2">
+						<i class="bx bx-reset me-1"></i>Reset
+					</button>
+					<button type="button" id="btnSearch" class="btn btn-primary">
+						<i class="bx bx-search me-1"></i>Search
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="col-md-12">
+			<div class="card shadow-sm">
+				<div class="card-header sneat-card-header d-flex justify-content-between align-items-center">
+					<h5 class="card-title mb-0">
+						<i class="bx bx-table me-2" style="color: var(--primary-color);"></i>BAPS Receive FTTH List
+					</h5>
+					<button type="button" class="btn btn-primary btn-sm" id="btnHistory">
+						<i class="bx bx-history me-1"></i> History
+					</button>
+				</div>
+				<div class="card-body py-3">
+					<div class="message-block"></div>
+					<div class="card-datatable">
+						<table class="table table-striped table-bordered table-hover w-100" id="tblBAPSReceiveFTTH">
+							<thead>
+								<tr>
+									<th class="dt-center sticky" data-toggle="tooltip" data-placement="bottom" title="Select all data on this active page">
+										<input type="checkbox" class="form-check-input group-checkable" id="checkParent" data-set="#tblBAPSReceiveFTTH .checkboxes" />
+									</th>
+									<th class="text-center sticky" style="min-width:100px;">Action</th>
+									<th class="text-center sticky" style="min-width:200px;">Document Number</th>
+									<th class="text-center" style="min-width:200px;">Company ID</th>
+									<th class="text-center" style="min-width:200px;">Customer ID</th>
+									<th class="text-center" style="min-width:200px;">BAPS Type</th>
+									<th class="text-center" style="min-width:200px;">Source Data</th>
+									<th class="text-center" style="min-width:200px;">Start Invoice Date</th>
+									<th class="text-center" style="min-width:200px;">End Invoice Date</th>
+									<th class="text-center" style="min-width:200px;">Total Amount</th>
+									<th class="text-center" style="min-width:200px;">Total SONumb</th>
+								</tr>
+							</thead>
+						</table>
+					</div>
+				</div>
+				<div class="card-footer text-center">
+					<button type="button" id="btnReject" class="btn btn-danger me-2">
+						<i class="bx bx-x me-1"></i>Reject
+					</button>
+					<button type="button" id="btnReceive" class="btn btn-success">
+						<i class="bx bx-check me-1"></i>Receive
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="modalExport" tabindex="-1" role="dialog" aria-labelledby="modalExportLabel" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered" style="min-width:600px;" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title fw-semibold" id="modalDetailLabel">
+					Export File
+				</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body pt-2">
+				<div class="export-option mb-3 p-3 rounded d-flex justify-content-between align-items-center">
+					<div class="d-flex align-items-center">
+						<i class="bx bx-spreadsheet text-success me-3" style="font-size: 24px;"></i>
+						<div>
+							<div class="fw-semibold">Document Number</div>
+							<small class="text-muted">File exported in Document Number Format</small>
+						</div>
+					</div>
+					<button type="button" class="btn btn-primary btn-sm px-4" id="btnExportDocNumber">
+						Export
+					</button>
+				</div>
+
+				<div class="export-option mb-3 p-3 rounded d-flex justify-content-between align-items-center">
+					<div class="d-flex align-items-center">
+						<i class="bx bx-spreadsheet text-success me-3" style="font-size: 24px;"></i>
+						<div>
+							<div class="fw-semibold">SONum</div>
+							<small class="text-muted">File exported in SONum Format</small>
+						</div>
+					</div>
+					<button type="button" class="btn btn-primary btn-sm px-4" id="btnExportSONumb">
+						Export
+					</button>
+				</div>
+			</div>
+			<div class="modal-footer border-0 pt-0">
+				<button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="modalDetail" tabindex="-1" role="dialog" aria-labelledby="modalDetailLabel" aria-hidden="true">
+	<div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title fw-semibold" id="modalDetailLabel">
+					Document Number
+				</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<div class="card-datatable">
+					<div class="table-responsive">
+						<table id="tblDetail" class="table table-striped table-bordered table-hover" style="width:100%">
+							<thead>
+								<tr>
+									<th style="min-width:200px; text-align:center;">SONumber</th>
+									<th style="min-width:200px; text-align:center;">Site ID</th>
+									<th style="min-width:200px; text-align:center;">Site Name</th>
+									<th style="min-width:200px; text-align:center;">Site ID Customer</th>
+									<th style="min-width:200px; text-align:center;">Company ID</th>
+									<th style="min-width:200px; text-align:center;">Customer ID</th>
+									<th style="min-width:200px; text-align:center;">Product Type</th>
+									<th style="min-width:200px; text-align:center;">BAPS Type</th>
+									<th style="min-width:200px; text-align:center;">Power Type</th>
+									<th style="min-width:200px; text-align:center;">Length FO</th>
+									<th style="min-width:200px; text-align:center;">BAPS Number</th>
+									<th style="min-width:200px; text-align:center;">PO Number</th>
+									<th style="min-width:200px; text-align:center;">Company Invoice</th>
+									<th style="min-width:200px; text-align:center;">Customer Invoice</th>
+									<th style="min-width:200px; text-align:center;">Invoice Type</th>
+									<th style="min-width:200px; text-align:center;">Invoice Term Type</th>
+									<th style="min-width:200px; text-align:center;">Start Invoice Date</th>
+									<th style="min-width:200px; text-align:center;">End Invoice Date</th>
+									<th style="min-width:200px; text-align:center;">Start Lease Date</th>
+									<th style="min-width:200px; text-align:center;">End Lease Date</th>
+									<th style="min-width:200px; text-align:center;">Dismantle Date</th>
+									<th style="min-width:200px; text-align:center;">Submit RTI Date</th>
+									<th style="min-width:200px; text-align:center;">PPH Type</th>
+									<th style="min-width:200px; text-align:center;">Is Loss PPN</th>
+									<th style="min-width:200px; text-align:center;">Base Lease Currency</th>
+									<th style="min-width:200px; text-align:center;">Base Lease Price</th>
+									<th style="min-width:200px; text-align:center;">Service Currency</th>
+									<th style="min-width:200px; text-align:center;">Service Price</th>
+									<th style="min-width:200px; text-align:center;">Total Amount</th>
+									<th style="min-width:200px; text-align:center;">PPN Amount</th>
+									<th style="min-width:200px; text-align:center;">Loss PPN Amount</th>
+									<th style="min-width:200px; text-align:center;">Equitment Status</th>
+								</tr>
+							</thead>
+						</table>
+					</div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button class="btn btn-outline-secondary" data-bs-dismiss="modal">
+					Back
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="modalReject" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered" role="document" style="max-width:800px;">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Reject PO</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body form">
+				<form id="formReject" class="form-horizontal">
+					<div class="row mb-3">
+						<div class="col-md-12 d-flex align-items-center gap-3">
+							<label class="col-md-3 col-form-label text-md-end">Reject Type <span class="text-danger">*</span></label>
+							<div class="col-md-6">
+								<select class="form-select" id="fRejectType" required style="width:100%"></select>
+								<span class="text-danger d-none" id="rejectTypeError">Please select reject type!</span>
+							</div>
+						</div>
+					</div>
+					<div class="row mb-3">
+						<div class="col-md-12 d-flex align-items-center gap-3">
+							<label class="col-md-3 col-form-label text-md-end">Category <span class="text-danger">*</span></label>
+							<div class="col-md-6">
+								<select class="form-select" id="fCategory" required style="width:100%"></select>
+								<span class="text-danger d-none" id="categoryError">Please select category!</span>
+							</div>
+						</div>
+					</div>
+					<div class="row mb-3">
+						<div class="col-md-12 d-flex align-items-center gap-3">
+							<label class="col-md-3 col-form-label text-md-end">Email Recipient</label>
+							<div class="col-md-6">
+								<textarea class="form-control" id="fEmailRecipient" rows="3" readonly style="background-color: #e9ecef;"></textarea>
+							</div>
+						</div>
+					</div>
+					<div class="row mb-3">
+						<div class="col-md-12 d-flex align-items-center gap-3">
+							<label class="col-md-3 col-form-label text-md-end">Email CC</label>
+							<div class="col-md-6">
+								<textarea class="form-control" id="fEmailCC" rows="3" readonly style="background-color: #e9ecef;"></textarea>
+							</div>
+						</div>
+					</div>
+					<div class="row mb-3">
+						<div class="col-md-12 d-flex align-items-center gap-3">
+							<label class="col-md-3 col-form-label text-md-end">Remarks <span class="text-danger">*</span></label>
+							<div class="col-md-6">
+								<textarea class="form-control" id="fRemarks" rows="4" required></textarea>
+								<span class="text-danger d-none" id="remarksError">Please fill remarks!</span>
+							</div>
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer justify-content-center">
+				<button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Back</button>
+				<button type="button" class="btn btn-primary" id="btnSaveReject">Save</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div id="loadingOverlay">
+	<div class="spinnerBox">
+		<svg class="spinnerSvg" viewBox="0 0 50 50">
+			<circle class="spinnerRing"
+					cx="25" cy="25" r="20"
+					fill="none" stroke-width="5"
+					stroke="#3498db" stroke-linecap="round"
+					stroke-dasharray="90"
+					stroke-dashoffset="30">
+				<animateTransform attributeName="transform"
+								  type="rotate"
+								  from="0 25 25"
+								  to="360 25 25"
+								  dur="0.7s"
+								  repeatCount="indefinite" />
+			</circle>
+		</svg>
+		<div class="loadingText">Loading...</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script>
+		const CURRENT_USER_ID = @Html.Raw(Json.Serialize((User as ClaimsPrincipal)?.FindFirst(CustomClaimTypes.UserId)?.Value ?? ""));
+		const hubUrls = @Html.Raw(Json.Serialize((ApiSettings.Value.SignalRUrls ?? new List<string>()).ToArray()));
+	</script>
+	<script src="@Url.Content("~/js/FIN/ARD/BAPSReceiveFTTH/Index.js")" asp-append-version="true"></script>
+	<script>
+		(function () {
+			const html = document.documentElement;
+
+			let currentTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+			html.setAttribute('data-bs-theme', currentTheme);
+
+			document.addEventListener('click', function (e) {
+				const toggle = e.target.closest('.dz-theme-mode');
+				if (!toggle) return;
+
+				currentTheme = html.getAttribute('data-bs-theme') === 'dark'
+					? 'light'
+					: 'dark';
+
+				html.setAttribute('data-bs-theme', currentTheme);
+				localStorage.setItem('theme', currentTheme);
+			});
+		})();
+	</script>
+}

@@ -1,0 +1,25 @@
+﻿@{
+    Layout = "_Layout";
+    ViewBag.Title = "Unauthorized Access";
+}
+
+@section Styles {
+    <!-- Pastikan Bootstrap Icons sudah di-include di _Layout -->
+}
+
+<div class="container text-center mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <img src="~/assets/media/icon/unauthorized.png"
+                 alt="Unauthorized Access"
+                 class="img-fluid mb-4" style="max-height: 200px;" />
+
+            <h1 class="display-5 text-danger fw-bold">Access Denied</h1>
+            <p class="lead">You're not authorized to view this page.</p>
+
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-3">
+                <i class="bi bi-house-door-fill me-1"></i> Return Home
+            </a>
+        </div>
+    </div>
+</div>

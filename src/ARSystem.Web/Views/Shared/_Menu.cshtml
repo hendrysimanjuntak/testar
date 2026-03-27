@@ -1,0 +1,44 @@
+﻿@using System.Text.Json
+@using SecureAccessServiceReference
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+
+@{
+    var menuJson = HttpContextAccessor.HttpContext.Session.GetString("UserMenu");
+    var menus = string.IsNullOrEmpty(menuJson)
+        ? new List<vwUserMenuNew>()
+        : JsonSerializer.Deserialize<List<vwUserMenuNew>>(menuJson);
+
+    Func<vwUserMenuNew, bool> isActive = null;
+    isActive = menu =>
+    {
+        var path = HttpContextAccessor.HttpContext.Request.Path.Value;
+        if (string.Equals(path, menu.Url, StringComparison.OrdinalIgnoreCase)) return true;
+        return menus.Any(x => x.MenuParentID == menu.MenuID && isActive(x));
+    };
+
+    void RenderMenu(IEnumerable<vwUserMenuNew> items, int? parentId = null)
+    {
+        <ul class="@(parentId.HasValue ? "collapse list-unstyled" : "nav flex-column")">
+            @foreach (var item in items.Where(x => x.MenuParentID == parentId).OrderBy(x => x.Sort))
+            {
+                var children = items.Where(x => x.MenuParentID == item.MenuID).ToList();
+                var active = isActive(item);
+
+                <li class="nav-item @(active ? "active-parent" : "")">
+                    <a class="nav-link @(active ? "active" : "")" href="@item.Url">
+                        <i class="@item.FaIcon fa-fw"></i>
+                        <span class="nav-text">@item.Menu</span>
+                    </a>
+                    @if (children.Any())
+                    {
+                        RenderMenu(children, item.MenuID);
+                    }
+                </li>
+            }
+        </ul>
+    }
+}
+
+@{
+    RenderMenu(menus);
+}

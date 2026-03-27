@@ -1,0 +1,290 @@
+﻿
+<form id="formBAPSAndInvoice" enctype="multipart/form-data" data-parsley-validate>
+    <section id="BAPS-information-section">
+        <div class="card">
+            <div class="card-header sneat-card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bx bx-edit me-2 text-primary"></i>
+                    BAPS Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="form-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <!-- Start Lease Date -->
+                            <div class="form-group row mb-3">
+                                <label for="dpDetailStartLeaseDateForm" class="col-md-4 col-form-label text-md-start">Start Lease Date <span class="text-danger">*</span></label>
+                                <div class="col-md-4">
+                                    <div class="input-group">
+                                        <input type="text" id="dpDetailStartLeaseDateForm" class="form-control datepicker" required
+                                               data-parsley-required-message="Start Lease Date is required" />
+                                        <span class="input-group-text">
+                                            <i class="bx bx-calendar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <input type="number"
+                                                   id="dpDetailTermForm"
+                                                   class="form-control"
+                                                   min="0"
+                                                   max="10"
+                                                   value="0">
+                                        </div>
+
+                                        <div class="col-md-6 d-flex align-items-center">
+                                            <label for="dpDetailStartLeaseDateForm" class="mb-0">Year</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- BAPS Date -->
+                            <div class="form-group row mb-3">
+                                <label for="dpDetailBAPSDateForm" class="col-md-4 col-form-label text-md-start">BAPS Date <span class="text-danger">*</span></label>
+                                <div class="col-md-8">
+                                    <div class="input-group">
+                                        <input type="text" id="dpDetailBAPSDateForm" class="form-control datepicker" required
+                                               data-parsley-required-message="BAPS Date is required" />
+                                        <span class="input-group-text">
+                                            <i class="bx bx-calendar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Document BAPS -->
+                            <div class="row mb-3">
+                                <label for="fiDetailUploadDocument" class="col-md-4 col-form-label text-md-start">
+                                    Document BAPS <span class="text-danger">*</span>
+                                </label>
+
+                                <div class="col-md-8">
+
+                                    <!-- WRAPPER INPUT FILE -->
+                                    <div id="uploadInputWrapper">
+                                        <div class="custom-file">
+                                            <input type="file" class="form-control" id="fiDetailUploadDocument"
+                                                   name="fiDetailUploadDocument" required
+                                                   data-parsley-required-message="BAPS Document must be uploaded"
+                                                   style="direction: rtl; text-align: center;">
+                                        </div>
+
+                                        <small class="form-text text-muted">
+                                            Allowed file type: <strong>PDF</strong> (max. <strong>10 MB</strong>)
+                                        </small>
+                                    </div>
+
+                                    <!-- WRAPPER BUTTONS -->
+                                    <div id="fileActionWrapper" class="d-none">
+                                        <button id="btnDownloadFile" type="button" class="btn btn-primary btn-xs me-2 custom-btn-xs">Download</button>
+                                        <button id="btnRemoveFile" type="button" class="btn btn-danger btn-xs custom-btn-xs">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Remark -->
+                            <div class="form-group row mb-3">
+                                <label for="tbDetailRemarkForm" class="col-md-4 col-form-label text-md-start">Remark</label>
+                                <div class="col-md-8">
+                                    <input type="text" id="tbDetailRemarkForm" class="form-control" />
+                                </div>
+                            </div> 
+                        </div>
+
+                        <div class="col-md-6">
+                            <!-- End Lease Date -->
+                            <div class="form-group row mb-3">
+                                <label for="dpDetailEndLeaseDateForm" class="col-md-4 col-form-label text-md-start">End Lease Date <span class="text-danger">*</span></label>
+                                <div class="col-md-8">
+                                    <div class="input-group">
+                                        <input type="text" id="dpDetailEndLeaseDateForm" class="form-control datepicker" required
+                                               data-parsley-required-message="End Lease Date is required" />
+                                        <span class="input-group-text">
+                                            <i class="bx bx-calendar"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- BAPS No -->
+                            <div class="form-group row mb-3">
+                                <label for="tbDetailBAPSNoForm" class="col-md-4 col-form-label text-md-start">BAPS No <span class="text-danger">*</span></label>
+                                <div class="col-md-8">
+                                    <input type="text" id="tbDetailBAPSNoForm" class="form-control" required
+                                           data-parsley-required-message="BAPS No is required" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="firs-invoice-section">
+        <div class="card">
+            <div class="card-header sneat-card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bx bx-receipt me-2 text-primary"></i>
+                    First Invoice
+                </h5>
+            </div>
+            <div class="card-body" style="overflow:visible;">
+                <div class="form-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <!-- Invoice Term Type -->
+                            <div class="form-group row mb-3">
+                                <label for="ddlDetailInvoiceTermTypeForm" class="col-md-4 col-form-label text-md-start">
+                                    Invoice Term Type <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <select id="ddlDetailInvoiceTermTypeForm" class="form-control" required
+                                            data-parsley-required-message="Invoice Term Type is required">
+                                        <option value="">Select Invoice Term Type</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Company Invoice -->
+                            <div class="form-group row mb-3">
+                                <label for="ddlDetailCompanyInvoiceForm" class="col-md-4 col-form-label text-md-start">
+                                    Company Invoice <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <select id="ddlDetailCompanyInvoiceForm" class="form-control" required
+                                            data-parsley-required-message="Company Invoice is required">
+                                        <option value="">Select Company Invoice</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Start First Invoice -->
+                            <div class="form-group row mb-3">
+                                <label for="dpDetailStartFirstInvoiceForm" class="col-md-4 col-form-label text-md-start">
+                                    First Invoice Start Date <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <div class="input-group">
+                                        <input type="text" id="dpDetailStartFirstInvoiceForm" class="form-control datepicker" required
+                                               data-parsley-required-message="First Invoice Start Date is required" />
+                                        <span class="input-group-text"><i class="bx bx-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Base Lease Currency -->
+                            <div class="form-group row mb-3">
+                                <label for="ddlDetailBaseLeaseCurrencyForm" class="col-md-4 col-form-label text-md-start">
+                                    Base Lease Currency <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <select id="ddlDetailBaseLeaseCurrencyForm" class="form-control" required
+                                            data-parsley-required-message="Base Lease Currency is required">
+                                        <option value="">Select Base Lease Currency</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Service Currency -->
+                            <div class="form-group row mb-3">
+                                <label for="ddlDetailServiceCurrencyForm" class="col-md-4 col-form-label text-md-start">
+                                    Service Currency <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <select id="ddlDetailServiceCurrencyForm" class="form-control" required
+                                            data-parsley-required-message="Service Currency is required">
+                                        <option value="">Select Service Currency</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group row mb-3" style="visibility: hidden;">
+                                <label class="col-md-4 col-form-label text-md-start">Placeholder</label>
+                                <div class="col-md-8">
+                                    <input type="text" class="form-control" id="tbHiddenPlaceholder" value="nilai-tersembunyi" />
+                                </div>
+                            </div>
+                            <!-- Customer Invoice -->
+                            <div class="form-group row mb-3">
+                                <label for="ddlDetailCustomerInvoiceForm" class="col-md-4 col-form-label text-md-start">
+                                    Customer Invoice <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <select id="ddlDetailCustomerInvoiceForm" class="form-control" required
+                                            data-parsley-required-message="Customer Invoice is required">
+                                        <option value="">Select Customer Invoice</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- End First Invoice -->
+                            <div class="form-group row mb-3">
+                                <label for="dpDetailEndFirstInvoiceForm" class="col-md-4 col-form-label text-md-start">
+                                    First Invoice End Date <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <div class="input-group">
+                                        <input type="text" id="dpDetailEndFirstInvoiceForm" class="form-control datepicker" required
+                                               data-parsley-required-message="First Invoice End Date is required" />
+                                        <span class="input-group-text"><i class="bx bx-calendar"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Base Lease Price -->
+                            <div class="form-group row mb-3">
+                                <label for="tbDetailBaseLeasePriceForm" class="col-md-4 col-form-label text-md-start">
+                                    Base Lease Price <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <input type="text" id="tbDetailBaseLeasePriceForm" class="form-control" required
+                                           data-parsley-required-message="Base Lease Price is required" />
+                                </div>
+                            </div>
+
+                            <!-- Service Price -->
+                            <div class="form-group row mb-3">
+                                <label for="tbDetailServicePriceForm" class="col-md-4 col-form-label text-md-start">
+                                    Service Price <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <input type="text" id="tbDetailServicePriceForm" class="form-control" required
+                                           data-parsley-required-message="Service Price is required" />
+                                </div>
+                            </div>
+
+                            <!-- Total Amount -->
+                            <div class="form-group row mb-3">
+                                <label for="tbDetailTotalAmountForm" class="col-md-4 col-form-label text-md-start">
+                                    Total Amount <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <input type="text" id="tbDetailTotalAmountForm" class="form-control money" required disabled
+                                           data-parsley-required-message="Total Amount is required" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div class="form-actions text-center">
+                                <button type="button" class="btn btn-outline-secondary btnPrev">
+                                    <i class="bx bx-arrow-back me-1"></i>Back
+                                </button>
+                                <button type="button" id="btnNext2" class="btn btn-primary">
+                                    <i class="bx bx-right-arrow-alt me-1"></i>Next
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</form>
+
+

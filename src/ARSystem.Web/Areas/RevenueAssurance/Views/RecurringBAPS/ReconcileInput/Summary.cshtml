@@ -1,0 +1,107 @@
+﻿<style type="text/css">
+        .table-fixed {
+            table-layout: fixed;
+            width: 100%;
+        }
+</style>
+
+
+
+<section id="SummaryReconcileInput">
+    <div class="card shadow-sm">
+        <div class="card-header sneat-card-header">
+            <h5 class="card-title mb-0">
+                <i class="bx bx-receipt me-2 text-primary"></i>
+                Summary
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <!-- SUMMARY TABLE -->
+            <div class="row">
+
+                <!-- TABLE 1 -->
+                <div class="col-md-6 mb-3">
+                    <table class="table table-bordered table-fixed">
+                        <tr><td class="bg-light fw-bold">Company Invoice</td><td id="tdCompanyInvoice">Cell Data </td></tr>
+                        <tr><td class="bg-light fw-bold">Customer Invoice</td><td id="tdCustomerInvoice">Cell Data </td></tr>
+                        <tr><td class="bg-light fw-bold">Recurring Year</td><td id="tdRecurringYear">Cell Data </td></tr>
+                        <tr><td class="bg-light fw-bold">Product Type</td><td id="tdProductType">Cell Data </td></tr>
+                    </table>
+                </div>
+
+                <!-- TABLE 2 -->
+                <div class="col-md-6 mb-3">
+                    <table class="table table-bordered table-fixed">
+                        <tr><td class="bg-light fw-bold">BAPS Type</td><td id="tdBAPSType">Cell Data </td></tr>
+                        <tr><td class="bg-light fw-bold">Batch</td><td id="tdBatch">Cell Data </td></tr>
+                        <tr>
+                            <th class="bg-light fw-bold">Total SONumber</th>
+                            <td><a href="#">12</a></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+
+
+            <!-- DECISION ROW -->
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Decision <span class="text-danger">*</span>
+                    </label>
+                    <select id="ddlDecision" class="form-select"></select>
+                </div>
+
+                <!-- EMPTY COLUMN (SENGAJA) -->
+                <div class="col-md-6"></div>
+            </div> 
+
+
+            <!-- CONDITIONAL AREA -->
+            <div id="holdSection" style="display:none">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Department <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select" id="ddlDepartment">
+                                <option></option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">PIC <span class="text-danger">*</span></label>
+                            <select class="form-select">
+                                <option>Select PIC</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">PICA <span class="text-danger">*</span></label>
+                            <select class="form-select">
+                                <option>Select PICA</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Remark <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" placeholder="Free Text">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card-footer text-center">
+            <button type="button" class="btn btn-primary" id="btnCancelSummary">Back</button>
+            <button id="btnSubmitSummary" class="btn btn-primary">Submit</button>
+        </div>
+    </div>
+</section>

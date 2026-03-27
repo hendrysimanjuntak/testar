@@ -1,0 +1,247 @@
+@model ARSystem.Web.Areas.Dashboard.Models.FTTH.OTCTsel.IndexViewModel
+@{
+	ViewBag.Title = "Reconcile OTC TSEL ";
+	ViewBag.Subtitle = "Please fill the necessary information to search data";
+	Layout = "_Layout";
+}
+<style>
+	[data-bs-theme="dark"]
+	[data-bs-theme="dark"]
+	.card-body.form .col-form-label-sm {
+		font-size: 0.75rem;
+		font-weight: 500;
+		color: var(--text-heading, #566a7f);
+	}
+
+	[data-bs-theme="dark"] .card-body.form .col-form-label-sm {
+		color: #a3a4b9;
+	}
+
+	[data-bs-theme="dark"]
+	.datepicker.dropdown-menu {
+		box-shadow: none !important;
+		border: 1px solid var(--border-color, #d9dee3);
+	}
+
+	.datepicker {
+		font-size: 0.875rem;
+		border-radius: 0.5rem;
+		border: 1px solid var(--border-color, #d9dee3);
+		padding: 0.5rem;
+	}
+
+		.datepicker table tr td,
+		.datepicker table tr th {
+			border-radius: 0.375rem;
+			padding: 0.4rem 0.6rem;
+			font-size: 0.875rem;
+			text-align: center;
+		}
+
+	/* Compact card footer */
+	/* Helper for datatable */
+	.dataTables_wrapper .dataTables_processing {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 100%;
+		height: 100%;
+		margin-left: -50%;
+		margin-top: -25px;
+		padding-top: 20px;
+		text-align: center;
+		background-color: rgba(255, 255, 255, 0.5);
+		z-index: 9999;
+	}
+
+	.form-control.is-invalid, .select2-selection.is-invalid {
+		border-color: var(--danger-hover) !important;
+	}
+
+	.select2-container--default
+	.select2-selection--single
+	.select2-selection__placeholder {
+		color: #6c757d;
+	}
+
+</style>
+<div id="filter">
+	<div class="row">
+		<div class="col-12">
+			<div class="card shadow-sm">
+				<div class="card-header sneat-card-header d-flex justify-content-between align-items-center">
+					<h5 class="card-title mb-0">
+						<i class="bx bx-filter-alt me-2 text-primary"></i>
+						Select Criteria
+					</h5>
+				</div>
+			</div>
+			<div class="card-body form">
+				<form id="formFilter">
+
+					<div class="row mb-2">
+
+						<div class="col-md-6">
+							<div class="row align-items-center">
+								<label class="col-md-4 col-form-label col-form-label-sm">
+									Submitted Date <span class="text-danger">*</span>
+								</label>
+
+								<div class="col-md-8">
+									<div class="input-group input-group-sm">
+
+										<input type="text"
+											   id="InvoiceStartDate"
+											   name="InvoiceStartDate"
+											   class="form-control form-control-sm text-center datepicker required-field"
+											   placeholder="Start Date"
+											   readonly>
+
+										<span class="input-group-text">to</span>
+
+										<input type="text"
+											   id="InvoiceEndDate"
+											   name="InvoiceEndDate"
+											   class="form-control form-control-sm text-center datepicker required-field"
+											   placeholder="End Date"
+											   readonly>
+
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="col-md-6">
+							<div class="row align-items-center">
+								<label class="col-md-4 col-form-label col-form-label-sm text-md-end">
+									Status
+								</label>
+
+								<div class="col-md-8">
+									<select asp-for="Status" id="filterStatus" class="form-select form-select-sm required-field"></select>
+								</div>
+							</div>
+						</div>
+
+					</div>
+
+					<div class="row mb-2">
+						<div class="col-md-6">
+							<div class="row align-items-center">
+								<label class="col-md-4 col-form-label col-form-label-sm">
+									Request Number
+								</label>
+
+								<div class="col-md-8">
+									<input type="text"
+										   id="RequestNumber"
+										   class="form-control form-control-sm" />
+								</div>
+							</div>
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="card-footer text-center pt-1 pb-3">
+				<button type="button" id="btnReset" class="btn btn-outline-secondary me-2">
+					<i class="bx bx-reset me-1"></i>Reset
+				</button>
+				<button type="button" id="btnSearch" class="btn btn-primary">
+					<i class="bx bx-search me-1"></i>Search
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+</div>
+<div id="summary" class="mt-3">
+	<div class="row">
+		<div class="col-md-12">
+			<div class="card shadow-sm">
+				<div class="card-header sneat-card-header d-flex justify-content-between align-items-center">
+					<h5 class="card-title mb-0">
+						<i class="bx bx-list-ul me-2 text-primary"></i>
+						Reconcile Summary
+					</h5>
+					<div>
+						<button type="button" id="btnAddPO" class="btn btn-primary ladda-button" data-style="zoom-in">
+							<i class="bx bx-plus me-1"></i> Add Reconcile
+						</button>
+					</div>
+				</div>
+				<div class="card-body">
+					<button type="button" id="btnAddPO" class="btn btn-primary ladda-button mb-4" data-style="zoom-in">
+						<i class="fa fa-plus me-2"></i> Add Reconcile
+					</button>
+
+					<div class="table-responsive">
+						<div class="table-responsive-custom">
+							<table id="tblSummary" class="table table-sm table-bordered table-striped dt-responsive nowrap" width="100%">
+								<thead>
+									<tr>
+										<th class="text-center">Action</th>
+										<th class="text-center">Status</th>
+										<th class="text-center">Request Number</th>
+										<th class="text-center">Company Invoice</th>
+										<th class="text-center">Total SONumber</th>
+										<th class="text-center">Submitted Date</th>
+										<th class="text-center">Submitted By</th>
+									</tr>
+								</thead>
+								<tbody>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="mdlLogData" tabindex="-1" role="dialog" aria-labelledby="mdlLogDataLabel" aria-hidden="true">
+	<div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable" role="document">
+		<div class="modal-content">
+
+			<div class="modal-header">
+				<h5 class="modal-title" id="mdlLogDataLabel">
+					<i class="bx bx-history me-2"></i> Log History
+				</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+
+			<div class="modal-body">
+
+				<div class="table-responsive">
+					<div class="table-responsive-custom">
+						<table id="tblLogSummary" class="table table-sm table-bordered table-striped dt-responsive nowrap" width="100%">
+							<thead>
+								<tr>
+									<th class="text-center">Activity</th>
+									<th class="text-center">Remarks</th>
+									<th class="text-center">Activity Date</th>
+									<th class="text-center">Activity Owner</th>
+								</tr>
+							</thead>
+							<tbody>
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+			</div>
+
+			<div class="modal-footer justify-content-center">
+				<button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+					Back
+				</button>
+			</div>
+
+
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script src="@Url.Content("~/js/RevenueAssurance/FTTH/OTCTsel/Index.js")" asp-append-version="true"></script>
+}

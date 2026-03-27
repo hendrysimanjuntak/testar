@@ -1,0 +1,167 @@
+﻿@using System.Security.Claims
+@using ARSystem.Application.Security
+@using Microsoft.Extensions.Options
+@inject IOptions<ARSystem.Web.Models.ApiModulesSettings> ApiSettings
+@{
+    ViewBag.Title = "Input Payment";
+    Layout = "_Layout";
+}
+<form id="frmInputPayment">
+    <section id="input-payment-section">
+        <div class="card">
+            <header class="card-header bg-primary text-white">
+                <div class="caption">
+                    <i class="fa fa-edit"></i>
+                    <span class="caption-subject">Input Payment</span>
+                </div>
+            </header>
+            <div class="card-body">
+                <div class="col-md-6">
+                    <div class="form-group row mb-3 align-items-center">
+                        <label class="col-md-4 col-form-label text-md-start">
+                            Payment Type <span class="text-danger">*</span>
+                        </label>
+                        <div class="col-md-8">
+                            <div class="d-flex gap-4">
+                                <div class="form-check">
+                                    <input class="form-check-input"
+                                           type="radio"
+                                           name="rbPaymentType"
+                                           id="rbSingle"
+                                           value="Single"
+                                           checked>
+                                    <label class="form-check-label" for="rbSingle">
+                                        Single
+                                    </label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input class="form-check-input"
+                                           type="radio"
+                                           name="rbPaymentType"
+                                           id="rbBulky"
+                                           value="Bulky">
+                                    <label class="form-check-label" for="rbBulky">
+                                        Bulky
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row mb-3 receipt-date-group">
+                        <label class="col-md-4 col-form-label text-md-start">
+                            Receipt Date from Customer <span class="text-danger">*</span>
+                        </label>
+
+                        <div class="col-md-8">
+                            <div class="input-daterange input-group" id="dpReceiptDate">
+                                <input type="text" class="form-control" id="startDate" placeholder="Start Date" readonly>
+                                <span class="input-group-text">to</span>
+                                <input type="text" class="form-control" id="endDate" placeholder="End Date" readonly>
+                                <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                            </div>
+                            <div id="dateRangeErrorContainer"></div>
+                            <input type="text"
+                                   id="ReceiptDateValidator"
+                                   style="display: none;"
+                                   data-parsley-date-range=""
+                                   data-parsley-errors-container="#dateRangeErrorContainer">
+                        </div>
+                    </div>
+                    <div class="form-group row mb-3">
+                        <label for="tbInvoiceNumber" class="col-md-4 col-form-label text-md-start ps-3">Invoice Number <span class="text-danger">*</span></label>
+                        <div class="col-md-8">
+                            <div class="input-group">
+                                <input type="text"
+                                       id="tbInvoiceNumber"
+                                       class="form-control"
+                                       readonly
+                                       placeholder="Select Invoice Number"
+                                       required
+                                       data-parsley-group="single"
+                                       data-parsley-errors-container="#tbInvoiceNumberErrorContainer"
+                                       data-parsley-required-message="Please select a Invoice Number">
+
+                                <span id="btnInvoiceNumber" class="input-group-text" style="cursor:pointer;">
+                                    <i class="fa fa-search"></i>
+                                </span>
+                            </div>
+                            <div id="tbInvoiceNumberErrorContainer"></div>
+
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label for="fiUploadData" class="col-md-4 col-form-label text-md-start">
+                            Upload Data <span class="text-danger">*</span>
+                        </label>
+
+                        <div class="col-md-8">
+                            <div class="input-group">
+                                <input type="text"
+                                       id="fiUploadData"
+                                       class="form-control"
+                                       placeholder="Click to upload Excel file"
+                                       readonly
+                                       required
+                                       data-parsley-group="bulky"
+                                       data-parsley-errors-container="#fiUploadDataErrorContainer"
+                                       data-parsley-required-message="Upload Data is required!"
+                                       style="cursor:pointer; background-color:#fff;">
+
+
+                                <span id="btnSelectFile"
+                                      class="input-group-text text-dark"
+                                      style="cursor:pointer;">
+                                    Select File
+                                </span>
+                            </div>
+                            <div id="fiUploadDataErrorContainer"></div>
+
+                            <small class="form-text text-muted">
+                                Allowed file type: <strong>XLS/XLSX</strong> (max. <strong>2 MB</strong>)
+                            </small>
+
+                            <input type="file"
+                                   id="fiUploadDataHidden"
+                                   accept=".xls,.xlsx"
+                                   hidden>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="form-actions text-center">
+                    <button type="button" class="btn btn-light" id="btnBack">
+                        Back
+                    </button>
+                    <button type="button" id="btnProcess" class="btn btn-primary">
+                        Process
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+</form>
+
+<div id="single-section" style="display:none;">
+    @await Html.PartialAsync("~/Areas/Finance/Views/ARR/ARPayment/_InputPaymentSingle.cshtml")
+</div>
+
+<div id="bulky-section">
+    @await Html.PartialAsync("~/Areas/Finance/Views/ARR/ARPayment/_InputPaymentBulky.cshtml")
+</div>
+
+
+
+@section Scripts {
+    <script>
+        const CURRENT_USER_ID = @Html.Raw(Json.Serialize((User as ClaimsPrincipal)?.FindFirst(CustomClaimTypes.UserId)?.Value ?? ""));
+        const hubUrls = @Html.Raw(Json.Serialize((ApiSettings.Value.SignalRUrls ?? new List<string>()).ToArray()));
+    </script>
+    <script src="@Url.Content("~/js/FIN/ARR/ARPayment/InputPaymentBulkyEdit.js")"></script>
+    <script src="@Url.Content("~/js/FIN/ARR/ARPayment/InputPaymentBulky.js")"></script>
+    <script src="@Url.Content("~/js/FIN/ARR/ARPayment/InputPaymentSingle.js")"></script>
+    <script src="@Url.Content("~/js/FIN/ARR/ARPayment/InputPayment.js")"></script>
+}

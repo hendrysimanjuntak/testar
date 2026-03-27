@@ -1,0 +1,185 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+
+import "shared.proto";
+
+option csharp_namespace = "SecureAccessService";
+
+package auth;
+
+service Authentication {
+	rpc Login (LoginRequest) returns (LoginReply);
+
+	rpc LoginValidation (LoginRequest) returns (LoginReply);
+
+	rpc CheckUserToken(UserTokenRequest) returns (UserCredentialReply);
+
+	rpc Logout (UserTokenRequest) returns (LogoutReply);
+
+
+	rpc SSOLoginValidation(SSOLoginValidationRequest) returns (SSOLoginValidationResponse);
+
+	rpc SSOLogin(SSOLoginRequest) returns (SSOLoginResponse);
+
+	rpc SSOLogout(SSOLogoutRequest) returns (SSOLogoutResponse);
+
+	rpc SSORefreshAccessToken(SSORefreshAccessTokenRequest) returns (SSORefreshAccessTokenResponse);
+
+
+	rpc IsApplicationMfaEnabled (IsApplicationMfaEnabledRequest) returns  (IsApplicationMfaEnabledResponse);
+
+	rpc GetMFAUser (GetMFAUserRequest) returns  (GetMFAUserResponse);
+
+	rpc GenerateMfaQrCode (GenerateMfaQrCodeRequest) returns  (GenerateMfaQrCodeResponse);
+
+	rpc IsMfaTOTPValid (IsMfaTOTPValidRequest) returns  (IsMfaTOTPValidResponse);
+}
+
+message LogoutReply{
+}
+
+message UserTokenRequest {
+    string strToken = 1;
+}
+
+message UserCredentialReply {
+	string user_ID = 1;
+	int32 user_role_ID = 2;
+	string Customer_ID = 3;
+	shared.Response response = 4;
+}
+
+message LoginRequest {
+	string user_ID = 1;
+    string password = 2;
+    int32 application_ID = 3;
+    string IP = 4;
+    string browser = 5;
+    string device = 6;
+    string domain = 7;
+    string mac_address = 8;
+    string user_agent = 9;
+    string latitude = 10;
+    string longitude = 11;
+    string unique_tag_ID = 12;
+    string unique_ID = 13;
+    string hardware_token = 14;
+    bool is_impersonation = 15;
+    string impersonated_by = 16;
+}
+
+message LoginReply {
+	string user_ID = 1;
+	string email = 2;
+	string user_full_name = 3;
+	string user_token = 4;
+	google.protobuf.Timestamp userTokenExpiredDate = 5;
+	int32 role_ID = 6;
+	string role = 7;
+	string job_title_ID = 8;
+	int32 region_id = 9;
+	string customer_ID = 10;
+	string application = 11;
+	string company_code = 12;
+	bool is_password_expired = 13;
+	bool is_password_default = 14;
+	bool is_impersonation = 15;
+	string impersonated_by = 16;
+	shared.Response response = 17;
+}
+
+
+// SSO 
+message SSOLoginValidationRequest {
+	string user_ID = 1;
+	string password = 2;
+	bool is_impersonation = 3;
+	string ip_address = 4;
+}
+
+message SSOLoginValidationResponse {
+	bool is_success = 1;
+	bool is_password_expired = 2;
+	string message = 3;
+}
+
+message SSOLoginRequest {
+	string user_ID = 1;
+	bool is_impersonation = 2;
+	string ip_address = 3;
+}
+
+message SSOLoginResponse {
+	bool is_success = 1;
+	string message = 2;
+	string jwt_token = 3;
+	string refresh_token = 4;
+	string user_ID = 5;
+}
+
+message SSOLogoutRequest {
+	string token = 1;
+}
+
+message SSOLogoutResponse {
+	bool is_success = 1;
+	string message = 2;
+}
+
+message SSORefreshAccessTokenRequest {
+	string refresh_token = 1;
+}
+
+message SSORefreshAccessTokenResponse {
+	bool is_success = 1;
+	string message = 2;
+	string new_access_token = 3;
+}
+
+message IsApplicationMfaEnabledRequest {
+	int32 appID = 1;
+}
+
+message IsApplicationMfaEnabledResponse {
+	bool isEnabled = 1;
+}
+
+message GetMFAUserRequest {
+	string UserID = 1;
+}
+
+message GetMFAUserResponse {
+	int32 ID = 1;
+	string UserID = 2;
+	string AuthenticatorKey = 3;
+	bool IsTwoFactorEnabled = 4;
+	google.protobuf.Timestamp LastLogin = 5;
+	google.protobuf.Timestamp TokenExpired = 6;
+	string CreatedBy = 7;
+	google.protobuf.Timestamp CreatedDate = 8;
+	string UpdatedBy = 9;
+	google.protobuf.Timestamp UpdatedDate = 10;
+	string ErrorMessage = 11;
+	int32 ErrorType = 12;
+}
+
+message GenerateMfaQrCodeRequest {
+	string AuthenticatorKey = 1;
+	string UserID  = 2;
+}
+
+message GenerateMfaQrCodeResponse {
+	string QrCodeUrl = 1;
+}
+
+message IsMfaTOTPValidRequest {
+	string UserID = 1;
+	int32 AppID = 2;
+	string AuthenticatorKey = 3;
+	string TOTP = 4;
+}
+
+message IsMfaTOTPValidResponse {
+	bool isValid = 1;
+}

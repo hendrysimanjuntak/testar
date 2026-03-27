@@ -1,0 +1,75 @@
+﻿@{
+    Layout = "_Layout";
+    ViewBag.Title = "Dashboard";
+}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="card-title">Total Income <i class="fas fa-ellipsis-v"></i></h6>
+                        <div class="income-value">Rp 100.000.000</div>
+                        <div class="income-subtitle">
+                            From Last Week <span class="text-success"><i class="fas fa-arrow-up"></i> 7.21 %</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="card-title">Total Income <i class="fas fa-ellipsis-v"></i></h6>
+                        <div class="income-value">Rp 90.000.000</div>
+                        <div class="income-subtitle">
+                            From Last Week <span class="text-danger"><i class="fas fa-arrow-down"></i> 4.35 %</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="card-title">Progress</h6>
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width:75%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="card-title">Analytics</h6>
+                        <div class="chart-container">
+                            <canvas id="analyticsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h6 class="card-title justify-content-center">Activity</h6>
+                <div class="activity-chart-container mb-2">
+                    <canvas id="activityChart"></canvas>
+                    <div class="activity-total">
+                        <div class="value">20,000</div>
+                        <div class="label">Total</div>
+                    </div>
+                </div>
+                <ul class="activity-legend" id="activityLegend">
+                    <li style="--color:#0d6efd">Label A <span class="text-muted">(1234)</span></li>
+                    <li style="--color:#adb5bd">Label B <span class="text-muted">(567)</span></li>
+                    <li style="--color:#495057">Label C <span class="text-muted">(120)</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

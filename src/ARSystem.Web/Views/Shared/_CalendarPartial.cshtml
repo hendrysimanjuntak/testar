@@ -1,0 +1,62 @@
+﻿@{
+    int currentMonth = (int)(ViewData["month"] ?? DateTime.Now.Month);
+    int currentYear = (int)(ViewData["year"] ?? DateTime.Now.Year);
+
+    var firstDayOfMonth = new DateTime(currentYear, currentMonth, 1);
+    var daysInMonth = DateTime.DaysInMonth(currentYear, currentMonth);
+    var firstDayOfWeek = (int)firstDayOfMonth.DayOfWeek;
+
+    var prevMonth = firstDayOfMonth.AddMonths(-1);
+    var nextMonth = firstDayOfMonth.AddMonths(1);
+    var daysInPrevMonth = DateTime.DaysInMonth(prevMonth.Year, prevMonth.Month);
+}
+
+<table>
+    <thead>
+        <tr>
+            <th>Su</th>
+            <th>Mo</th>
+            <th>Tu</th>
+            <th>We</th>
+            <th>Th</th>
+            <th>Fr</th>
+            <th>Sa</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            var day = 1;
+            var isCurrentDay = false;
+
+            for (int i = 0; i < 6; i++)
+            {
+                <tr>
+                    @for (int j = 0; j < 7; j++)
+                    {
+                        if (i == 0 && j < firstDayOfWeek)
+                        {
+                            var prevMonthDay = daysInPrevMonth - (firstDayOfWeek - j - 1);
+                            <td class="other-month">@prevMonthDay</td>
+                        }
+                        else if (day > daysInMonth)
+                        {
+                            <td class="other-month">@(day - daysInMonth)</td>
+                            day++;
+                        }
+                        else
+                        {
+                            isCurrentDay = day == DateTime.Now.Day;
+                            <td class="@(isCurrentDay ? "current-day" : "")">@day</td>
+                            day++;
+                        }
+                    }
+                </tr>
+
+                if (day > daysInMonth)
+                {
+                    break;
+                }
+            }
+        }
+    </tbody>
+</table>

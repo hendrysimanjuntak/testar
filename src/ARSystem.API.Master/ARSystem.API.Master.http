@@ -1,0 +1,6 @@
+@ARSystem.API.Master_HostAddress = http://localhost:5076
+
+GET {{ARSystem.API.Master_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

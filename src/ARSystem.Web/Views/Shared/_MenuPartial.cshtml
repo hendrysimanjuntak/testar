@@ -1,0 +1,81 @@
+﻿@using SecureAccessServiceReference
+@model List<vwUserMenuNew>
+
+@functions {
+    private bool IsActiveMenu(vwUserMenuNew menu, string currentPath)
+    {
+        if (!string.IsNullOrEmpty(menu.Url) &&
+            currentPath.Equals(menu.Url, StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        if (Model.Any(child =>
+            child.MenuParentID == menu.MenuID &&
+            IsActiveMenu(child, currentPath)))
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    private bool HasActiveChild(vwUserMenuNew menu, string currentPath)
+    {
+        return Model.Any(child =>
+            child.MenuParentID == menu.MenuID &&
+            IsActiveMenu(child, currentPath));
+    }
+}
+
+@{
+    var currentPath = Context.Request.Path.Value;
+    var rootMenus = (Model ?? Enumerable.Empty<vwUserMenuNew>())
+                    .Where(m => m.MenuParentID == 0)
+                    .OrderBy(m => m.Sort)
+                    .ToList();
+}
+
+@foreach (var menu in rootMenus)
+{
+    await RenderMetisMenu(menu, currentPath);
+}
+
+@functions {
+    private async Task RenderMetisMenu(vwUserMenuNew menu, string currentPath)
+    {
+        var hasChildren = Model.Any(m => m.MenuParentID == menu.MenuID);
+        var isActive = IsActiveMenu(menu, currentPath);
+        var hasActiveChild = HasActiveChild(menu, currentPath);
+        var expanded = isActive || hasActiveChild;
+
+        <li class="@(expanded ? "mm-active" : "")">
+            @if (hasChildren)
+            {
+                <a class="has-arrow ai-icon @(expanded ? "active" : "")" href="javascript:void(0)" aria-expanded="@(expanded.ToString().ToLower())">
+                    @if (!string.IsNullOrEmpty(menu.FaIcon))
+                    {
+                        <i class="fas fa-fw @menu.FaIcon"></i>
+                    }
+                    <span class="nav-text">@menu.Menu</span>
+                </a>
+                <ul aria-expanded="@(expanded.ToString().ToLower())" class="mm-collapse @(expanded ? "mm-show" : "")">
+                    @foreach (var child in Model.Where(m => m.MenuParentID == menu.MenuID).OrderBy(m => m.Sort))
+                    {
+                        await RenderMetisMenu(child, currentPath);
+                    }
+                </ul>
+            }
+            else
+            {
+                <a class="ai-icon @(isActive ? "active" : "")" href="@menu.Url" data-page="@menu.Hashtag">
+                    @if (!string.IsNullOrEmpty(menu.FaIcon))
+                    {
+                        <i class="fas fa-fw @menu.FaIcon"></i>
+                    }
+                    <span class="nav-text">@menu.Menu</span>
+                </a>
+            }
+        </li>
+    }
+}

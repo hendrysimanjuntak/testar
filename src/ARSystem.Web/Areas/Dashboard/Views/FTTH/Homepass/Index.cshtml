@@ -1,0 +1,306 @@
+﻿@model ARSystem.Web.Areas.Dashboard.Models.FTTH.Homepass.IndexViewModel
+
+@{
+    var chartModel = ViewData["ChartModel"] as ARSystem.Web.Areas.Dashboard.Models.ChartViewModel;
+}
+
+@{
+    ViewBag.Title = "Homepass Monitoring";
+}
+
+@section Styles {
+    <style>
+        /* All common styles (stat cards, sneat-card-header, compact forms, tables, card-footer)
+           are now in sneat-common.css — no need to duplicate here */
+
+        /* Page-specific: table borders for these specific tables */
+        #tblSummary th, #tblSummary td,
+        #tblSummaryDetail th, #tblSummaryDetail td {
+            border: 1px solid var(--border-color, #e9ecef);
+        }
+
+        [data-bs-theme="dark"] #tblSummary th,
+        [data-bs-theme="dark"] #tblSummary td,
+        [data-bs-theme="dark"] #tblSummaryDetail th,
+        [data-bs-theme="dark"] #tblSummaryDetail td {
+            border-color: #444564;
+        }
+
+        .card-datatable {
+            padding: 0 0.75rem 0.75rem;
+        }
+
+        .table.border-top {
+            border-top: 1px solid var(--border-color, #d9dee3) !important;
+        }
+
+        [data-bs-theme="dark"] .table.border-top {
+            border-color: #444564 !important;
+        }
+    </style>
+}
+
+<div id="filter">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header sneat-card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bx bx-filter-alt me-2" style="color: var(--primary-color);"></i>Filter
+                    </h5>
+                </div>
+                <div class="card-body form">
+                    <form id="formFilter" class="form-horizontal ar-text-color" role="form">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <label class="col-md-4 col-form-label">Company</label>
+                                    <div class="col-md-8">
+                                        <select asp-for="CompanyId" class="form-control text-center" disabled></select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-md-1"></div>
+                                    <label class="col-md-3 col-form-label text-md-end">Connected Period</label>
+                                    <div class="col-md-8">
+                                        <select asp-for="ConnectedYear" class="form-control text-center"></select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <label class="col-md-4 col-form-label">Operator</label>
+                                    <div class="col-md-8">
+                                        <select asp-for="OperatorId" class="form-control text-center"></select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-md-1"></div>
+                                    <label class="col-md-3 col-form-label text-md-end">Quarter</label>
+                                    <div class="col-md-8">
+                                        <select asp-for="QuarterId" class="form-control text-center"></select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <label class="col-md-4 col-form-label">Deployment Group</label>
+                                    <div class="col-md-8">
+                                        <select asp-for="DeploymentGroupId" class="form-control text-center"></select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-md-1"></div>
+                                    <label class="col-md-3 col-form-label text-md-end">Cluster</label>
+                                    <div class="col-md-8">
+                                        <select asp-for="Cluster" class="form-control text-center"></select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <label class="col-md-4 col-form-label">Region</label>
+                                    <div class="col-md-8">
+                                        <select asp-for="RegionId" class="form-control text-center"></select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center">
+                    <button type="button" id="btnReset" class="btn btn-outline-secondary btn-sm me-2">
+                        <i class="bx bx-reset me-1"></i>Reset
+                    </button>
+                    <button type="button" id="btnSearch" class="btn btn-primary btn-sm">
+                        <i class="bx bx-search me-1"></i>Search
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="statistic" class="my-2">
+    <div class="row g-3">
+        <div class="col">
+            <div class="card stat-card stat-primary shadow-sm h-100">
+                <div class="card-body text-center py-3 px-2">
+                    <div class="stat-icon">
+                        <i class="bx bx-home-alt"></i>
+                    </div>
+                    <div class="stat-label">RFS Homepass</div>
+                    <div class="stat-value" id="RFSHomepass">0</div>
+                    <div class="stat-sublabel">Homepass</div>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card stat-card stat-info shadow-sm h-100">
+                <div class="card-body text-center py-3 px-2">
+                    <div class="stat-icon">
+                        <i class="bx bx-revision"></i>
+                    </div>
+                    <div class="stat-label">RFS Homepass Revoke</div>
+                    <div class="stat-value" id="RFSHomepassRevoke">0</div>
+                    <div class="stat-sublabel">Homepass</div>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card stat-card stat-danger shadow-sm h-100">
+                <div class="card-body text-center py-3 px-2">
+                    <div class="stat-icon">
+                        <i class="bx bx-plug"></i>
+                    </div>
+                    <div class="stat-label">HC Installation</div>
+                    <div class="stat-value" id="HCInstallation">0</div>
+                    <div class="stat-sublabel">Homepass</div>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card stat-card stat-warning shadow-sm h-100">
+                <div class="card-body text-center py-3 px-2">
+                    <div class="stat-icon">
+                        <i class="bx bx-transfer-alt"></i>
+                    </div>
+                    <div class="stat-label">HC Uninstallation</div>
+                    <div class="stat-value" id="HCUninstallation">0</div>
+                    <div class="stat-sublabel">Homepass</div>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card stat-card stat-orange shadow-sm h-100">
+                <div class="card-body text-center py-3 px-2">
+                    <div class="stat-icon">
+                        <i class="bx bx-pie-chart-alt-2"></i>
+                    </div>
+                    <div class="stat-label">Percentage</div>
+                    <div class="stat-value" id="Percentage">0</div>
+                    <div class="stat-sublabel">Percent %</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="chart" class="my-2 ar-text-color">
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <div>
+                <partial name="~/Areas/Dashboard/Views/_ChartView.cshtml" model="chartModel" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="summary" class="my-2">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow-sm">
+                <div class="card-header sneat-card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bx bx-table me-2" style="color: var(--primary-color);"></i>Summary
+                    </h5>
+                </div>
+                <div class="card-datatable">
+                    <table id="tblSummary" class="table border-top table-bordered">
+                        <thead>
+                            <tr>
+                                <th class="text-center">Deployment Group</th>
+                                <th class="text-center">Homepass</th>
+                                <th class="text-center">Revoke</th>
+                                <th class="text-center">Home Connect</th>
+                                <th class="text-center">Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th class="text-center">Total</th>
+                                <th class="text-center" id="totalHomepass">0</th>
+                                <th class="text-center" id="totalRevoke">0</th>
+                                <th class="text-center" id="totalConnect">0</th>
+                                <th class="text-center" id="totalPercentage">0%</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="summaryDetail" class="my-2">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow-sm">
+                <div class="card-header sneat-card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bx bx-detail me-2" style="color: var(--primary-color);"></i>Summary Detail
+                    </h5>
+                </div>
+                <div class="card-datatable">
+                    <table class="table border-top table-bordered" id="tblSummaryDetail">
+                        <thead>
+                            <tr>
+                                <th class="text-center">Total Homepass</th>
+                                <th class="text-center">Jan</th>
+                                <th class="text-center">Feb</th>
+                                <th class="text-center">Mar</th>
+                                <th class="text-center">Apr</th>
+                                <th class="text-center">May</th>
+                                <th class="text-center">Jun</th>
+                                <th class="text-center">Jul</th>
+                                <th class="text-center">Aug</th>
+                                <th class="text-center">Sep</th>
+                                <th class="text-center">Oct</th>
+                                <th class="text-center">Nov</th>
+                                <th class="text-center">Dec</th>
+                            </tr>
+                        </thead>
+                        <tfoot>
+                            <tr>
+                                <th>Accumulation</th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="@Url.Content("~/js/Dashboard/FTTH/Homepass/Index.js")" asp-append-version="true"></script>
+}

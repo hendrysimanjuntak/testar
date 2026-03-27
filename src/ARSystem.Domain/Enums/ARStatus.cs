@@ -1,0 +1,46 @@
+﻿namespace ARSystem.Domain.Enums
+{
+    public enum ARStatus
+    {
+        Unknown = 0,
+        WindowsIIS = 1,
+        WindowsKestrel = 2,
+        Linux = 3,
+        LinuxDocker = 4,
+
+        ReadyToProcess = 1,
+        Approved = 2,
+        Rejected = 3,
+        WaitingAmountApproval = 4,
+        Submited = 5,
+        RejectedAmountApproval = 6,
+        RejectedFinance = 7,
+        Received = 8,
+        PrintedInvoice = 9,
+        WaitingForARCollectionVerification = 10,
+        WaitingGRSAP = 11,
+        ReceivedByARCollection = 12,
+        RejectedByARCollection = 13,
+        CreatedInvoice = 14,
+        CNInvoiceARData = 15,
+        ReceiptUploadedByARCollection = 16,
+        CNInvoiceByARCollection = 17,
+        //PostedInvoice = 18,
+        CNInternalFromPrintInvoice = 19,
+        CNInternalFromARProcess = 20,
+        CNExternalFromARProcess = 21,
+        CNExternalFromPrintInvoice = 22,
+        CancelInvoice = 23,
+        ReceiptUploaded = 24,
+        SendingToSAP = 25,
+        PostedToSAP = 26,
+        RejectedFromSAP = 27,
+        CNInternalFromChecklistInvoice = 28,
+        CNExternalFromChecklistInvoice = 29,
+        PartialPaid = 30,
+        FullPaid = 31,
+        OverPaid = 32,
+        ReturnToARProcess = 33,
+        ReturnToARPayment = 34
+    }
+}

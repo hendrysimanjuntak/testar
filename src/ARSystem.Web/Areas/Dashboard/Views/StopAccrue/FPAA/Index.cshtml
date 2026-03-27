@@ -1,0 +1,258 @@
+@{
+	ViewBag.Title = "Dashboard Leadtime";
+}
+@section Styles {
+	<style>
+[data-bs-theme="dark"]
+[data-bs-theme="dark"]
+.card-body.form .form-check-input {
+			width: 0.875rem;
+			height: 0.875rem;
+			margin-top: 0.25rem;
+		}
+
+		.card-body.form .form-check-label {
+			font-size: 0.75rem;
+			color: var(--text-heading, #566a7f);
+		}
+.card-body.form .text-danger {
+			font-size: 0.625rem;
+		}
+
+		[data-bs-theme="dark"] .card-body.form .col-form-label,
+		[data-bs-theme="dark"] .card-body.form .form-check-label {
+			color: #a3a4b9;
+		}
+
+		[data-bs-theme="dark"]
+/* Compact card footer */
+/* Chart container */
+		#chartContainer {
+			height: auto !important;
+			min-height: 500px;
+		}
+
+		/* Stat card sidebar */
+		.stat-sidebar .stat-highlight {
+			border-radius: 0.5rem;
+			padding: 1rem;
+			position: relative;
+			overflow: hidden;
+		}
+
+			.stat-sidebar .stat-highlight::before {
+				content: '';
+				position: absolute;
+				top: 0;
+				left: 0;
+				right: 0;
+				height: 3px;
+				background: linear-gradient(90deg, var(--warning-color), #ffab00);
+			}
+
+			.stat-sidebar .stat-highlight .stat-value {
+				font-size: 1.75rem;
+				font-weight: 700;
+				color: var(--warning-color);
+				line-height: 1.2;
+			}
+
+			.stat-sidebar .stat-highlight .stat-label {
+				font-size: 0.6875rem;
+				font-weight: 600;
+				color: var(--text-heading, #566a7f);
+				text-transform: uppercase;
+				letter-spacing: 0.5px;
+			}
+
+		[data-bs-theme="dark"] .stat-sidebar .stat-highlight .stat-label {
+			color: #a3a4b9;
+		}
+
+		/* Export buttons */
+		.export-btn {
+			font-size: 0.75rem;
+			padding: 0.4rem 0.75rem;
+			border-radius: 0.375rem;
+			transition: all 0.2s ease;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 0.375rem;
+			background-color: #217346;
+			border-color: #217346;
+			color: #fff;
+		}
+
+		.export-btn:hover {
+			transform: translateY(-1px);
+			box-shadow: 0 2px 8px rgba(33, 115, 70, 0.4);
+			background-color: #1a5c38;
+			border-color: #1a5c38;
+			color: #fff;
+		}
+.datepicker {
+			font-size: 0.75rem;
+			border-radius: 0.5rem;
+			border: 1px solid var(--border-color, #d9dee3);
+			padding: 0.5rem;
+		}
+
+		.datepicker table tr td,
+		.datepicker table tr th {
+			border-radius: 0.375rem;
+			padding: 0.35rem 0.5rem;
+			font-size: 0.75rem;
+			text-align: center;
+		}
+.datepicker table tr td:hover,
+		.datepicker table tr td span:hover {
+			background: var(--bg-light);
+			border-radius: 0.375rem;
+		}
+/* Description text */
+		.page-description {
+			font-size: 0.75rem;
+			color: var(--text-body, #697a8d);
+			margin-bottom: 0.75rem;
+		}
+
+		[data-bs-theme="dark"] .page-description {
+			color: #a3a4b9;
+		}
+	</style>
+}
+
+<p class="page-description">
+	<i class="bx bx-info-circle me-1"></i>Please fill in the criteria to display the lead time dashboard.
+</p>
+
+<div class="row mb-3">
+	<div class="col-md-12">
+		<div class="card shadow-sm">
+			<div class="card-header sneat-card-header">
+				<h5 class="card-title mb-0">
+					<i class="bx bx-filter-alt me-2" style="color: var(--primary-color);"></i>Select Criteria
+				</h5>
+			</div>
+			<div class="card-body form py-2">
+				<form id="formDashboardCriteria">
+					<div class="row mb-2">
+						<div class="col-md-6">
+							<div class="row align-items-center">
+								<label class="col-md-4 col-form-label">
+									Submission Date <span class="text-danger">*</span>
+								</label>
+								<div class="col-md-8">
+									<div class="input-group">
+										<span class="input-group-text"><i class="bx bx-calendar"></i></span>
+										<input type="text" id="fStartDate" class="form-control text-center" placeholder="Start" required>
+										<span class="input-group-text">to</span>
+										<input type="text" id="fEndDate" class="form-control text-center" placeholder="End" required>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="row align-items-center">
+								<label class="col-md-4 col-form-label text-md-end">
+									Request Status <span class="text-danger">*</span>
+								</label>
+								<div class="col-md-8">
+									<select class="form-select" id="fReqStatus"></select>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row mb-2">
+						<div class="col-md-6">
+							<div class="row align-items-center">
+								<label class="col-md-4 col-form-label">Directorate Name</label>
+								<div class="col-md-8">
+									<select class="form-select" id="fDirectorate"></select>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="row align-items-center">
+								<label class="col-md-4 col-form-label text-md-end">Request Number</label>
+								<div class="col-md-7">
+									<select class="form-select" id="fReqNumber"></select>
+								</div>
+								<div class="col-md-1 d-flex align-items-center">
+									<input type="checkbox" id="cbxReqNumber" class="form-check-input" style="cursor: pointer;">
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row mb-2">
+						<div class="col-md-6">
+							<div class="row align-items-center">
+								<label class="col-md-4 col-form-label">
+									Group By <span class="text-danger">*</span>
+								</label>
+								<div class="col-md-8 d-flex align-items-center gap-3">
+									<div class="form-check form-check-inline mb-0">
+										<input class="form-check-input" type="radio" name="groupBy" id="groupByDepartment" value="Department" checked>
+										<label class="form-check-label" for="groupByDepartment">Department</label>
+									</div>
+									<div class="form-check form-check-inline mb-0">
+										<input class="form-check-input" type="radio" name="groupBy" id="groupByDetail" value="Detail">
+										<label class="form-check-label" for="groupByDetail">Detail Case</label>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="card-footer text-center">
+						<button type="button" id="btnReset" class="btn btn-outline-secondary me-2">
+							<i class="bx bx-reset me-1"></i>Reset
+						</button>
+						<button type="button" id="btnSearch" class="btn btn-primary">
+							<i class="bx bx-search me-1"></i>Search
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="row g-3">
+	<div class="col-lg-9 col-md-8">
+		<div class="card shadow-sm h-100">
+			<div class="card-header sneat-card-header">
+				<h5 class="card-title mb-0">
+					<i class="bx bx-bar-chart me-2" style="color: var(--primary-color);"></i><span class="caption-subject">Aging Leadtime per-Department</span>
+				</h5>
+			</div>
+			<div class="card-body p-3">
+				<div id="chartContainer" style="width: 100%; min-height: 500px;"></div>
+			</div>
+		</div>
+	</div>
+
+	<div class="col-lg-3 col-md-4">
+		<div class="card shadow-sm h-100 stat-sidebar">
+			<div class="card-body text-center d-flex flex-column justify-content-center gap-3 p-3">
+				<div class="stat-highlight bg-warning bg-opacity-10">
+					<div class="stat-label mb-2">Average Leadtime</div>
+					<h2 class="stat-value mb-0">0</h2>
+					<div class="stat-label mt-1" style="font-size: 0.625rem; letter-spacing: 0;">days</div>
+				</div>
+				<div class="d-grid gap-2">
+					<button class="btn btn-success export-btn">
+						<i class="bx bx-spreadsheet"></i>Excel by Request Number
+					</button>
+					<button class="btn btn-success export-btn">
+						<i class="bx bx-spreadsheet"></i>Excel by SONumber
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+	<script src="@Url.Content("~/js/Dashboard/StopAccrue/FPAA/Index.js")" asp-append-version="true"></script>
+}

@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+
+import "shared.proto";
+
+option csharp_namespace = "SecureAccessService";
+
+package access;
+
+service Access {
+	rpc GetNewMenuByTokenAndApplicationID (MenuRequest) returns (MenuListReply);
+}
+
+message MenuRequest {
+	string user_token = 1;
+    int32 application_ID = 2;
+}
+
+message MenuData {
+	string user_ID = 1;
+    string token = 2;
+    int32 application_ID = 3;
+    int32 menu_ID = 4;
+    string menu = 5;
+    string fa_icon = 6;
+    int32 sort = 7;
+    string url = 8;
+    int32 menu_parent_ID = 9;
+    string menu_parent = 10;
+    google.protobuf.Timestamp created_date = 11;
+    google.protobuf.Timestamp updated_date = 12;
+    string updated_by = 13;
+    string menu_status = 14;
+	shared.Response response = 15;
+}
+
+message MenuListReply {
+    repeated MenuData menu_replies = 1;
+}

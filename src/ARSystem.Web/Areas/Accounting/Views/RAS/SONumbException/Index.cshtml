@@ -1,0 +1,108 @@
+@model ARSystem.Web.Areas.Accounting.Models.RAS.ApprovalException.IndexModel
+
+@{
+    ViewBag.Title = "SONumb Exception";
+}
+@section Styles {
+    <style>
+[data-bs-theme="dark"]
+[data-bs-theme="dark"]
+.card-datatable { padding: 0 0.75rem 0.75rem; }
+[data-bs-theme="dark"]
+/* Modal styles */
+        .modal-header {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #dbdade;
+            background-color: var(--card-bg);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #dbdade;
+            background-color: var(--card-bg);
+        }
+
+        [data-bs-theme="dark"] .modal-header,
+        [data-bs-theme="dark"] .modal-footer {
+            background-color: #2b2c40;
+            border-color: #444564;
+        }
+    </style>
+}
+
+<div id="pnlHeader">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card shadow-sm">
+                <div class="card-header sneat-card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bx bx-table me-2" style="color: var(--primary-color);"></i>SONumb Detail
+                    </h5>
+                </div>
+                <div class="card-body py-3">
+                    <div class="mb-3">
+                        <button type="button" class="btn btn-primary" id="btnAddNewRequest">
+                            <i class="bx bx-plus me-1"></i>Add New Request
+                        </button>
+                    </div>
+                    <div class="card-datatable">
+                        <table class="table table-striped table-bordered table-hover w-100" id="tblRequest">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">Action</th>
+                                    <th class="text-center">Request Number</th>
+                                    <th class="text-center">Total SONumb</th>
+                                    <th class="text-center">Status</th>
+                                    <th class="text-center">Request Date</th>
+                                    <th class="text-center">PIC</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modalLog" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <span id="requestID">History Log</span>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form class="form-horizontal" id="formLog" role="form">
+                    <div class="form-body" id="panelModalLog">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-bordered table-hover w-100" id="tblLog">
+                                <thead>
+                                    <tr>
+                                        <th style="vertical-align:middle; min-width:150px"> Activity</th>
+                                        <th style="vertical-align:middle; min-width:150px"> Action Date</th>
+                                        <th style="vertical-align:middle; min-width:150px"> Action By</th>
+                                        <th style="vertical-align:middle; min-width:150px"> Remarks</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="@Url.Content("~/js/Accounting/RAS/SONumbException/Index.js")" asp-append-version="true"></script>
+}

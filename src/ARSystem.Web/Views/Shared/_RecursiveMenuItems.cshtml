@@ -1,0 +1,112 @@
+﻿@using ARSystem.Web.ViewModels
+@using SecureAccessServiceReference
+@model RecursiveMenuViewModel
+
+@{
+    var menuItems = Model?.MenuItems ?? new List<vwUserMenuNew>();
+    var allMenuItems = Model?.AllMenuItems ?? new List<vwUserMenuNew>();
+    var currentPath = Model?.CurrentPath ?? "/";
+
+    Func<vwUserMenuNew, bool> hasActiveChild = null;
+    hasActiveChild = (item) =>
+    {
+        var children = allMenuItems.Where(x => x.MenuParentID == item.MenuID).ToList();
+        if (!children.Any()) return false;
+
+        foreach (var child in children)
+        {
+            if (!string.IsNullOrEmpty(child.Url) &&
+                currentPath.TrimEnd('/').Equals(child.Url.TrimEnd('/'), StringComparison.OrdinalIgnoreCase))
+                return true;
+            if (hasActiveChild(child)) return true;
+        }
+        return false;
+    };
+
+    string GetIconClass(string faIcon)
+    {
+        if (string.IsNullOrEmpty(faIcon)) return "fa-solid fa-circle";
+
+        var iconName = faIcon.Trim().ToLower();
+
+        if (iconName.StartsWith("fa-"))
+        {
+            iconName = iconName.Substring(3);
+        }
+
+        return $"fa-solid fa-{iconName}";
+    }
+}
+
+@if (menuItems.Any())
+{
+    @foreach (var item in menuItems.OrderBy(x => x.Sort))
+    {
+        var children = allMenuItems.Where(x => x.MenuParentID == item.MenuID).OrderBy(x => x.Sort).ToList();
+        bool hasChildren = children.Any();
+        bool isCurrentPage = !string.IsNullOrEmpty(item.Url) &&
+                             currentPath.TrimEnd('/').Equals(item.Url.TrimEnd('/'), StringComparison.OrdinalIgnoreCase);
+        bool isActiveBranch = isCurrentPage || hasActiveChild(item);
+
+        var collapseId = $"menu-collapse-{item.MenuID}";
+        var iconClass = GetIconClass(item.FaIcon);
+
+        var displayText = item.Menu;
+        var tooltipTitle = item.Menu.Length > 20 ? item.Menu : null;
+
+        <li class="menu-item @(isActiveBranch ? "active open" : "") @(hasChildren ? "has-sub" : "")">
+            @if (hasChildren)
+            {
+                @* Parent Menu *@
+                <a href="javascript:void(0);"
+                   class="menu-link menu-toggle @(isActiveBranch ? "active" : "")"
+                   data-bs-toggle="collapse"
+                   data-bs-target="#@collapseId"
+                   aria-expanded="@(isActiveBranch ? "true" : "false")"
+                   aria-controls="@collapseId"
+                   @(tooltipTitle != null ? $"data-bs-toggle=tooltip data-bs-title={tooltipTitle}" : "")
+                   onclick="event.stopPropagation();">
+                    <i class="menu-icon @iconClass"></i>
+                    <div class="menu-text-wrapper">
+                        <span class="menu-text" title="@item.Menu">@displayText</span>
+                        @* @if (!string.IsNullOrWhiteSpace(item.MenuStatus))
+                        {
+                            <span class="menu-badge">
+                                <span class="badge bg-label-primary">@item.MenuStatus</span>
+                            </span>
+                        } *@
+                    </div>
+                </a>
+
+                @* Submenu Container *@
+                <ul id="@collapseId"
+                    class="menu-sub collapse @(isActiveBranch ? "show" : "")">
+                    @await Html.PartialAsync("_RecursiveMenuItems", new RecursiveMenuViewModel
+                    {
+                        MenuItems = children,
+                AllMenuItems = allMenuItems,
+                CurrentPath = currentPath
+                })
+    </ul>
+        }
+            else
+            {
+                @* Leaf Menu *@
+                <a href="@(item.Url ?? "#")"
+                   class="menu-link @(isCurrentPage ? "active" : "")"
+                   @(tooltipTitle != null ? $"data-bs-toggle=tooltip data-bs-title={tooltipTitle}" : "")>
+                    <i class="menu-icon @iconClass"></i>
+                    <div class="menu-text-wrapper">
+                        <span class="menu-text" title="@item.Menu">@displayText</span>
+                        @* @if (!string.IsNullOrWhiteSpace(item.MenuStatus))
+                        {
+                            <span class="menu-badge">
+                                <span class="badge bg-label-primary">@item.MenuStatus</span>
+                            </span>
+                        } *@
+                    </div>
+                </a>
+            }
+        </li>
+    }
+}

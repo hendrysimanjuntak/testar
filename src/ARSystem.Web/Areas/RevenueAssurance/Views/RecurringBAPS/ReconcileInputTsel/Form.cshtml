@@ -1,0 +1,362 @@
+﻿<!-- BAGIAN 1 : LIST OF SONUMBER -->
+<div id="pnlListSONumber">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header sneat-card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bx bx-list-ul me-2 text-primary"></i>
+                        List of SONumber
+                    </h5>
+                </div>
+                <div class="card-body form" style="overflow: visible;">
+                    <div class="text-start">
+                        <button type="submit" class="btn btn-primary btn-sm" id="formDetailSONumber">
+                            <i class="bx bx-show me-1"></i>View Detail SONumber
+                        </button>
+                    </div>
+                    <br />
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover table-striped table-sm" id="TblListofSONumber">
+                            <thead>
+                                <tr>
+                                    <th style="min-width:50px; text-align:center;">
+                                        <button type="button"
+                                                class="btn btn-sm btn-primary"
+                                                id="btnAddAllSO"
+                                                title="Add All"
+                                                style="padding:2px 6px; font-size:12px; border-radius:4px;">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+                                    </th>
+                                    @* <th class="text-center">Action</th> *@
+                                    <th class="text-center">SoNumber</th>
+                                    <th class="text-center">Site Name</th>
+                                    <th class="text-center">Site Name Customer</th>
+                                    <th class="text-center">Siro</th>
+                                    @* <th class="text-center">Site Name Customer</th> *@
+                                    <th class="text-center">Start Invoice Date</th>
+                                    <th class="text-center">End Invoice Date</th>
+                                    <th class="text-center">Base Lease Price</th>
+                                    <th class="text-center">Service Price</th>
+                                    <th class="text-center">Revenue Status</th>
+                                </tr>
+                            </thead>
+                            @* <tbody></tbody> *@
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- BAGIAN 2 : SELECTED SONUMBER (CARD BERBEDA) -->
+<div id="pnlSelectedSONumber" class="mt-4">
+    <div class="card">
+
+        <div class="card-header sneat-card-header">
+            <h5 class="card-title mb-0">
+                <i class="bx bx-check-circle me-2 text-primary"></i>
+                Selected SONumber
+            </h5>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-sm" id="TblSelectedSONumber">
+                    <thead>
+                        <tr>
+                            @* <th style="min-width:50px; text-align:center;">
+                                <button type="button"
+                                        class="btn btn-sm btn-danger"
+                                        id="btnRemoveAllSO"
+                                        title="Remove All"
+                                        style="padding:2px 6px; font-size:12px; border-radius:4px;">
+                                    <i class="fa-solid fa-minus"></i>
+                                </button>
+                            </th> *@
+                            <th class="text-center">Action</th>
+                            <th class="text-center">Detail</th>
+                            <th class="text-center">SoNumber</th>
+                            <th class="text-center">Site Name</th>
+                            <th class="text-center">Site Name Customer</th>
+                            <th class="text-center">Siro</th>
+                            @* <th class="text-center">Site Name Customer</th> *@
+                            <th class="text-center">Start Invoice Date</th>
+                            <th class="text-center">End Invoice Date</th>
+                            <th class="text-center">Base Lease Price</th>
+                            <th class="text-center">Service Price</th>
+                            <th class="text-center">Revenue Status</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Checkbox -->
+        <div class="text-start mb-3">
+            <div class="form-check">
+                <input class="form-check-input"
+                       type="checkbox"
+                       id="chkUpdateAmountBulky">
+                <label class="form-check-label fw-bold ms-1"
+                       for="chkUpdateAmountBulky">
+                    Update Amount Bulky Reconcile
+                </label>
+            </div>
+        </div>
+
+
+        <div class="card-footer text-center">
+            <button class="btn btn-outline-secondary" id="btnBack1"><i class="bx bx-arrow-back me-1"></i>Back</button>
+            @* <button class="btn btn-primary" id="btnNext2">Next</button> *@
+            <button type="button" class="btn btn-primary" id="btnNext2"><i class="bx bx-right-arrow-alt me-1"></i>Next</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- SECTION DETAIL SONUMBER (AWALNYA HIDE) -->
+<div id="sectionDetailSONumber" class="mt-4" style="display:none;">
+    <div class="card">
+        <div class="card-header sneat-card-header">
+            <h5 class="card-title mb-0">
+                <i class="bx bx-detail me-2 text-primary"></i>
+                List of SONumber
+            </h5>
+        </div>
+
+        <!-- DETAIL GRID -->
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover table-striped table-sm" id="TblDetailSONumber">
+                <thead>
+                    <tr>
+                        @* <th class="text-center">SONumber</th>
+                        <th class="text-center">Site ID</th>
+                        <th class="text-center">Site Name</th>
+                        <th class="text-center">Site ID Customer</th>
+                        <th class="text-center">Site Name Customer</th>
+                        <th class="text-center">Region Name</th>
+                        <th class="text-center">Residence Name</th>
+                        <th class="text-center">Province Name</th>
+                        <th class="text-center">BAPS Type</th>
+                        <th class="text-center">Siro</th>
+                        <th class="text-center">Initial PO Number</th>
+                        <th class="text-center">MLA Number</th>
+                        <th class="text-center">Start Lease Date</th>
+                        <th class="text-center">End Lease Date</th>
+                        <th class="text-center">RFI Date</th>
+                        <th class="text-center">Bauk Date</th>
+                        <th class="text-center">Customer Invoice</th>
+                        <th class="text-center">Company Asset</th>
+                        <th class="text-center">Invoice Term Type</th>
+                        <th class="text-center">Term</th>
+                        <th class="text-center">Invoce Start Date</th>
+                        <th class="text-center">Invoce End Date</th>
+                        <th class="text-center">Base Lease Currency</th>
+                        <th class="text-center">Base Lease Price</th>
+                        <th class="text-center">Service Currency</th>
+                        <th class="text-center">Service Price</th>
+                        <th class="text-center">Inflation Amount</th>
+                        <th class="text-center">Additional Amount</th>
+                        <th class="text-center">Deduction Amount</th>
+                        <th class="text-center">Total Amount</th>
+                        <th class="text-center">Revenue Status</th> *@
+                        <th>SoNumber</th>
+                        <th>Site ID</th>
+                        <th>Site Name</th>
+                        <th>Site ID Customer</th>
+                        <th>Site Name Customer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Data akan dimasukkan lewat JS -->
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer text-center">
+            <button type="button" id="btnBackDetailSONumber" class="btn btn-outline-secondary"><i class="bx bx-arrow-back me-1"></i>Back</button>
+        </div>
+    </div>
+</div>
+
+<div id="AdjustAmountBulky" class="mt-4" style="display:none;">
+    <div class="card shadow-sm">
+
+        <div class="card-header sneat-card-header">
+            <h5 class="card-title mb-0">
+                <i class="bx bx-edit me-2 text-primary"></i>
+                Adjust Amount Bulky
+            </h5>
+        </div>
+
+
+
+        <div class="card-body">
+            <div class="row g-3">
+
+                <!-- Base Lease -->
+                <!-- Base Lease -->
+                <div class="col-md-6">
+                    <div class="row align-items-center">
+                        <label class="col-5 col-form-label fw-semibold">Base Lease Price</label>
+                        <div class="col-7">
+                            <input type="number" class="form-control text-end" id="txtBaseLeaseAmount">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inflation -->
+                <div class="col-md-6">
+                    <div class="row align-items-center">
+                        <label class="col-5 col-form-label fw-semibold">Inflation</label>
+                        <div class="col-7">
+                            <input type="number" class="form-control text-end" id="txtInflationAmount">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service -->
+                <div class="col-md-6">
+                    <div class="row align-items-center">
+                        <label class="col-5 col-form-label fw-semibold">Service / OM</label>
+                        <div class="col-7">
+                            <input type="number" class="form-control text-end" id="txtServiceAmount">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional -->
+                <div class="col-md-6">
+                    <div class="row align-items-center">
+                        <label class="col-5 col-form-label fw-semibold">Additional</label>
+                        <div class="col-7">
+                            <input type="number" class="form-control text-end" id="txtAdditionalAmount">
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex justify-content-end mt-4 gap-2">
+                <button type="button" class="btn btn-danger" id="btnResetAmount">
+                    Reset
+                </button>
+                <button type="button" class="btn btn-primary" id="btnUpdateAmount">
+                    Update Amount
+                </button>
+            </div>
+
+            <div class="card-footer2 text-center">
+                <button type="button" class="btn btn-outline-secondary"><i class="bx bx-arrow-back me-1"></i>Back</button>
+                <button class="btn btn-primary"><i class="bx bx-right-arrow-alt me-1"></i>Next</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="pnlEditForm">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+
+                <!-- PANEL HEADER -->
+                <div class="card-header sneat-card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="bx bx-table me-2 text-primary"></i>
+                        <span id="captionTitle">Detail Data</span>
+                    </h5>
+                </div>
+
+                <!-- PANEL BODY -->
+                <div class="card-body form" style="overflow: visible; padding:20px;">
+
+                    <!-- ============================ -->
+                    <!-- Tenant Information Section   -->
+                    <!-- ============================ -->
+                    <h6 class="fw-bold mt-4 mb-2">Tenant Information</h6>
+                    <hr class="mt-0" />
+
+                    <div class="row">
+
+                        <!-- TABLE 1 -->
+                        <div class="col-md-4 mb-3">
+                            <table class="table table-bordered mb-3 table-fixed">
+                                <tr><td class="bg-light fw-bold">SONumber</td><td id="tdSONumberEdit"></td></tr>
+                                <tr><td class="bg-light fw-bold">Site ID</td><td id="tdSiteIDEdit"></td></tr>
+                                <tr><td class="bg-light fw-bold">Site Name</td><td id="tdSiteNameEdit"></td></tr>
+                                <tr><td class="bg-light fw-bold">Company Asset</td><td id="tdCompanyAssetEdit"></td></tr>
+                                <tr><td class="bg-light fw-bold">BAPS Type</td><td id="tdBapsTypeEdit"></td></tr>
+                            </table>
+
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold">Site ID Customer</div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="txtSiteIDCustomerEdit">
+                                </div>
+                            </div>
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold">Site Name Customer</div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="txtSiteNameCustomerEdit">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TABLE 2 -->
+                        <div class="col-md-4 mb-3">
+                            <table class="table table-bordered table-fixed">
+                                <tr><td class="bg-light fw-bold">SIRO</td><td id="tdSIROEdit"></td></tr>
+                                <tr><td class="bg-light fw-bold">FO Length (m)</td><td id="tdFOLengthEdit"></td></tr>
+                                <tr><td class="bg-light fw-bold">Region</td><td id="tdRegionEdit"></td></tr>
+                                <tr><td class="bg-light fw-bold">RFI Date</td><td id="tdRFIDate"></td></tr>
+                                <tr><td class="bg-light fw-bold">Bauk Date</td><td id="tdBaukDate"></td></tr>
+                            </table>
+
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold">Company Invoice</div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="txtCompanyInvoiceEdit">
+                                </div>
+                            </div>
+                            <div class="row align-items-center mb-2">
+                                <div class="col-5 fw-bold">Reconcile Date</div>
+                                <div class="col-7">
+                                    <input type="text" class="form-control" id="txtReconcileDateEdit">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TABLE 3 -->
+                        <div class="col-md-4 mb-3">
+                            <table class="table table-bordered table-fixed">
+                                <tr><td class="bg-light fw-bold">Province</td><td id="tdProvinceEdit"></td></tr>
+                                <tr><td class="bg-light fw-bold">Residence</td><td id="tdResidenceEdit"></td></tr>
+                                <tr><td class="bg-light fw-bold">Address</td><td id="tdAddressEdit"></td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- ============================ -->
+                    <!-- (SECTION LAIN TETAP SAMA)   -->
+                    <!-- Invoice / Additional / etc -->
+                    <!-- ============================ -->
+                    <!-- ACTION BUTTON -->
+                    <div class="text-center mt-4 mb-2">
+                        <button type="button" id="btBackEdit" class="btn btn-outline-secondary"><i class="bx bx-arrow-back me-1"></i>Back</button>
+                        <button type="button" id="btnSaveEdit" class="btn btn-primary"><i class="bx bx-save me-1"></i>Save</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+

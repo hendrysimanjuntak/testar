@@ -1,0 +1,102 @@
+﻿
+
+<div id="pnlRTIInformation">
+    <div class="card">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <div class="caption">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span class="caption-subject"> RTI Information </span>
+                </div>
+            </div>
+            <div class="card-body form">
+                <form id="formGrid" class="form-horizontal ar-text-color" role="form">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="row align-items-center">
+                                <label class="col-md-4 col-form-label">
+                                    Total Home Connected <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <input class="form-control" type="number" id="fTotalHomeConnected" placeholder="Number Input">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="row align-items-center">
+                                <label class="col-md-4 col-form-label">
+                                    Deployment Group <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <input class="form-control" type="text" id="fDeploymentGroup" placeholder="Text Input">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="row align-items-center">
+                                <label class="col-md-4 col-form-label">
+                                    Total Isolir <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <input class="form-control" type="number" id="fTotalIsolir" placeholder="Number Input">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="row align-items-center">
+                                <label class="col-md-4 col-form-label">
+                                    Invoice Periode <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <div class="input-group">
+                                        <input type="date" class="form-control" id="fStartDate">
+                                        <span class="input-group-text">to</span>
+                                        <input type="date" class="form-control" id="fEndDate">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="row align-items-center">
+                                <label class="col-md-4 col-form-label">
+                                    Document RTI <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <input class="form-control" type="file" id="fDocumentRTI">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="row align-items-center">
+                                <label class="col-md-4 col-form-label">
+                                    Total Invoice Amount <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-md-8">
+                                    <input class="form-control" type="number" id="fTotalInvoiceAmount" placeholder="Number Input">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="row align-items-start">
+                                <label class="col-md-4 col-form-label">
+                                    Remarks
+                                </label>
+                                <div class="col-md-8">
+                                    <textarea class="form-control" id="fRemarks" rows="3" placeholder="Text Input"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/RevenueAssurance/ReconcilePKP/RTIPKP/RTIInformation.js" asp-append-version="true"></script>
