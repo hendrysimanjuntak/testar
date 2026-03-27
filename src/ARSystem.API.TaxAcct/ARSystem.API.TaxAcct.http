@@ -1,6 +1,0 @@
-@ARSystem.API.TaxAcct_HostAddress = http://localhost:5110
-
-GET {{ARSystem.API.TaxAcct_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
